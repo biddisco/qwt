@@ -37,7 +37,7 @@ class QwtPlotTradingCurve::PrivateData
     double minSymbolWidth = 2.0;
     double maxSymbolWidth = -1.0;
 
-    QPen symbolPen;
+    QPen symbolPen[2];
 
     // Increasing/Decreasing
     QBrush symbolBrush[2] = { Qt::white, Qt::black };
@@ -167,16 +167,17 @@ QwtPlotTradingCurve::SymbolStyle QwtPlotTradingCurve::symbolStyle() const
    non cosmetic ( see QPen::isCosmetic() ). This method has been introduced
    to hide this incompatibility.
 
+   \param direction Direction type
    \param color Pen color
    \param width Pen width
    \param style Pen style
 
-   \sa pen(), brush()
+   \sa symbolPen(), setSymbolBrush()
  */
-void QwtPlotTradingCurve::setSymbolPen(
+void QwtPlotTradingCurve::setSymbolPen( Direction direction,
     const QColor& color, qreal width, Qt::PenStyle style )
 {
-    setSymbolPen( QPen( color, width, style ) );
+    setSymbolPen( direction, QPen( color, width, style ) );
 }
 
 /*!
@@ -185,24 +186,40 @@ void QwtPlotTradingCurve::setSymbolPen(
    The symbol pen is used for rendering the lines of the
    bar or candlestick symbols
 
+   \param direction Direction type
+   \param pen Pen used to render the lines of all bar or
+              candlestick symbols with the direction
+
    \sa symbolPen(), setSymbolBrush()
  */
-void QwtPlotTradingCurve::setSymbolPen( const QPen& pen )
+void QwtPlotTradingCurve::setSymbolPen( Direction direction, const QPen& pen )
 {
-    if ( pen != m_data->symbolPen )
+    // silencing -Wtautological-constant-out-of-range-compare
+    const int index = static_cast< int >( direction );
+    if ( index < 0 || index >= 2 )
+        return;
+
+    if ( pen != m_data->symbolPen[ index ] )
     {
-        m_data->symbolPen = pen;
+        m_data->symbolPen[ index ] = pen;
         itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
 /*!
-   \return Symbol pen
+   \param direction
+   \return Pen used for rendering the lines of all bar or
+          candlestick symbols with the direction
+
    \sa setSymbolPen(), symbolBrush()
  */
-QPen QwtPlotTradingCurve::symbolPen() const
+QPen QwtPlotTradingCurve::symbolPen( Direction direction ) const
 {
-    return m_data->symbolPen;
+    const int index = static_cast< int >( direction );
+    if ( index < 0 || index >= 2 )
+        return QPen();
+
+    return m_data->symbolPen[ index ];
 }
 
 /*!
@@ -427,11 +444,6 @@ void QwtPlotTradingCurve::drawSymbols( QPainter* painter,
     if ( doAlign )
         symbolWidth = std::floor( 0.5 * symbolWidth ) * 2.0;
 
-    QPen pen = m_data->symbolPen;
-    pen.setCapStyle( Qt::FlatCap );
-
-    painter->setPen( pen );
-
     for ( qwtsizetype i = from; i <= to; i++ )
     {
         const QwtOHLCSample s = sample( i );
@@ -446,9 +458,14 @@ void QwtPlotTradingCurve::drawSymbols( QPainter* painter,
             translatedSample.low = valueMap->transform( s.low );
             translatedSample.close = valueMap->transform( s.close );
 
-            const int brushIndex = ( s.open < s.close )
+            const int directionIndex = ( s.open < s.close )
                 ? QwtPlotTradingCurve::Increasing
                 : QwtPlotTradingCurve::Decreasing;
+
+            QPen pen = m_data->symbolPen[ directionIndex ];
+            pen.setCapStyle( Qt::FlatCap );
+
+            painter->setPen( pen );
 
             if ( doAlign )
             {
@@ -469,7 +486,7 @@ void QwtPlotTradingCurve::drawSymbols( QPainter* painter,
                 }
                 case CandleStick:
                 {
-                    painter->setBrush( m_data->symbolBrush[ brushIndex ] );
+                    painter->setBrush( m_data->symbolBrush[ directionIndex ] );
                     drawCandleStick( painter, translatedSample,
                         orient, symbolWidth );
                     break;
@@ -478,7 +495,7 @@ void QwtPlotTradingCurve::drawSymbols( QPainter* painter,
                 {
                     if ( m_data->symbolStyle >= UserSymbol )
                     {
-                        painter->setBrush( m_data->symbolBrush[ brushIndex ] );
+                        painter->setBrush( m_data->symbolBrush[ directionIndex ] );
                         drawUserSymbol( painter, m_data->symbolStyle,
                             translatedSample, orient, inverted, symbolWidth );
                     }
@@ -602,19 +619,39 @@ void QwtPlotTradingCurve::drawCandleStick( QPainter* painter,
 }
 
 /*!
-   \return A rectangle filled with the color of the symbol pen
+   \return A rectangle, where the left half is filled with the color
+           of the pen for the Increasing direction, the right half
+           with the color of the pen for the Decreasing direction.
 
    \param index Index of the legend entry
                 ( usually there is only one )
    \param size Icon size
 
-   \sa setLegendIconSize(), legendData()
+   \sa setSymbolPen(), setLegendIconSize(), legendData()
  */
 QwtGraphic QwtPlotTradingCurve::legendIcon( int index,
     const QSizeF& size ) const
 {
     Q_UNUSED( index );
-    return defaultIcon( m_data->symbolPen.color(), size );
+
+    QwtGraphic icon;
+    if ( !size.isEmpty() )
+    {
+        icon.setDefaultSize( size );
+
+        QPainter painter( &icon );
+        const QRectF r( 0, 0, size.width(), size.height() );
+
+        painter.fillRect( QRectF( r.left(), r.top(),
+            0.5 * r.width(), r.height() ),
+            m_data->symbolPen[ Increasing ].color() );
+
+        painter.fillRect( QRectF( r.center().x(), r.top(),
+            0.5 * r.width(), r.height() ),
+            m_data->symbolPen[ Decreasing ].color() );
+    }
+
+    return icon;
 }
 
 /*!

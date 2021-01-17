@@ -194,7 +194,7 @@ void Plot::populate( const QTimeZone& timeZone )
 
         const Qt::GlobalColor color = colors[ i % numColors ];
 
-        curve->setSymbolPen( color );
+        curve->setSymbolPen( QwtPlotTradingCurve::Decreasing, color );
         curve->setSymbolBrush( QwtPlotTradingCurve::Decreasing, color );
         curve->setSymbolBrush( QwtPlotTradingCurve::Increasing, Qt::white );
         curve->attach( this );
