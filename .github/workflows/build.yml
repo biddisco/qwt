@@ -89,11 +89,6 @@ jobs:
 
           for qt in qt_versions:
               for platform in platforms:
-
-                  # Qt 5 is initially tested only on Linux and Windows
-                  if platform == "macos" and qt.startswith("5."):
-                      continue
-
                   matrix.append({
                       "qt": qt,
                       "platform": platform,
@@ -137,6 +132,10 @@ jobs:
 
       - name: Install aqtinstall
         run: python -m pip install --upgrade aqtinstall
+
+      - name: Fix aqtinstall
+        if: runner.os == 'Windows' && startsWith(matrix.qt, '6.12')
+        run: python -m pip install --force-reinstall "git+https://github.com/miurahr/aqtinstall.git@8e4ea786f8a4f9dc578516738a137dec80a0362c"
 
       - name: Setup MSVC
         if: runner.os == 'Windows'
