@@ -1,10 +1,5 @@
 name: Qwt Multi-Platform Build
 
-env:
-  QWT_RUNNER_LINUX: &runner_linux ubuntu-22.04
-  QWT_RUNNER_WINDOWS: &runner_windows windows-2022
-  QWT_RUNNER_MACOS: &runner_macos macos-latest
-
 # --------------------------------------------------
 # Workflow triggers
 # --------------------------------------------------
@@ -68,12 +63,6 @@ jobs:
               "6.12"
           ]
 
-          runners = {
-              "linux": os.environ["QWT_RUNNER_LINUX"],
-              "windows": os.environ["QWT_RUNNER_WINDOWS"],
-              "macos": os.environ["QWT_RUNNER_MACOS"]
-          }
-
           selected_qt = os.environ.get("INPUT_QT_VERSION") or "all"
           selected_platform = os.environ.get("INPUT_PLATFORM") or "all"
 
@@ -89,10 +78,23 @@ jobs:
 
           for qt in qt_versions:
               for platform in platforms:
+
+                  if platform == "linux":
+                      runner = "ubuntu-22.04"
+
+                  elif platform == "windows":
+                      runner = "windows-2022"
+
+                  elif platform == "macos":
+                      if tuple(map(int, qt.split("."))) < (6, 12):
+                          runner = "macos-15"
+                      else:
+                          runner = "macos-latest"
+
                   matrix.append({
                       "qt": qt,
                       "platform": platform,
-                      "os": runners[platform]
+                      "os": runner
                   })
 
           if not matrix:
