@@ -51,25 +51,7 @@ sanitize {
 # release/debug mode
 ######################################################################
 
-win32 {
-    # On Windows you can't mix release and debug libraries.
-    # The designer is built in release mode. If you like to use it
-    # you need a release version. For your own application development you
-    # might need a debug version.
-    # Enable debug_and_release + build_all if you want to build both.
-
-    CONFIG           += debug_and_release
-    CONFIG           += build_all
-}
-else {
-
-    CONFIG           += release
-
-    VER_MAJ           = $${QWT_VER_MAJ}
-    VER_MIN           = $${QWT_VER_MIN}
-    VER_PAT           = $${QWT_VER_PAT}
-    VERSION           = $${QWT_VERSION}
-}
+CONFIG           += release
 
 linux {
 

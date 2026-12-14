@@ -1,37 +1,148 @@
 name: Qwt Multi-Platform Build
 
+env:
+  QWT_RUNNER_LINUX: &runner_linux ubuntu-22.04
+  QWT_RUNNER_WINDOWS: &runner_windows windows-2022
+  QWT_RUNNER_MACOS: &runner_macos macos-latest
+
+# --------------------------------------------------
+# Workflow triggers
+# --------------------------------------------------
+
 on:
   push:
     branches: [develop]
   pull_request:
     branches: [develop]
+
   workflow_dispatch:
+    inputs:
+      qt_version:
+        description: Qt version
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - '5.15'
+          - '6.8'
+          - '6.12'
+
+      platform:
+        description: Platform
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - linux
+          - windows
+          - macos
 
 permissions:
   contents: read
 
 jobs:
+  prepare:
+    name: Prepare build matrix
+    runs-on: ubuntu-latest
+
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+
+    steps:
+      - name: Generate build matrix
+        id: set-matrix
+        shell: bash
+        env:
+          INPUT_QT_VERSION: ${{ inputs.qt_version }}
+          INPUT_PLATFORM: ${{ inputs.platform }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+
+          qt_versions = [
+              "5.15",
+              "6.8",
+              "6.12"
+          ]
+
+          runners = {
+              "linux": os.environ["QWT_RUNNER_LINUX"],
+              "windows": os.environ["QWT_RUNNER_WINDOWS"],
+              "macos": os.environ["QWT_RUNNER_MACOS"]
+          }
+
+          selected_qt = os.environ.get("INPUT_QT_VERSION") or "all"
+          selected_platform = os.environ.get("INPUT_PLATFORM") or "all"
+
+          if selected_qt != "all":
+              qt_versions = [selected_qt]
+
+          platforms = ["linux", "windows", "macos"]
+
+          if selected_platform != "all":
+              platforms = [selected_platform]
+
+          matrix = []
+
+          for qt in qt_versions:
+              for platform in platforms:
+
+                  # Qt 5 is initially tested only on Linux and Windows
+                  if platform == "macos" and qt.startswith("5."):
+                      continue
+
+                  matrix.append({
+                      "qt": qt,
+                      "platform": platform,
+                      "os": runners[platform]
+                  })
+
+          if not matrix:
+              raise RuntimeError("No valid build combinations selected")
+
+          result = json.dumps(
+              {"include": matrix},
+              separators=(",", ":")
+          )
+
+          print("Build matrix:")
+          print(json.dumps(matrix, indent=2))
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write("matrix=" + result + "\n")
+          PY
+
   build:
-    name: Qt ${{ matrix.qt }} / ${{ matrix.os }}
+    name: Qt ${{ matrix.qt }} / ${{ matrix.platform }}
+    needs: prepare
 
     runs-on: ${{ matrix.os }}
 
     strategy:
       fail-fast: false
-      matrix:
-        qt:
-          - '5.6.3'
-          - '5.15.9'
-          - '6.8.3'
-          - '6.12.1'
-        os:
-          - ubuntu-22.04
-          - macos-13
-          - windows-2022
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
 
     steps:
+
       - name: Checkout Qwt
         uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+
+      - name: Install aqtinstall
+        run: python -m pip install --upgrade aqtinstall
+
+      - name: Setup MSVC
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
 
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
@@ -39,31 +150,42 @@ jobs:
           version: ${{ matrix.qt }}
           target: desktop
           install-deps: true
-          cache: true
-
-      - name: Show Qt version
-        run: |
-          qmake -v
+          cache: false
+          setup-python: false
 
       - name: Enable examples and tests
         shell: bash
         run: |
           printf '\nQWT_CONFIG += QwtExamples QwtTests\n' >> qwtconfig.pri
 
-      - name: Configure Qwt
-        run: |
-          qmake qwt.pro
+      - name: Configure Qwt (Release)
+        run: qmake qwt.pro
 
-      - name: Setup MSVC
+      - name: Build Qwt (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          JOBS=$(nproc)
+          echo "Building Qwt with $JOBS jobs"
+          make -j"$JOBS"
+
+      - name: Build Qwt (macOS)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          JOBS=$(sysctl -n hw.ncpu)
+          echo "Building Qwt with $JOBS jobs"
+          make -j"$JOBS"
+
+      - name: Install JOM (Windows)
         if: runner.os == 'Windows'
-        uses: ilammy/msvc-dev-cmd@v1
+        shell: pwsh
+        run: choco install jom --no-progress -y
 
-      - name: Build Qwt on Linux and macOS
-        if: runner.os != 'Windows'
-        run: |
-          make -j2
-
-      - name: Build Qwt on Windows
+      - name: Build Qwt (Windows)
         if: runner.os == 'Windows'
+        shell: pwsh
         run: |
-          nmake /NOLOGO
+          $JOBS = [Environment]::ProcessorCount
+          Write-Host "Building Qwt Release with $JOBS jobs"
+          jom "-j$JOBS"
