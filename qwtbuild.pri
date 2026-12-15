@@ -22,11 +22,8 @@ CONFIG           -= depend_includepath
 
 lessThan(QT_MAJOR_VERSION, 6) {
 
-    lessThan(QT_MINOR_VERSION, 15) {
-        # too many warnings from old Qt headers
-        CONFIG += qtsystemincludes
-    }
-
+    # too many warnings from old Qt headers
+    CONFIG += qtsystemincludes
 }
 
 CONFIG += c++11
@@ -50,6 +47,11 @@ sanitize {
 ######################################################################
 
 CONFIG           += release
+
+VER_MAJ           = $${QWT_VER_MAJ}
+VER_MIN           = $${QWT_VER_MIN}
+VER_PAT           = $${QWT_VER_PAT}
+VERSION           = $${QWT_VERSION}
 
 linux {
 
