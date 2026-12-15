@@ -20,8 +20,6 @@ CONFIG           -= depend_includepath
 # CONFIG += sanitize
 # CONFIG += pedantic
 
-# CONFIG += qtsystemincludes
-
 lessThan(QT_MAJOR_VERSION, 6) {
 
     lessThan(QT_MINOR_VERSION, 15) {
@@ -98,6 +96,7 @@ linux {
 
             # checks qwt code does not pass, but should be able to
             # QMAKE_CXXFLAGS   *= -Wconversion 
+            QMAKE_CXXFLAGS   *= -Wsign-conversion 
 
             # checks qwt code does not pass
 
@@ -159,6 +158,7 @@ qtsystemincludes {
     # when being built with modern compilers
 
     QMAKE_CXXFLAGS += \
+        -isystem $$[QT_INSTALL_HEADERS] \
         -isystem $$[QT_INSTALL_HEADERS]/QtCore \
         -isystem $$[QT_INSTALL_HEADERS]/QtConcurrent \
         -isystem $$[QT_INSTALL_HEADERS]/QtGui \
