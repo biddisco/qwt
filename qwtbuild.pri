@@ -161,20 +161,22 @@ qtsystemincludes {
     # of compiler warnings in Qt headers of old Qt versions
     # when being built with modern compilers
 
-    QMAKE_CXXFLAGS += \
-        -isystem $$[QT_INSTALL_HEADERS] \
-        -isystem $$[QT_INSTALL_HEADERS]/QtCore \
-        -isystem $$[QT_INSTALL_HEADERS]/QtConcurrent \
-        -isystem $$[QT_INSTALL_HEADERS]/QtGui \
-        -isystem $$[QT_INSTALL_HEADERS]/QtWidgets \
-        -isystem $$[QT_INSTALL_HEADERS]/QtPrintSupport \
+    unix {
+        QMAKE_CXXFLAGS += \
+            -isystem $$[QT_INSTALL_HEADERS] \
+            -isystem $$[QT_INSTALL_HEADERS]/QtCore \
+            -isystem $$[QT_INSTALL_HEADERS]/QtConcurrent \
+            -isystem $$[QT_INSTALL_HEADERS]/QtGui \
+            -isystem $$[QT_INSTALL_HEADERS]/QtWidgets \
+            -isystem $$[QT_INSTALL_HEADERS]/QtPrintSupport \
 
-    contains(QWT_CONFIG, QwtSvg) {
-        QMAKE_CXXFLAGS += -isystem $$[QT_INSTALL_HEADERS]/QtSvg
-    }
+        contains(QWT_CONFIG, QwtSvg) {
+            QMAKE_CXXFLAGS += -isystem $$[QT_INSTALL_HEADERS]/QtSvg
+        }
 
-    contains(QWT_CONFIG, QwtOpenGL) {
-        QMAKE_CXXFLAGS += -isystem $$[QT_INSTALL_HEADERS]/QtOpenGL
+        contains(QWT_CONFIG, QwtOpenGL) {
+            QMAKE_CXXFLAGS += -isystem $$[QT_INSTALL_HEADERS]/QtOpenGL
+        }
     }
 }
 
