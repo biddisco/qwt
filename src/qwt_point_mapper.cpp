@@ -883,10 +883,18 @@ QImage QwtPointMapper::toImage(
 
 #if QWT_USE_THREADS
     if ( numThreads == 0 )
-        numThreads = QThread::idealThreadCount();
+    {
+        const int idealThreadCount = QThread::idealThreadCount();
+        numThreads = ( idealThreadCount > 0 )
+            ? static_cast< uint >( idealThreadCount ) : 1;
+    }
 
-    if ( numThreads <= 0 )
-        numThreads = 1;
+    if ( from <= to )
+    {
+        const uint numPoints = static_cast< uint >( to - from + 1 );
+        const uint maxThreadCount = qMax( 1u, numPoints / 40 );
+        numThreads = qMin( numThreads, maxThreadCount );
+    }
 #else
     Q_UNUSED( numThreads )
 #endif

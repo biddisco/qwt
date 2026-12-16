@@ -500,11 +500,12 @@ QImage QwtPlotSpectrogram::renderImage(
 #if !defined( QT_NO_QFUTURE )
     uint numThreads = renderThreadCount();
 
-    if ( numThreads <= 0 )
-        numThreads = QThread::idealThreadCount();
-
-    if ( numThreads <= 0 )
-        numThreads = 1;
+    if ( numThreads == 0 )
+    {
+        const int idealThreadCount = QThread::idealThreadCount();
+        numThreads = ( idealThreadCount > 0 )
+            ? static_cast< uint >( idealThreadCount ) : 1;
+    }
 
     const int numRows = imageSize.height() / numThreads;
 
