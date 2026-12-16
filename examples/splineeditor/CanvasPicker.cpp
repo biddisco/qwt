@@ -61,7 +61,7 @@ void CanvasPicker::select( const QPointF& pos )
 {
     QwtPlotCurve* curve = nullptr;
     double dist = 10e10;
-    int index = -1;
+    qwtsizetype index = -1;
 
     const QwtPlotItemList& itmList = plot()->itemList();
     for ( QwtPlotItemIterator it = itmList.begin();
@@ -73,7 +73,7 @@ void CanvasPicker::select( const QPointF& pos )
             if ( c->isVisible() )
             {
                 double d;
-                int idx = c->closestPoint( pos, &d );
+                const auto idx = c->closestPoint( pos, &d );
                 if ( d < dist )
                 {
                     curve = c;

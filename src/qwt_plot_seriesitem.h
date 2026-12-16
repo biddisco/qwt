@@ -50,7 +50,7 @@ class QWT_EXPORT QwtPlotSeriesItem : public QwtPlotItem,
      */
     virtual void drawSeries( QPainter* painter,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const = 0;
+        const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const = 0;
 
     QRectF boundingRect() const override;
 

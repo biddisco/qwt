@@ -11,6 +11,8 @@
 #define QWT_PLOT_DIRECT_PAINTER_H
 
 #include "qwt_global.h"
+#include "qwt_qt_compat.h"
+
 #include <qobject.h>
 #include <memory>
 
@@ -85,7 +87,7 @@ class QWT_EXPORT QwtPlotDirectPainter : public QObject
     void setClipRegion( const QRegion& );
     QRegion clipRegion() const;
 
-    void drawSeries( QwtPlotSeriesItem*, int from, int to );
+    void drawSeries( QwtPlotSeriesItem*, qwtsizetype from, qwtsizetype to );
     void reset();
 
     bool eventFilter( QObject*, QEvent* ) override;

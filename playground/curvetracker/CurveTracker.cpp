@@ -105,7 +105,7 @@ QLineF CurveTracker::curveLineAt(
     const QRectF br = curve->boundingRect();
     if ( ( br.width() > 0 ) && ( x >= br.left() ) && ( x <= br.right() ) )
     {
-        int index = curve->adjacentPoint( Qt::Horizontal, x );
+        auto index = curve->adjacentPoint( Qt::Horizontal, x );
 
         if ( index == -1 &&
             x == curve->sample( curve->dataSize() - 1 ).x() )

@@ -29,4 +29,13 @@ Qwt 6.4.0
 
   M_PI fallback definitions removed
 
+- size_t/int replaced by qsizetype ( a.k.a qwtsizetype )
 
+  Qt6 introduced qsizetype ( = signed 64 bit integer ) to allow
+  much larger indices. It has to be signed because of -1 being used
+  as invalid index. qwtsizetype has been introduced for Qt5.
+
+  However indices beyond INT_MAX can't be used with
+  Qt5 containers - something application code has to take care of.
+  Unfortunately this affects the API of several virtual methods and
+  overloaded methods need to be adjusted.

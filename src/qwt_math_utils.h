@@ -10,6 +10,7 @@
 #ifndef QWT_MATH_UTILS_H
 #define QWT_MATH_UTILS_H
 
+#include "qwt_qt_compat.h"
 #include <cmath>
 
 /*
@@ -68,6 +69,17 @@ constexpr inline qreal qwtMaxF( float a, double b )
 constexpr inline qreal qwtMaxF( double a, float b )
 {
     return ( a < b ) ? b : a;
+}
+
+/*!
+    \brief Returns a non-negative index.
+
+    If \a index is negative, 0 is returned.
+    Otherwise, \a index is returned unchanged.
+*/
+constexpr inline qwtsizetype qwtNormalizedIndex( qwtsizetype index )
+{
+    return ( index >= 0 ) ? index : 0;
 }
 
 /*

@@ -250,17 +250,17 @@ class QWT_EXPORT QwtPlotCurve
     void setLegendAttributes( LegendAttributes );
     LegendAttributes legendAttributes() const;
 
-    void setRawSamples( const double* xData, const double* yData, int size );
-    void setRawSamples( const float* xData, const float* yData, int size );
+    void setRawSamples( const double* xData, const double* yData, qwtsizetype size );
+    void setRawSamples( const float* xData, const float* yData, qwtsizetype size );
 
-    void setRawSamples( const double* yData, int size );
-    void setRawSamples( const float* yData, int size );
+    void setRawSamples( const double* yData, qwtsizetype size );
+    void setRawSamples( const float* yData, qwtsizetype size );
 
-    void setSamples( const double* xData, const double* yData, int size );
-    void setSamples( const float* xData, const float* yData, int size );
+    void setSamples( const double* xData, const double* yData, qwtsizetype size );
+    void setSamples( const float* xData, const float* yData, qwtsizetype size );
 
-    void setSamples( const double* yData, int size );
-    void setSamples( const float* yData, int size );
+    void setSamples( const double* yData, qwtsizetype size );
+    void setSamples( const float* yData, qwtsizetype size );
 
     void setSamples( const QVector< double >& yData );
     void setSamples( const QVector< float >& yData );
@@ -271,8 +271,8 @@ class QWT_EXPORT QwtPlotCurve
     void setSamples( const QVector< QPointF >& );
     void setSamples( QwtSeriesData< QPointF >* );
 
-    virtual int closestPoint( const QPointF& pos, double* dist = nullptr ) const;
-    virtual int adjacentPoint( Qt::Orientation orientation, qreal value ) const;
+    virtual qwtsizetype closestPoint( const QPointF& pos, double* dist = nullptr ) const;
+    virtual qwtsizetype adjacentPoint( Qt::Orientation orientation, qreal value ) const;
 
     qreal interpolatedValueAt( Qt::Orientation, double ) const;
 
@@ -305,34 +305,34 @@ class QWT_EXPORT QwtPlotCurve
 
     void drawSeries( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const override;
+        const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const override;
 
     QwtGraphic legendIcon( int index, const QSizeF& ) const override;
 
   protected:
     virtual void drawCurve( QPainter*, int style,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const;
+        const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const;
 
     virtual void drawSymbols( QPainter*, const QwtSymbol&,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const;
+        const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const;
 
     virtual void drawLines( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const;
+        const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const;
 
     virtual void drawSticks( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const;
+        const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const;
 
     virtual void drawDots( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const;
+        const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const;
 
     virtual void drawSteps( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const;
+        const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const;
 
     virtual void fillCurve( QPainter*,
         const QwtScaleMap&, const QwtScaleMap&,

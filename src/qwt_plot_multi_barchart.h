@@ -88,7 +88,7 @@ class QWT_EXPORT QwtPlotMultiBarChart
 
     void drawSeries( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const override;
+        const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const override;
 
     QRectF boundingRect() const override;
 
@@ -99,24 +99,24 @@ class QWT_EXPORT QwtPlotMultiBarChart
     QwtColumnSymbol* symbol( int valueIndex );
 
     virtual QwtColumnSymbol* specialSymbol(
-        int sampleIndex, int valueIndex ) const;
+        qwtsizetype sampleIndex, int valueIndex ) const;
 
     virtual void drawSample( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
         const QRectF& canvasRect, const QwtInterval& boundingInterval,
-        int index, const QwtSetSample& ) const;
+        qwtsizetype sampleIndex, const QwtSetSample& ) const;
 
-    virtual void drawBar( QPainter*, int sampleIndex,
+    virtual void drawBar( QPainter*, qwtsizetype sampleIndex,
         int valueIndex, const QwtColumnRect& ) const;
 
     void drawStackedBars( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int index,
+        const QRectF& canvasRect, qwtsizetype sampleIndex,
         double sampleWidth, const QwtSetSample& ) const;
 
     void drawGroupedBars( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int index,
+        const QRectF& canvasRect, qwtsizetype sampleIndex,
         double sampleWidth, const QwtSetSample& ) const;
 
   private:

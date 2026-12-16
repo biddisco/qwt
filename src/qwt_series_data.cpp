@@ -39,7 +39,7 @@ static inline QRectF qwtBoundingRect( const QwtSetSample& sample )
     double minY = sample.set[0];
     double maxY = sample.set[0];
 
-    for ( int i = 1; i < sample.set.size(); i++ )
+    for ( qwtsizetype i = 1; i < sample.set.size(); i++ )
     {
         if ( sample.set[i] < minY )
             minY = sample.set[i];
@@ -82,34 +82,43 @@ static inline QRectF qwtBoundingRect( const QwtVectorFieldSample& sample )
  */
 
 template< class T >
-QRectF qwtBoundingRectT( const QwtSeriesData< T >& series, int from, int to )
+QRectF qwtBoundingRectT( const QwtSeriesData< T >& series,
+    qwtsizetype from, qwtsizetype to )
 {
     QRectF boundingRect( 1.0, 1.0, -2.0, -2.0 ); // invalid;
+
+    const qwtsizetype numSamples = series.size();
 
     if ( from < 0 )
         from = 0;
 
-    if ( to < 0 )
-        to = series.size() - 1;
+    if ( to < 0 || to >= numSamples )
+        to = numSamples - 1;
 
     if ( to < from )
         return boundingRect;
 
-    int i;
-    for ( i = from; i <= to; i++ )
+    auto i = from;
+
+    while( true )
     {
-        const QRectF rect = qwtBoundingRect( series.sample( i ) );
+        const auto rect = qwtBoundingRect( series.sample( i ) );
         if ( rect.width() >= 0.0 && rect.height() >= 0.0 )
         {
             boundingRect = rect;
             i++;
             break;
         }
+
+        if ( i >= to )
+            return boundingRect;
+
+        i++;
     }
 
-    for ( ; i <= to; i++ )
+    while( i <= to )
     {
-        const QRectF rect = qwtBoundingRect( series.sample( i ) );
+        const auto rect = qwtBoundingRect( series.sample( i ) );
         if ( rect.width() >= 0.0 && rect.height() >= 0.0 )
         {
             boundingRect.setLeft( qMin( boundingRect.left(), rect.left() ) );
@@ -117,6 +126,8 @@ QRectF qwtBoundingRectT( const QwtSeriesData< T >& series, int from, int to )
             boundingRect.setTop( qMin( boundingRect.top(), rect.top() ) );
             boundingRect.setBottom( qMax( boundingRect.bottom(), rect.bottom() ) );
         }
+
+        i++;
     }
 
     return boundingRect;
@@ -133,7 +144,8 @@ QRectF qwtBoundingRectT( const QwtSeriesData< T >& series, int from, int to )
 
    \return Bounding rectangle
  */
-QRectF qwtBoundingRect( const QwtSeriesData< QPointF >& series, int from, int to )
+QRectF qwtBoundingRect( const QwtSeriesData< QPointF >& series,
+    qwtsizetype from, qwtsizetype to )
 {
     return qwtBoundingRectT< QPointF >( series, from, to );
 }
@@ -149,8 +161,8 @@ QRectF qwtBoundingRect( const QwtSeriesData< QPointF >& series, int from, int to
 
    \return Bounding rectangle
  */
-QRectF qwtBoundingRect(
-    const QwtSeriesData< QwtPoint3D >& series, int from, int to )
+QRectF qwtBoundingRect( const QwtSeriesData< QwtPoint3D >& series,
+    qwtsizetype from, qwtsizetype to )
 {
     return qwtBoundingRectT< QwtPoint3D >( series, from, to );
 }
@@ -170,7 +182,7 @@ QRectF qwtBoundingRect(
    \return Bounding rectangle
  */
 QRectF qwtBoundingRect(
-    const QwtSeriesData< QwtPointPolar >& series, int from, int to )
+    const QwtSeriesData< QwtPointPolar >& series, qwtsizetype from, qwtsizetype to )
 {
     return qwtBoundingRectT< QwtPointPolar >( series, from, to );
 }
@@ -187,7 +199,7 @@ QRectF qwtBoundingRect(
    \return Bounding rectangle
  */
 QRectF qwtBoundingRect(
-    const QwtSeriesData< QwtIntervalSample >& series, int from, int to )
+    const QwtSeriesData< QwtIntervalSample >& series, qwtsizetype from, qwtsizetype to )
 {
     return qwtBoundingRectT< QwtIntervalSample >( series, from, to );
 }
@@ -204,7 +216,7 @@ QRectF qwtBoundingRect(
    \return Bounding rectangle
  */
 QRectF qwtBoundingRect(
-    const QwtSeriesData< QwtOHLCSample >& series, int from, int to )
+    const QwtSeriesData< QwtOHLCSample >& series, qwtsizetype from, qwtsizetype to )
 {
     return qwtBoundingRectT< QwtOHLCSample >( series, from, to );
 }
@@ -221,7 +233,7 @@ QRectF qwtBoundingRect(
    \return Bounding rectangle
  */
 QRectF qwtBoundingRect(
-    const QwtSeriesData< QwtSetSample >& series, int from, int to )
+    const QwtSeriesData< QwtSetSample >& series, qwtsizetype from, qwtsizetype to )
 {
     return qwtBoundingRectT< QwtSetSample >( series, from, to );
 }
@@ -238,7 +250,7 @@ QRectF qwtBoundingRect(
    \return Bounding rectangle
  */
 QRectF qwtBoundingRect(
-    const QwtSeriesData< QwtVectorFieldSample >& series, int from, int to )
+    const QwtSeriesData< QwtVectorFieldSample >& series, qwtsizetype from, qwtsizetype to )
 {
     return qwtBoundingRectT< QwtVectorFieldSample >( series, from, to );
 }

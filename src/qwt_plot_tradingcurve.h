@@ -136,7 +136,7 @@ class QWT_EXPORT QwtPlotTradingCurve
     double maxSymbolWidth() const;
 
     void drawSeries( QPainter*, const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const override;
+        const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const override;
 
     QRectF boundingRect() const override;
     QwtGraphic legendIcon( int index, const QSizeF& ) const override;
@@ -144,7 +144,7 @@ class QWT_EXPORT QwtPlotTradingCurve
   protected:
     virtual void drawSymbols( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const;
+        const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const;
 
     virtual void drawUserSymbol( QPainter*,
         SymbolStyle, const QwtOHLCSample&,

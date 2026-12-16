@@ -12,8 +12,10 @@
 
 #include "qwt_global.h"
 #include "qwt_series_data.h"
+#include "qwt_math_utils.h"
 
-#include <cstring>
+#include <algorithm>
+#include <limits>
 
 /*!
    \brief Interface for iterating over two QVector<T> objects.
@@ -23,10 +25,10 @@ class QwtPointArrayData : public QwtSeriesData< QPointF >
 {
   public:
     QwtPointArrayData( const QVector< T >& x, const QVector< T >& y );
-    QwtPointArrayData( const T* x, const T* y, size_t size );
+    QwtPointArrayData( const T* x, const T* y, qwtsizetype size );
 
-    size_t size() const override;
-    QPointF sample( size_t index ) const override;
+    qwtsizetype size() const override;
+    QPointF sample( qwtsizetype index ) const override;
 
     const QVector< T >& xData() const;
     const QVector< T >& yData() const;
@@ -43,10 +45,10 @@ template< typename T >
 class QwtCPointerData : public QwtSeriesData< QPointF >
 {
   public:
-    QwtCPointerData( const T* x, const T* y, size_t size );
+    QwtCPointerData( const T* x, const T* y, qwtsizetype size );
 
-    size_t size() const override;
-    QPointF sample( size_t index ) const override;
+    qwtsizetype size() const override;
+    QPointF sample( qwtsizetype index ) const override;
 
     const T* xData() const;
     const T* yData() const;
@@ -54,7 +56,7 @@ class QwtCPointerData : public QwtSeriesData< QPointF >
   private:
     const T* m_x;
     const T* m_y;
-    size_t m_size;
+    qwtsizetype m_size;
 };
 
 /*!
@@ -68,10 +70,10 @@ class QwtValuePointData : public QwtSeriesData< QPointF >
 {
   public:
     QwtValuePointData( const QVector< T >& y );
-    QwtValuePointData( const T* y, size_t size );
+    QwtValuePointData( const T* y, qwtsizetype size );
 
-    size_t size() const override;
-    QPointF sample( size_t index ) const override;
+    qwtsizetype size() const override;
+    QPointF sample( qwtsizetype index ) const override;
 
     const QVector< T >& yData() const;
 
@@ -89,16 +91,16 @@ template< typename T >
 class QwtCPointerValueData : public QwtSeriesData< QPointF >
 {
   public:
-    QwtCPointerValueData( const T* y, size_t size );
+    QwtCPointerValueData( const T* y, qwtsizetype size );
 
-    size_t size() const override;
-    QPointF sample( size_t index ) const override;
+    qwtsizetype size() const override;
+    QPointF sample( qwtsizetype index ) const override;
 
     const T* yData() const;
 
   private:
     const T* m_y;
-    size_t m_size;
+    qwtsizetype m_size;
 };
 
 /*!
@@ -157,17 +159,17 @@ class QwtCPointerValueData : public QwtSeriesData< QPointF >
 class QWT_EXPORT QwtSyntheticPointData : public QwtSeriesData< QPointF >
 {
   public:
-    QwtSyntheticPointData( size_t size,
+    QwtSyntheticPointData( qwtsizetype size,
         const QwtInterval& = QwtInterval() );
 
-    void setSize( size_t size );
-    size_t size() const override;
+    void setSize( qwtsizetype size );
+    qwtsizetype size() const override;
 
     void setInterval( const QwtInterval& );
     QwtInterval interval() const;
 
     QRectF boundingRect() const override;
-    QPointF sample( size_t index ) const override;
+    QPointF sample( qwtsizetype index ) const override;
 
     /*!
        Calculate a y value for a x value
@@ -176,13 +178,13 @@ class QWT_EXPORT QwtSyntheticPointData : public QwtSeriesData< QPointF >
        \return Corresponding y value
      */
     virtual double y( double x ) const = 0;
-    virtual double x( uint index ) const;
+    virtual double x( qwtsizetype index ) const;
 
     void setRectOfInterest( const QRectF& ) override;
     QRectF rectOfInterest() const;
 
   private:
-    size_t m_size;
+    qwtsizetype m_size;
     QwtInterval m_interval;
     QRectF m_rectOfInterest;
     QwtInterval m_intervalOfInterest;
@@ -210,21 +212,35 @@ QwtPointArrayData< T >::QwtPointArrayData(
    \param x Array of x values
    \param y Array of y values
    \param size Size of the x and y arrays
+
+   \warning With Qt5 size will be silently bounded to an integer
    \sa QwtPlotCurve::setData(), QwtPlotCurve::setSamples()
  */
 template< typename T >
-QwtPointArrayData< T >::QwtPointArrayData( const T* x, const T* y, size_t size )
+QwtPointArrayData< T >::QwtPointArrayData( const T* x, const T* y, qwtsizetype size )
 {
-    m_x.resize( size );
-    std::memcpy( m_x.data(), x, size * sizeof( T ) );
+    size = qwtNormalizedIndex( size );
 
-    m_y.resize( size );
-    std::memcpy( m_y.data(), y, size * sizeof( T ) );
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+    size = qMin<qwtsizetype>( size, std::numeric_limits< int >::max() );
+#endif
+
+    using SizeType = decltype(m_x.size());
+    const auto n = static_cast< SizeType >( size );
+
+    m_x.resize( n );
+    m_y.resize( n );
+
+    if ( n > 0 )
+    {
+        std::copy_n( x, n, m_x.data() );
+        std::copy_n( y, n, m_y.data() );
+    }
 }
 
 //! \return Size of the data set
 template< typename T >
-size_t QwtPointArrayData< T >::size() const
+qwtsizetype QwtPointArrayData< T >::size() const
 {
     return qMin( m_x.size(), m_y.size() );
 }
@@ -236,9 +252,10 @@ size_t QwtPointArrayData< T >::size() const
    \return Sample at position i
  */
 template< typename T >
-QPointF QwtPointArrayData< T >::sample( size_t index ) const
+QPointF QwtPointArrayData< T >::sample( qwtsizetype index ) const
 {
-    return QPointF( m_x[int( index )], m_y[int( index )] );
+    const auto idx = qwtQtIndexCast( index );
+    return QPointF( m_x[ idx ], m_y[ idx ] );
 }
 
 //! \return Array of the x-values
@@ -272,19 +289,32 @@ QwtValuePointData< T >::QwtValuePointData( const QVector< T >& y )
    Constructor
 
    \param y Array of y values
-   \param size Size of the x and y arrays
+   \param size Size of the y array
+
+   \warning With Qt5 size will be silently bounded to an integer
    \sa QwtPlotCurve::setData(), QwtPlotCurve::setSamples()
  */
 template< typename T >
-QwtValuePointData< T >::QwtValuePointData( const T* y, size_t size )
+QwtValuePointData< T >::QwtValuePointData( const T* y, qwtsizetype size )
 {
-    m_y.resize( size );
-    std::memcpy( m_y.data(), y, size * sizeof( T ) );
+    size = qwtNormalizedIndex( size );
+
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+    size = qMin<qwtsizetype>( size, std::numeric_limits< int >::max() );
+#endif
+
+    using SizeType = decltype(m_y.size());
+    const auto n = static_cast< SizeType >( size );
+
+    m_y.resize( n );
+
+    if ( n > 0 )
+        std::copy_n( y, n, m_y.data() );
 }
 
 //! \return Size of the data set
 template< typename T >
-size_t QwtValuePointData< T >::size() const
+qwtsizetype QwtValuePointData< T >::size() const
 {
     return m_y.size();
 }
@@ -296,9 +326,10 @@ size_t QwtValuePointData< T >::size() const
    \return Sample at position i
  */
 template< typename T >
-QPointF QwtValuePointData< T >::sample( size_t index ) const
+QPointF QwtValuePointData< T >::sample( qwtsizetype index ) const
 {
-    return QPointF( index, m_y[int( index )] );
+    const auto idx = qwtQtIndexCast( index );
+    return QPointF( idx, m_y[ idx ] );
 }
 
 //! \return Array of the y-values
@@ -316,23 +347,23 @@ const QVector< T >& QwtValuePointData< T >::yData() const
    \param size Size of the x and y arrays
 
    \warning The programmer must assure that the memory blocks referenced
-           by the pointers remain valid during the lifetime of the
-           QwtPlotCPointer object.
+            by the pointers remain valid during the lifetime of the
+            QwtPlotCPointer object.
 
    \sa QwtPlotCurve::setData(), QwtPlotCurve::setRawSamples()
  */
 
 template< typename T >
-QwtCPointerData< T >::QwtCPointerData( const T* x, const T* y, size_t size )
+QwtCPointerData< T >::QwtCPointerData( const T* x, const T* y, qwtsizetype size )
     : m_x( x )
     , m_y( y )
-    , m_size( size )
+    , m_size( qwtNormalizedIndex( size ) )
 {
 }
 
 //! \return Size of the data set
 template< typename T >
-size_t QwtCPointerData< T >::size() const
+qwtsizetype QwtCPointerData< T >::size() const
 {
     return m_size;
 }
@@ -344,9 +375,9 @@ size_t QwtCPointerData< T >::size() const
    \return Sample at position i
  */
 template< typename T >
-QPointF QwtCPointerData< T >::sample( size_t index ) const
+QPointF QwtCPointerData< T >::sample( qwtsizetype index ) const
 {
-    return QPointF( m_x[int( index )], m_y[int( index )] );
+    return QPointF( m_x[ index ], m_y[ index ] );
 }
 
 //! \return Array of the x-values
@@ -377,15 +408,15 @@ const T* QwtCPointerData< T >::yData() const
  */
 
 template< typename T >
-QwtCPointerValueData< T >::QwtCPointerValueData( const T* y, size_t size )
+QwtCPointerValueData< T >::QwtCPointerValueData( const T* y, qwtsizetype size )
     : m_y( y )
-    , m_size( size )
+    , m_size( qwtNormalizedIndex( size ) )
 {
 }
 
 //! \return Size of the data set
 template< typename T >
-size_t QwtCPointerValueData< T >::size() const
+qwtsizetype QwtCPointerValueData< T >::size() const
 {
     return m_size;
 }
@@ -397,9 +428,9 @@ size_t QwtCPointerValueData< T >::size() const
    \return Sample at position i
  */
 template< typename T >
-QPointF QwtCPointerValueData< T >::sample( size_t index ) const
+QPointF QwtCPointerValueData< T >::sample( qwtsizetype index ) const
 {
-    return QPointF( index, m_y[ int( index ) ] );
+    return QPointF( index, m_y[ index ] );
 }
 
 //! \return Array of the y-values

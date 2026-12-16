@@ -31,7 +31,7 @@ namespace
         {
         }
 
-        size_t size() const override
+        qwtsizetype size() const override
         {
             return m_size;
         }
@@ -39,7 +39,7 @@ namespace
       protected:
         QwtInterval m_radialInterval;
         QwtInterval m_azimuthInterval;
-        size_t m_size;
+        qwtsizetype m_size;
     };
 
     class SpiralData final : public Data
@@ -51,7 +51,7 @@ namespace
         {
         }
 
-        QwtPointPolar sample( size_t i ) const override
+        QwtPointPolar sample( qwtsizetype i ) const override
         {
             const double stepA = 4 * m_azimuthInterval.width() / m_size;
             const double a = m_azimuthInterval.minValue() + i * stepA;
@@ -80,7 +80,7 @@ namespace
         {
         }
 
-        QwtPointPolar sample( size_t i ) const override
+        QwtPointPolar sample( qwtsizetype i ) const override
         {
             const double stepA = m_azimuthInterval.width() / m_size;
             const double a = m_azimuthInterval.minValue() + i * stepA;

@@ -320,7 +320,7 @@ void QwtPlotHistogram::setSamples(
  */
 void QwtPlotHistogram::drawSeries( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     Q_UNUSED( canvasRect )
 
@@ -362,7 +362,7 @@ void QwtPlotHistogram::drawSeries( QPainter* painter,
  */
 void QwtPlotHistogram::drawOutline( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    int from, int to ) const
+    qwtsizetype from, qwtsizetype to ) const
 {
     const bool doAlign = QwtPainter::roundingAlignment( painter );
 
@@ -374,7 +374,7 @@ void QwtPlotHistogram::drawOutline( QPainter* painter,
     QwtIntervalSample previous;
 
     QPolygonF polygon;
-    for ( int i = from; i <= to; i++ )
+    for ( auto i = from; i <= to; i++ )
     {
         const QwtIntervalSample sample = this->sample( i );
 
@@ -447,14 +447,14 @@ void QwtPlotHistogram::drawOutline( QPainter* painter,
  */
 void QwtPlotHistogram::drawColumns( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    int from, int to ) const
+    qwtsizetype from, qwtsizetype to ) const
 {
     painter->setPen( m_data->pen );
     painter->setBrush( m_data->brush );
 
-    const QwtSeriesData< QwtIntervalSample >* series = data();
+    const auto series = data();
 
-    for ( int i = from; i <= to; i++ )
+    for ( auto i = from; i <= to; i++ )
     {
         const QwtIntervalSample sample = series->sample( i );
         if ( !sample.interval.isNull() )
@@ -479,16 +479,16 @@ void QwtPlotHistogram::drawColumns( QPainter* painter,
  */
 void QwtPlotHistogram::drawLines( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    int from, int to ) const
+    qwtsizetype from, qwtsizetype to ) const
 {
     const bool doAlign = QwtPainter::roundingAlignment( painter );
 
     painter->setPen( m_data->pen );
     painter->setBrush( Qt::NoBrush );
 
-    const QwtSeriesData< QwtIntervalSample >* series = data();
+    const auto series = data();
 
-    for ( int i = from; i <= to; i++ )
+    for ( auto i = from; i <= to; i++ )
     {
         const QwtIntervalSample sample = series->sample( i );
         if ( !sample.interval.isNull() )

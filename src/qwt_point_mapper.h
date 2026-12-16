@@ -11,6 +11,7 @@
 #define QWT_POINT_MAPPER_H
 
 #include "qwt_global.h"
+#include "qwt_qt_compat.h"
 #include <memory>
 
 class QwtScaleMap;
@@ -84,19 +85,19 @@ class QWT_EXPORT QwtPointMapper
     QRectF boundingRect() const;
 
     QPolygonF toPolygonF( const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QwtSeriesData< QPointF >* series, int from, int to ) const;
+        const QwtSeriesData< QPointF >*, qwtsizetype from, qwtsizetype to ) const;
 
     QPolygon toPolygon( const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QwtSeriesData< QPointF >* series, int from, int to ) const;
+        const QwtSeriesData< QPointF >*, qwtsizetype from, qwtsizetype to ) const;
 
     QPolygon toPoints( const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QwtSeriesData< QPointF >* series, int from, int to ) const;
+        const QwtSeriesData< QPointF >*, qwtsizetype from, qwtsizetype to ) const;
 
     QPolygonF toPointsF( const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QwtSeriesData< QPointF >* series, int from, int to ) const;
+        const QwtSeriesData< QPointF >*, qwtsizetype from, qwtsizetype to ) const;
 
     QImage toImage( const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QwtSeriesData< QPointF >* series, int from, int to,
+        const QwtSeriesData< QPointF >*, qwtsizetype from, qwtsizetype to,
         const QPen&, bool antialiased, uint numThreads ) const;
 
   private:

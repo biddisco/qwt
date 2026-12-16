@@ -51,7 +51,7 @@ static inline int qwtInterpolated( int from, int to, double ratio )
     return qRound( from + ratio * ( to - from ) );
 }
 
-static int qwtStartIndex( int from, double min, double max,
+static qwtsizetype qwtStartIndex( qwtsizetype from, double min, double max,
     const QwtSeriesData< QwtIntervalSample >* samples )
 {
     /*
@@ -78,7 +78,7 @@ static int qwtStartIndex( int from, double min, double max,
         }
     };
 
-    int idx;
+    qwtsizetype idx;
 
     if ( samples->firstSample().value < samples->lastSample().value )
     {
@@ -112,7 +112,8 @@ namespace
         LinesRenderer( Qt::Orientation,
             const QwtScaleMap&, const QwtScaleMap&, const QRectF& );
 
-        void addSamples( const QwtSeriesData< QwtIntervalSample >*, int from, int to );
+        void addSamples( const QwtSeriesData< QwtIntervalSample >*,
+            qwtsizetype from, qwtsizetype to );
 
         QVector< QLine > fillLines;
         QVector< QLine > borderLines;
@@ -197,7 +198,7 @@ namespace
     }
 
     void LinesRenderer::addSamples(
-        const QwtSeriesData< QwtIntervalSample >* samples, int from, int to )
+        const QwtSeriesData< QwtIntervalSample >* samples, qwtsizetype from, qwtsizetype to )
     {
         const double v1 = m_valueMap.invTransform( m_valueMin );
         const double v2 = m_valueMap.invTransform( m_valueMax );
@@ -206,7 +207,7 @@ namespace
 
         if ( from >= 0 )
         {
-            for ( int i = from; i <= to; i++ )
+            for ( auto i = from; i <= to; i++ )
             {
                 if ( addSample( samples->sample( i ) ) )
                     break;
@@ -342,7 +343,7 @@ namespace
 static void qwtDrawTubeLines(
     const QwtPlotIntervalCurve* curve, QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to)
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to)
 {
     LinesRenderer renderer( curve->orientation(), xMap, yMap, canvasRect );
     renderer.addSamples( curve->data(), from, to );
@@ -372,17 +373,17 @@ static void qwtDrawTubeLines(
 static void qwtDrawTube(
     const QwtPlotIntervalCurve* curve, QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to )
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to )
 {
     const bool doAlign = QwtPainter::roundingAlignment( painter );
 
     painter->save();
 
-    const size_t size = to - from + 1;
+    const auto size = to - from + 1;
     QPolygonF polygon( 2 * size );
     QPointF* points = polygon.data();
 
-    for ( uint i = 0; i < size; i++ )
+    for ( qwtsizetype i = 0; i < size; i++ )
     {
         QPointF& minValue = points[i];
         QPointF& maxValue = points[2 * size - 1 - i];
@@ -459,11 +460,13 @@ static void qwtDrawTube(
 
             QPolygonF p( size );
 
-            std::memcpy( p.data(), points, size * sizeof( QPointF ) );
+            const auto nbytes = static_cast< size_t >( size ) * sizeof( QPointF );
+
+            std::memcpy( p.data(), points, nbytes );
             QwtPainter::drawPolyline( painter,
                 QwtClipper::clippedPolygonF( clipRect, p ) );
 
-            std::memcpy( p.data(), points + size, size * sizeof( QPointF ) );
+            std::memcpy( p.data(), points + size, nbytes );
             QwtPainter::drawPolyline( painter,
                 QwtClipper::clippedPolygonF( clipRect, p ) );
         }
@@ -734,7 +737,7 @@ QRectF QwtPlotIntervalCurve::boundingRect() const
  */
 void QwtPlotIntervalCurve::drawSeries( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     if ( to < 0 )
         to = dataSize() - 1;
@@ -775,7 +778,8 @@ void QwtPlotIntervalCurve::drawSeries( QPainter* painter,
  */
 void QwtPlotIntervalCurve::drawTube(
     QPainter* painter, const QwtScaleMap& xMap,
-    const QwtScaleMap& yMap, const QRectF& canvasRect, int from, int to) const
+    const QwtScaleMap& yMap, const QRectF& canvasRect,
+    qwtsizetype from, qwtsizetype to) const
 {
     if ( ( m_data->pen.style() == Qt::NoPen ) &&
         ( m_data->brush.style() == Qt::NoBrush ) )
@@ -808,7 +812,7 @@ void QwtPlotIntervalCurve::drawTube(
 void QwtPlotIntervalCurve::drawSymbols(
     QPainter* painter, const QwtIntervalSymbol& symbol,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     painter->save();
 
@@ -827,7 +831,7 @@ void QwtPlotIntervalCurve::drawSymbols(
 
     const bool doClip = m_data->paintAttributes & ClipSymbol;
 
-    for ( int i = from; i <= to; i++ )
+    for ( qwtsizetype i = from; i <= to; i++ )
     {
         const QwtIntervalSample s = sample( i );
 

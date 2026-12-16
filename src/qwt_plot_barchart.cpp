@@ -87,7 +87,7 @@ void QwtPlotBarChart::setSamples(
     QVector< QPointF > points;
     points.reserve( samples.size() );
 
-    for ( int i = 0; i < samples.size(); i++ )
+    for ( qwtsizetype i = 0; i < samples.size(); i++ )
         points += QPointF( i, samples[ i ] );
 
     setData( new QwtPointSeriesData( points ) );
@@ -172,8 +172,7 @@ QwtPlotBarChart::LegendMode QwtPlotBarChart::legendMode() const
  */
 QRectF QwtPlotBarChart::boundingRect() const
 {
-    const size_t numSamples = dataSize();
-    if ( numSamples == 0 )
+    if ( dataSize() <= 0 )
         return QwtPlotSeriesItem::boundingRect();
 
     QRectF rect = QwtPlotSeriesItem::boundingRect();
@@ -209,7 +208,7 @@ QRectF QwtPlotBarChart::boundingRect() const
  */
 void QwtPlotBarChart::drawSeries( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     if ( to < 0 )
         to = dataSize() - 1;
@@ -226,7 +225,7 @@ void QwtPlotBarChart::drawSeries( QPainter* painter,
 
     painter->save();
 
-    for ( int i = from; i <= to; i++ )
+    for ( qwtsizetype i = from; i <= to; i++ )
     {
         drawSample( painter, xMap, yMap,
             canvasRect, interval, i, sample( i ) );
@@ -301,7 +300,7 @@ QwtColumnRect QwtPlotBarChart::columnRect(
    \param yMap y map
    \param canvasRect Contents rect of the canvas
    \param boundingInterval Bounding interval of sample values
-   \param index Index of the sample
+   \param sampleIndex Index of the sample
    \param sample Value of the sample
 
    \sa drawSeries()
@@ -309,12 +308,12 @@ QwtColumnRect QwtPlotBarChart::columnRect(
 void QwtPlotBarChart::drawSample( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
     const QRectF& canvasRect, const QwtInterval& boundingInterval,
-    int index, const QPointF& sample ) const
+    qwtsizetype sampleIndex, const QPointF& sample ) const
 {
     const QwtColumnRect barRect = columnRect( xMap, yMap,
         canvasRect, boundingInterval, sample );
 
-    drawBar( painter, index, sample, barRect );
+    drawBar( painter, sampleIndex, sample, barRect );
 }
 
 /*!
@@ -326,11 +325,10 @@ void QwtPlotBarChart::drawSample( QPainter* painter,
    \param rect Bounding rectangle of the bar
  */
 void QwtPlotBarChart::drawBar( QPainter* painter,
-    int sampleIndex, const QPointF& sample,
+    qwtsizetype sampleIndex, const QPointF& sample,
     const QwtColumnRect& rect ) const
 {
-    const QwtColumnSymbol* specialSym =
-        specialSymbol( sampleIndex, sample );
+    const auto specialSym = specialSymbol( sampleIndex, sample );
 
     const QwtColumnSymbol* sym = specialSym;
     if ( sym == nullptr )
@@ -362,7 +360,7 @@ void QwtPlotBarChart::drawBar( QPainter* painter,
    \return nullptr, indicating to use the default symbol
  */
 QwtColumnSymbol* QwtPlotBarChart::specialSymbol(
-    int sampleIndex, const QPointF& sample ) const
+    qwtsizetype sampleIndex, const QPointF& sample ) const
 {
     Q_UNUSED( sampleIndex );
     Q_UNUSED( sample );
@@ -383,7 +381,7 @@ QwtColumnSymbol* QwtPlotBarChart::specialSymbol(
    \return An empty text
    \sa LegendBarTitles
  */
-QwtText QwtPlotBarChart::barTitle( int sampleIndex ) const
+QwtText QwtPlotBarChart::barTitle( qwtsizetype sampleIndex ) const
 {
     Q_UNUSED( sampleIndex );
     return QwtText();
@@ -406,10 +404,10 @@ QList< QwtLegendData > QwtPlotBarChart::legendData() const
 
     if ( m_data->legendMode == LegendBarTitles )
     {
-        const size_t numSamples = dataSize();
+        const auto numSamples = dataSize();
         list.reserve( numSamples );
 
-        for ( size_t i = 0; i < numSamples; i++ )
+        for ( auto i = 0; i < numSamples; i++ )
         {
             QwtLegendData data;
 

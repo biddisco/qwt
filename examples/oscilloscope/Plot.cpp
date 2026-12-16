@@ -90,12 +90,12 @@ namespace
             return SignalData::instance();
         }
 
-        QPointF sample( size_t index ) const override
+        QPointF sample( qwtsizetype index ) const override
         {
             return SignalData::instance().value( index );
         }
 
-        size_t size() const override
+        qwtsizetype size() const override
         {
             return SignalData::instance().size();
         }

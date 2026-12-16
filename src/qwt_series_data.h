@@ -13,6 +13,7 @@
 #include "qwt_global.h"
 #include "qwt_samples.h"
 #include "qwt_point_3d.h"
+#include "qwt_qt_compat.h"
 
 #include <qvector.h>
 #include <qrect.h>
@@ -55,23 +56,15 @@ class QwtSeriesData
     //! Destructor
     virtual ~QwtSeriesData();
 
-#ifndef QWT_PYTHON_WRAPPER
-
     //! \return Number of samples
-    virtual size_t size() const = 0;
+    virtual qwtsizetype size() const = 0;
 
     /*!
        Return a sample
        \param i Index
        \return Sample at position i
      */
-    virtual T sample( size_t i ) const = 0;
-
-#else
-    // Needed for generating the python bindings, but not for using them !
-    virtual size_t size() const { return 0; }
-    virtual T sample( size_t i ) const { return T(); }
-#endif
+    virtual T sample( qwtsizetype i ) const = 0;
 
     /*!
         Returns the first sample in the list.
@@ -171,7 +164,7 @@ class QwtArraySeriesData : public QwtSeriesData< T >
     const QVector< T > samples() const;
 
     //! \return Number of samples
-    size_t size() const override;
+    qwtsizetype size() const override;
 
     /*!
        \return Sample at a specific position
@@ -179,7 +172,7 @@ class QwtArraySeriesData : public QwtSeriesData< T >
        \param index Index
        \return Sample at position index
      */
-    T sample( size_t index ) const override;
+    T sample( qwtsizetype index ) const override;
 
   protected:
     //! Vector of samples
@@ -211,15 +204,15 @@ const QVector< T > QwtArraySeriesData< T >::samples() const
 }
 
 template< typename T >
-size_t QwtArraySeriesData< T >::size() const
+qwtsizetype QwtArraySeriesData< T >::size() const
 {
     return m_samples.size();
 }
 
 template< typename T >
-T QwtArraySeriesData< T >::sample( size_t i ) const
+T QwtArraySeriesData< T >::sample( qwtsizetype i ) const
 {
-    return m_samples[ static_cast< int >( i ) ];
+    return m_samples[ qwtQtIndexCast( i ) ];
 }
 
 //! Interface for iterating over an array of points
@@ -240,26 +233,26 @@ typedef QwtArraySeriesData< QwtVectorFieldSample > QwtVectorFieldData;
 //!  Interface for iterating over an array of OHLC samples
 typedef QwtArraySeriesData< QwtOHLCSample > QwtTradingChartData;
 
-QWT_EXPORT QRectF qwtBoundingRect(
-    const QwtSeriesData< QPointF >&, int from = 0, int to = -1 );
+QWT_EXPORT QRectF qwtBoundingRect( const QwtSeriesData< QPointF >&,
+    qwtsizetype from = 0, qwtsizetype to = -1 );
 
-QWT_EXPORT QRectF qwtBoundingRect(
-    const QwtSeriesData< QwtPoint3D >&, int from = 0, int to = -1 );
+QWT_EXPORT QRectF qwtBoundingRect( const QwtSeriesData< QwtPoint3D >&,
+    qwtsizetype from = 0, qwtsizetype to = -1 );
 
-QWT_EXPORT QRectF qwtBoundingRect(
-    const QwtSeriesData< QwtPointPolar >&, int from = 0, int to = -1 );
+QWT_EXPORT QRectF qwtBoundingRect( const QwtSeriesData< QwtPointPolar >&,
+    qwtsizetype from = 0, qwtsizetype to = -1 );
 
-QWT_EXPORT QRectF qwtBoundingRect(
-    const QwtSeriesData< QwtIntervalSample >&, int from = 0, int to = -1 );
+QWT_EXPORT QRectF qwtBoundingRect( const QwtSeriesData< QwtIntervalSample >&,
+    qwtsizetype from = 0, qwtsizetype to = -1 );
 
-QWT_EXPORT QRectF qwtBoundingRect(
-    const QwtSeriesData< QwtSetSample >&, int from = 0, int to = -1 );
+QWT_EXPORT QRectF qwtBoundingRect( const QwtSeriesData< QwtSetSample >&,
+    qwtsizetype from = 0, qwtsizetype to = -1 );
 
-QWT_EXPORT QRectF qwtBoundingRect(
-    const QwtSeriesData< QwtOHLCSample >&, int from = 0, int to = -1 );
+QWT_EXPORT QRectF qwtBoundingRect( const QwtSeriesData< QwtOHLCSample >&,
+    qwtsizetype from = 0, qwtsizetype to = -1 );
 
-QWT_EXPORT QRectF qwtBoundingRect(
-    const QwtSeriesData< QwtVectorFieldSample >&, int from = 0, int to = -1 );
+QWT_EXPORT QRectF qwtBoundingRect( const QwtSeriesData< QwtVectorFieldSample >&,
+    qwtsizetype from = 0, qwtsizetype to = -1 );
 
 /*!
     Binary search for a sorted series of samples
@@ -286,7 +279,7 @@ QWT_EXPORT QRectF qwtBoundingRect(
 
       QLineF curveLineAt( const QwtPlotCurve *curve, double x )
       {
-          int index = qwtUpperSampleIndex<QPointF>(
+          auto index = qwtUpperSampleIndex<QPointF>(
  * curve->data(), x, compareX() );
 
           if ( index == -1 &&
@@ -317,21 +310,21 @@ QWT_EXPORT QRectF qwtBoundingRect(
         by the lessThan object
  */
 template< typename T, typename LessThan >
-inline int qwtUpperSampleIndex( const QwtSeriesData< T >& series,
+inline qwtsizetype qwtUpperSampleIndex( const QwtSeriesData< T >& series,
     double value, LessThan lessThan  )
 {
-    const int indexMax = series.size() - 1;
+    const qwtsizetype indexMax = series.size() - 1;
 
     if ( indexMax < 0 || !lessThan( value, series.sample( indexMax ) ) )
         return -1;
 
-    int indexMin = 0;
-    int n = indexMax;
+    qwtsizetype indexMin = 0;
+    qwtsizetype n = indexMax;
 
     while ( n > 0 )
     {
-        const int half = n >> 1;
-        const int indexMid = indexMin + half;
+        const qwtsizetype half = n >> 1;
+        const qwtsizetype indexMid = indexMin + half;
 
         if ( lessThan( value, series.sample( indexMid ) ) )
         {

@@ -82,7 +82,7 @@ namespace
         }
 
         QwtColumnSymbol* specialSymbol(
-            int index, const QPointF& ) const override
+            qwtsizetype index, const QPointF& ) const override
         {
             // we want to have individual colors for each bar
 
@@ -99,7 +99,7 @@ namespace
             return symbol;
         }
 
-        QwtText barTitle( int sampleIndex ) const override
+        QwtText barTitle( qwtsizetype sampleIndex ) const override
         {
             QwtText title;
             if ( sampleIndex >= 0 && sampleIndex < m_distros.size() )

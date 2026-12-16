@@ -88,23 +88,23 @@ class QWT_EXPORT QwtPlotBarChart
 
     void drawSeries( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const override;
+        const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const override;
 
     QRectF boundingRect() const override;
 
     virtual QwtColumnSymbol* specialSymbol(
-        int sampleIndex, const QPointF& ) const;
+        qwtsizetype sampleIndex, const QPointF& ) const;
 
-    virtual QwtText barTitle( int sampleIndex ) const;
+    virtual QwtText barTitle( qwtsizetype sampleIndex ) const;
 
   protected:
     virtual void drawSample( QPainter* painter,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
         const QRectF& canvasRect, const QwtInterval& boundingInterval,
-        int index, const QPointF& sample ) const;
+        qwtsizetype sampleIndex, const QPointF& sample ) const;
 
     virtual void drawBar( QPainter*,
-        int sampleIndex, const QPointF& sample,
+        qwtsizetype sampleIndex, const QPointF& sample,
         const QwtColumnRect& ) const;
 
     QwtColumnRect columnRect(

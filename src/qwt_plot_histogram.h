@@ -111,7 +111,7 @@ class QWT_EXPORT QwtPlotHistogram
 
     void drawSeries( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const override;
+        const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const override;
 
     QRectF boundingRect() const override;
 
@@ -126,15 +126,15 @@ class QWT_EXPORT QwtPlotHistogram
 
     void drawColumns( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        int from, int to ) const;
+        qwtsizetype from, qwtsizetype to ) const;
 
     void drawOutline( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        int from, int to ) const;
+        qwtsizetype from, qwtsizetype to ) const;
 
     void drawLines( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        int from, int to ) const;
+        qwtsizetype from, qwtsizetype to ) const;
 
   private:
     void flushPolygon( QPainter*, double baseLine, QPolygonF& ) const;

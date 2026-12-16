@@ -19,7 +19,7 @@
 
 static inline void qwtRenderItem(
     QPainter* painter, const QRect& canvasRect,
-    QwtPlotSeriesItem* seriesItem, int from, int to )
+    QwtPlotSeriesItem* seriesItem, qwtsizetype from, qwtsizetype to )
 {
     // A minor performance improvement is possible
     // with caching the maps. TODO ...
@@ -50,8 +50,8 @@ class QwtPlotDirectPainter::PrivateData
     QPainter painter;
 
     QwtPlotSeriesItem* seriesItem = nullptr;
-    int from = 0;
-    int to = 0;
+    qwtsizetype from = 0;
+    qwtsizetype to = 0;
 };
 
 //! Constructor
@@ -161,7 +161,7 @@ QRegion QwtPlotDirectPainter::clipRegion() const
          series will be painted to its last point.
  */
 void QwtPlotDirectPainter::drawSeries(
-    QwtPlotSeriesItem* seriesItem, int from, int to )
+    QwtPlotSeriesItem* seriesItem, qwtsizetype from, qwtsizetype to )
 {
     if ( seriesItem == nullptr || seriesItem->plot() == nullptr )
         return;

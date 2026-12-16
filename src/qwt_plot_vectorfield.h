@@ -137,7 +137,7 @@ class QWT_EXPORT QwtPlotVectorField
     QRectF boundingRect() const override;
 
     void drawSeries( QPainter*, const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const override;
+        const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const override;
 
     int rtti() const override;
 
@@ -149,7 +149,7 @@ class QWT_EXPORT QwtPlotVectorField
   protected:
     virtual void drawSymbols( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const;
+        const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const;
 
     virtual void drawSymbol( QPainter*,
         double x, double y, double vx, double vy ) const;

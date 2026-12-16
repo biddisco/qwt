@@ -369,7 +369,7 @@ QRectF QwtPlotTradingCurve::boundingRect() const
  */
 void QwtPlotTradingCurve::drawSeries( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     if ( to < 0 )
         to = dataSize() - 1;
@@ -402,7 +402,7 @@ void QwtPlotTradingCurve::drawSeries( QPainter* painter,
  */
 void QwtPlotTradingCurve::drawSymbols( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     const QRectF tr = QwtScaleMap::invTransform( xMap, yMap, canvasRect );
 
@@ -444,7 +444,7 @@ void QwtPlotTradingCurve::drawSymbols( QPainter* painter,
 
     painter->setPen( pen );
 
-    for ( int i = from; i <= to; i++ )
+    for ( qwtsizetype i = from; i <= to; i++ )
     {
         const QwtOHLCSample s = sample( i );
 

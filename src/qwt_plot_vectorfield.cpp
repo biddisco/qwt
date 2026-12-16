@@ -52,7 +52,7 @@ static QwtInterval qwtMagnitudeRange(
     double min = s0.vx * s0.vx + s0.vy * s0.vy;
     double max = min;
 
-    for ( uint i = 1; i < series->size(); i++ )
+    for ( qwtsizetype i = 1; i < series->size(); i++ )
     {
         const QwtVectorFieldSample s = series->sample( i );
         const double l = s.vx * s.vx + s.vy * s.vy;
@@ -786,7 +786,7 @@ QwtGraphic QwtPlotVectorField::legendIcon(
  */
 void QwtPlotVectorField::drawSeries( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     if ( !painter || dataSize() <= 0 )
         return;
@@ -826,7 +826,7 @@ void QwtPlotVectorField::drawSeries( QPainter* painter,
  */
 void QwtPlotVectorField::drawSymbols( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     const bool doAlign = QwtPainter::roundingAlignment( painter );
     const bool doClip = false;
@@ -876,7 +876,7 @@ void QwtPlotVectorField::drawSymbols( QPainter* painter,
         FilterMatrix matrix( dataRect, canvasRect, canvasRasterSize );
 #endif
 
-        for ( int i = from; i <= to; i++ )
+        for ( qwtsizetype i = from; i <= to; i++ )
         {
             const QwtVectorFieldSample sample = series->sample( i );
             if ( !sample.isNull() )
@@ -889,7 +889,7 @@ void QwtPlotVectorField::drawSymbols( QPainter* painter,
         const int numEntries = matrix.numRows() * matrix.numColumns();
         const FilterMatrix::Entry* entries = matrix.entries();
 
-        for ( int i = 0; i < numEntries; i++ )
+        for ( qwtsizetype i = 0; i < numEntries; i++ )
         {
             const FilterMatrix::Entry& entry = entries[i];
 
@@ -914,7 +914,7 @@ void QwtPlotVectorField::drawSymbols( QPainter* painter,
     }
     else
     {
-        for ( int i = from; i <= to; i++ )
+        for ( qwtsizetype i = from; i <= to; i++ )
         {
             const QwtVectorFieldSample sample = series->sample( i );
 

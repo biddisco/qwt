@@ -44,7 +44,7 @@ static inline double qwtRoundValueF( double value )
 }
 
 static Qt::Orientation qwtProbeOrientation(
-    const QwtSeriesData< QPointF >* series, int from, int to )
+    const QwtSeriesData< QPointF >* series, qwtsizetype from, qwtsizetype to )
 {
     if ( to - from < 20 )
     {
@@ -58,11 +58,11 @@ static Qt::Orientation qwtProbeOrientation(
     if ( x0 == xn )
         return Qt::Vertical;
 
-    const int step = ( to - from ) / 10;
+    const auto step = ( to - from ) / 10;
     const bool isIncreasing = xn > x0;
 
     double x1 = x0;
-    for ( int i = from + step; i < to; i += step )
+    for ( auto i = from + step; i < to; i += step )
     {
         const double x2 = series->sample( i ).x();
         if ( x2 != x1 )
@@ -185,7 +185,7 @@ namespace
 
 template< class Polygon, class Point, class PolygonQuadrupel >
 static Polygon qwtMapPointsQuad( const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QwtSeriesData< QPointF >* series, int from, int to )
+    const QwtSeriesData< QPointF >* series, qwtsizetype from, qwtsizetype to )
 {
     const QPointF sample0 = series->sample( from );
 
@@ -194,7 +194,7 @@ static Polygon qwtMapPointsQuad( const QwtScaleMap& xMap, const QwtScaleMap& yMa
         qwtRoundValue( yMap.transform( sample0.y() ) ) );
 
     Polygon polyline;
-    for ( int i = from; i <= to; i++ )
+    for ( auto i = from; i <= to; i++ )
     {
         const QPointF sample = series->sample( i );
 
@@ -215,7 +215,7 @@ static Polygon qwtMapPointsQuad( const QwtScaleMap& xMap, const QwtScaleMap& yMa
 template< class Polygon, class Point, class PolygonQuadrupel >
 static Polygon qwtMapPointsQuad( const Polygon& polyline )
 {
-    const int numPoints = polyline.size();
+    const auto numPoints = polyline.size();
 
     if ( numPoints < 3 )
         return polyline;
@@ -227,7 +227,7 @@ static Polygon qwtMapPointsQuad( const Polygon& polyline )
     PolygonQuadrupel q;
     q.start( points[0].x(), points[0].y() );
 
-    for ( int i = 0; i < numPoints; i++ )
+    for ( qwtsizetype i = 0; i < numPoints; i++ )
     {
         const int x = points[i].x();
         const int y = points[i].y();
@@ -246,7 +246,7 @@ static Polygon qwtMapPointsQuad( const Polygon& polyline )
 
 template< class Polygon, class Point >
 static Polygon qwtMapPointsQuad( const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QwtSeriesData< QPointF >* series, int from, int to )
+    const QwtSeriesData< QPointF >* series, qwtsizetype from, qwtsizetype to )
 {
     Polygon polyline;
     if ( from > to )
@@ -284,8 +284,8 @@ class QwtDotsCommand
 {
   public:
     const QwtSeriesData< QPointF >* series;
-    int from;
-    int to;
+    qwtsizetype from;
+    qwtsizetype to;
     QRgb rgb;
 };
 
@@ -302,7 +302,7 @@ static void qwtRenderDots(
     const int x0 = pos.x();
     const int y0 = pos.y();
 
-    for ( int i = command.from; i <= command.to; i++ )
+    for ( auto i = command.from; i <= command.to; i++ )
     {
         const QPointF sample = command.series->sample( i );
 
@@ -347,12 +347,12 @@ static inline Polygon qwtToPoints(
     const QRectF& boundingRect,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
     const QwtSeriesData< QPointF >* series,
-    int from, int to, Round round )
+    qwtsizetype from, qwtsizetype to, Round round )
 {
     Polygon polyline( to - from + 1 );
     Point* points = polyline.data();
 
-    int numPoints = 0;
+    qwtsizetype numPoints = 0;
 
     if ( boundingRect.isValid() )
     {
@@ -360,7 +360,7 @@ static inline Polygon qwtToPoints(
         // filtering out all points outside of
         // the bounding rectangle
 
-        for ( int i = from; i <= to; i++ )
+        for ( auto i = from; i <= to; i++ )
         {
             const QPointF sample = series->sample( i );
 
@@ -383,7 +383,7 @@ static inline Polygon qwtToPoints(
         // simply iterating over all values
         // without any filtering
 
-        for ( int i = from; i <= to; i++ )
+        for ( auto i = from; i <= to; i++ )
         {
             const QPointF sample = series->sample( i );
 
@@ -404,7 +404,7 @@ static inline QPolygon qwtToPointsI(
     const QRectF& boundingRect,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
     const QwtSeriesData< QPointF >* series,
-    int from, int to )
+    qwtsizetype from, qwtsizetype to )
 {
     return qwtToPoints< QPolygon, QPoint >(
         boundingRect, xMap, yMap, series, from, to, QwtRoundI() );
@@ -415,7 +415,7 @@ static inline QPolygonF qwtToPointsF(
     const QRectF& boundingRect,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
     const QwtSeriesData< QPointF >* series,
-    int from, int to, Round round )
+    qwtsizetype from, qwtsizetype to, Round round )
 {
     return qwtToPoints< QPolygonF, QPointF >(
         boundingRect, xMap, yMap, series, from, to, round );
@@ -428,7 +428,7 @@ template< class Polygon, class Point, class Round >
 static inline Polygon qwtToPolylineFiltered(
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
     const QwtSeriesData< QPointF >* series,
-    int from, int to, Round round )
+    qwtsizetype from, qwtsizetype to, Round round )
 {
     // in curves with many points consecutive points
     // are often mapped to the same position. As this might
@@ -444,7 +444,7 @@ static inline Polygon qwtToPolylineFiltered(
     points[0].ry() = round( yMap.transform( sample0.y() ) );
 
     int pos = 0;
-    for ( int i = from + 1; i <= to; i++ )
+    for ( auto i = from + 1; i <= to; i++ )
     {
         const QPointF sample = series->sample( i );
 
@@ -462,7 +462,7 @@ static inline Polygon qwtToPolylineFiltered(
 static inline QPolygon qwtToPolylineFilteredI(
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
     const QwtSeriesData< QPointF >* series,
-    int from, int to )
+    qwtsizetype from, qwtsizetype to )
 {
     return qwtToPolylineFiltered< QPolygon, QPoint >(
         xMap, yMap, series, from, to, QwtRoundI() );
@@ -472,7 +472,7 @@ template< class Round >
 static inline QPolygonF qwtToPolylineFilteredF(
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
     const QwtSeriesData< QPointF >* series,
-    int from, int to, Round round )
+    qwtsizetype from, qwtsizetype to, Round round )
 {
     return qwtToPolylineFiltered< QPolygonF, QPointF >(
         xMap, yMap, series, from, to, round );
@@ -482,7 +482,7 @@ template< class Polygon, class Point >
 static inline Polygon qwtToPointsFiltered(
     const QRectF& boundingRect,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QwtSeriesData< QPointF >* series, int from, int to )
+    const QwtSeriesData< QPointF >* series, qwtsizetype from, qwtsizetype to )
 {
     // F.e. in scatter plots ( no connecting lines ) we
     // can sort out all duplicates ( not only consecutive points )
@@ -493,7 +493,7 @@ static inline Polygon qwtToPointsFiltered(
     QwtPixelMatrix pixelMatrix( boundingRect.toAlignedRect() );
 
     int numPoints = 0;
-    for ( int i = from; i <= to; i++ )
+    for ( auto i = from; i <= to; i++ )
     {
         const QPointF sample = series->sample( i );
 
@@ -516,7 +516,7 @@ static inline Polygon qwtToPointsFiltered(
 static inline QPolygon qwtToPointsFilteredI(
     const QRectF& boundingRect,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QwtSeriesData< QPointF >* series, int from, int to )
+    const QwtSeriesData< QPointF >* series, qwtsizetype from, qwtsizetype to )
 {
     return qwtToPointsFiltered< QPolygon, QPoint >(
         boundingRect, xMap, yMap, series, from, to );
@@ -525,7 +525,7 @@ static inline QPolygon qwtToPointsFilteredI(
 static inline QPolygonF qwtToPointsFilteredF(
     const QRectF& boundingRect,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QwtSeriesData< QPointF >* series, int from, int to )
+    const QwtSeriesData< QPointF >* series, qwtsizetype from, qwtsizetype to )
 {
     return qwtToPointsFiltered< QPolygonF, QPointF >(
         boundingRect, xMap, yMap, series, from, to );
@@ -640,7 +640,7 @@ QRectF QwtPointMapper::boundingRect() const
  */
 QPolygonF QwtPointMapper::toPolygonF(
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QwtSeriesData< QPointF >* series, int from, int to ) const
+    const QwtSeriesData< QPointF >* series, qwtsizetype from, qwtsizetype to ) const
 {
     QPolygonF polyline;
 
@@ -695,7 +695,7 @@ QPolygonF QwtPointMapper::toPolygonF(
  */
 QPolygon QwtPointMapper::toPolygon(
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QwtSeriesData< QPointF >* series, int from, int to ) const
+    const QwtSeriesData< QPointF >* series, qwtsizetype from, qwtsizetype to ) const
 {
     QPolygon polyline;
 
@@ -752,7 +752,7 @@ QPolygon QwtPointMapper::toPolygon(
  */
 QPolygonF QwtPointMapper::toPointsF(
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QwtSeriesData< QPointF >* series, int from, int to ) const
+    const QwtSeriesData< QPointF >* series, qwtsizetype from, qwtsizetype to ) const
 {
     QPolygonF points;
 
@@ -826,7 +826,7 @@ QPolygonF QwtPointMapper::toPointsF(
  */
 QPolygon QwtPointMapper::toPoints(
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QwtSeriesData< QPointF >* series, int from, int to ) const
+    const QwtSeriesData< QPointF >* series, qwtsizetype from, qwtsizetype to ) const
 {
     QPolygon points;
 
@@ -876,7 +876,7 @@ QPolygon QwtPointMapper::toPoints(
  */
 QImage QwtPointMapper::toImage(
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QwtSeriesData< QPointF >* series, int from, int to,
+    const QwtSeriesData< QPointF >* series, qwtsizetype from, qwtsizetype to,
     const QPen& pen, bool antialiased, uint numThreads ) const
 {
     Q_UNUSED( antialiased )
@@ -914,14 +914,14 @@ QImage QwtPointMapper::toImage(
         command.rgb = pen.color().rgba();
 
 #if QWT_USE_THREADS
-        const int numPoints = ( to - from + 1 ) / numThreads;
+        const auto numPoints = ( to - from + 1 ) / numThreads;
 
         QList< QFuture< void > > futures;
         for ( uint i = 0; i < numThreads; i++ )
         {
             const QPoint pos = rect.topLeft();
 
-            const int index0 = from + i * numPoints;
+            const auto index0 = from + i * numPoints;
             if ( i == numThreads - 1 )
             {
                 command.from = index0;
@@ -956,10 +956,10 @@ QImage QwtPointMapper::toImage(
         painter.setPen( pen );
         painter.setRenderHint( QPainter::Antialiasing, antialiased );
 
-        const int chunkSize = 1000;
-        for ( int i = from; i <= to; i += chunkSize )
+        const qwtsizetype chunkSize = 1000;
+        for ( auto i = from; i <= to; i += chunkSize )
         {
-            const int indexTo = qMin( i + chunkSize - 1, to );
+            const auto indexTo = qMin( i + chunkSize - 1, to );
             const QPolygon points = toPoints(
                 xMap, yMap, series, i, indexTo );
 

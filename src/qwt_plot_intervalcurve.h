@@ -129,7 +129,7 @@ class QWT_EXPORT QwtPlotIntervalCurve
 
     void drawSeries( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const override;
+        const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const override;
 
     QRectF boundingRect() const override;
     QwtGraphic legendIcon( int index, const QSizeF& ) const override;
@@ -140,11 +140,11 @@ class QWT_EXPORT QwtPlotIntervalCurve
 
     virtual void drawTube( QPainter*,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const;
+        const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const;
 
     virtual void drawSymbols( QPainter*, const QwtIntervalSymbol&,
         const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, int from, int to ) const;
+        const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const;
 
   private:
     class PrivateData;

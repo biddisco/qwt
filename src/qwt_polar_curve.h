@@ -89,8 +89,8 @@ class QWT_EXPORT QwtPolarCurve : public QwtPolarItem
     void setData( QwtSeriesData< QwtPointPolar >* data );
     inline const QwtSeriesData< QwtPointPolar >* data() const;
 
-    size_t dataSize() const;
-    inline QwtPointPolar sample( int i ) const;
+    qwtsizetype dataSize() const;
+    inline QwtPointPolar sample( qwtsizetype i ) const;
 
     void setPen( const QPen& );
     const QPen& pen() const;
@@ -111,7 +111,7 @@ class QWT_EXPORT QwtPolarCurve : public QwtPolarItem
 
     virtual void draw( QPainter*,
         const QwtScaleMap& azimuthMap, const QwtScaleMap& radialMap,
-        const QPointF& pole, int from, int to ) const;
+        const QPointF& pole, qwtsizetype from, qwtsizetype to ) const;
 
     QwtInterval boundingInterval( int scaleId ) const override;
     QwtGraphic legendIcon( int index, const QSizeF& ) const override;
@@ -119,15 +119,15 @@ class QWT_EXPORT QwtPolarCurve : public QwtPolarItem
   protected:
     virtual void drawCurve( QPainter*, int style,
         const QwtScaleMap& azimuthMap, const QwtScaleMap& radialMap,
-        const QPointF& pole, int from, int to ) const;
+        const QPointF& pole, qwtsizetype from, qwtsizetype to ) const;
 
     virtual void drawSymbols( QPainter*, const QwtSymbol&,
         const QwtScaleMap& azimuthMap, const QwtScaleMap& radialMap,
-        const QPointF& pole, int from, int to ) const;
+        const QPointF& pole, qwtsizetype from, qwtsizetype to ) const;
 
     void drawLines( QPainter*,
         const QwtScaleMap& azimuthMap, const QwtScaleMap& radialMap,
-        const QPointF& pole, int from, int to ) const;
+        const QPointF& pole, qwtsizetype from, qwtsizetype to ) const;
 
   private:
     QwtSeriesData< QwtPointPolar >* m_series = nullptr;
@@ -146,7 +146,7 @@ inline const QwtSeriesData< QwtPointPolar >* QwtPolarCurve::data() const
     \param i index
     \return point at position i
  */
-inline QwtPointPolar QwtPolarCurve::sample( int i ) const
+inline QwtPointPolar QwtPolarCurve::sample( qwtsizetype i ) const
 {
     return m_series->sample( i );
 }

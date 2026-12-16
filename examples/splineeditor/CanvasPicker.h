@@ -6,6 +6,7 @@
 #pragma once
 
 #include <QwtGlobal>
+#include <qwt_qt_compat.h>
 #include <QObject>
 
 class QPointF;
@@ -26,6 +27,6 @@ class CanvasPicker : public QObject
     const QwtPlot* plot() const;
 
     QwtPlotCurve* m_selectedCurve;
-    int m_selectedPoint;
+    qwtsizetype m_selectedPoint;
     const bool m_sortedX;
 };

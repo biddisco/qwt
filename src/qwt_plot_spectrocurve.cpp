@@ -224,13 +224,17 @@ double QwtPlotSpectroCurve::penWidth() const
  */
 void QwtPlotSpectroCurve::drawSeries( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
-    if ( !painter || dataSize() <= 0 )
+    if ( painter == nullptr )
+        return;
+
+    const auto n = dataSize();
+    if ( n <= 0 )
         return;
 
     if ( to < 0 )
-        to = dataSize() - 1;
+        to = n - 1;
 
     if ( from < 0 )
         from = 0;
@@ -256,7 +260,7 @@ void QwtPlotSpectroCurve::drawSeries( QPainter* painter,
  */
 void QwtPlotSpectroCurve::drawDots( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     if ( !m_data->colorRange.isValid() )
         return;
@@ -269,7 +273,7 @@ void QwtPlotSpectroCurve::drawDots( QPainter* painter,
 
     const QwtSeriesData< QwtPoint3D >* series = data();
 
-    for ( int i = from; i <= to; i++ )
+    for ( auto i = from; i <= to; i++ )
     {
         const QwtPoint3D sample = series->sample( i );
 

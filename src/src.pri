@@ -40,6 +40,7 @@ HEADERS += \
     qwt_pixel_matrix.h \
     qwt_point_3d.h \
     qwt_point_polar.h \
+    qwt_qt_compat.h \
     qwt_round_scale_draw.h \
     qwt_scale_div.h \
     qwt_scale_draw.h \

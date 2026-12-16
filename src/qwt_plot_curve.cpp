@@ -59,13 +59,14 @@ static void qwtUpdateLegendIconSize( QwtPlotCurve* curve )
     }
 }
 
-static int qwtVerifyRange( int size, int& i1, int& i2 )
+static qwtsizetype qwtVerifyRange(
+    qwtsizetype size, qwtsizetype& i1, qwtsizetype& i2 )
 {
     if ( size < 1 )
         return 0;
 
-    i1 = qBound( 0, i1, size - 1 );
-    i2 = qBound( 0, i2, size - 1 );
+    i1 = qBound<qwtsizetype>( 0, i1, size - 1 );
+    i2 = qBound<qwtsizetype>( 0, i2, size - 1 );
 
     if ( i1 > i2 )
         qSwap( i1, i2 );
@@ -371,11 +372,13 @@ const QBrush& QwtPlotCurve::brush() const
  */
 void QwtPlotCurve::drawSeries( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
-    const size_t numSamples = dataSize();
+    if ( painter == nullptr )
+        return;
 
-    if ( !painter || numSamples <= 0 )
+    const auto numSamples = dataSize();
+    if ( numSamples <= 0 )
         return;
 
     if ( to < 0 )
@@ -385,12 +388,6 @@ void QwtPlotCurve::drawSeries( QPainter* painter,
     {
         painter->save();
         painter->setPen( m_data->pen );
-
-        /*
-           Qt 4.0.0 is slow when drawing lines, but it's even
-           slower when the painter has a brush. So we don't
-           set the brush before we really need it.
-         */
 
         drawCurve( painter, m_data->style, xMap, yMap, canvasRect, from, to );
         painter->restore();
@@ -419,7 +416,7 @@ void QwtPlotCurve::drawSeries( QPainter* painter,
  */
 void QwtPlotCurve::drawCurve( QPainter* painter, int style,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     switch ( style )
     {
@@ -466,7 +463,7 @@ void QwtPlotCurve::drawCurve( QPainter* painter, int style,
  */
 void QwtPlotCurve::drawLines( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     if ( from > to )
         return;
@@ -575,7 +572,7 @@ void QwtPlotCurve::drawLines( QPainter* painter,
  */
 void QwtPlotCurve::drawSticks( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     Q_UNUSED( canvasRect )
 
@@ -596,7 +593,7 @@ void QwtPlotCurve::drawSticks( QPainter* painter,
 
     const QwtSeriesData< QPointF >* series = data();
 
-    for ( int i = from; i <= to; i++ )
+    for ( auto i = from; i <= to; i++ )
     {
         const QPointF sample = series->sample( i );
         double xi = xMap.transform( sample.x() );
@@ -630,7 +627,7 @@ void QwtPlotCurve::drawSticks( QPainter* painter,
  */
 void QwtPlotCurve::drawDots( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     const QColor color = painter->pen().color();
 
@@ -679,7 +676,7 @@ void QwtPlotCurve::drawDots( QPainter* painter,
     {
         const QwtSeriesData< QPointF >* series = data();
 
-        for ( int i = from; i <= to; i++ )
+        for ( auto i = from; i <= to; i++ )
         {
             const QPointF sample = series->sample( i );
 
@@ -731,7 +728,7 @@ void QwtPlotCurve::drawDots( QPainter* painter,
  */
 void QwtPlotCurve::drawSteps( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     const bool doAlign = QwtPainter::roundingAlignment( painter );
 
@@ -744,7 +741,7 @@ void QwtPlotCurve::drawSteps( QPainter* painter,
 
     const QwtSeriesData< QPointF >* series = data();
 
-    int i, ip;
+    qwtsizetype i, ip;
     for ( i = from, ip = 0; i <= to; i++, ip += 2 )
     {
         const QPointF sample = series->sample( i );
@@ -969,7 +966,7 @@ void QwtPlotCurve::closePolyline( QPainter* painter,
  */
 void QwtPlotCurve::drawSymbols( QPainter* painter, const QwtSymbol& symbol,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     QwtPointMapper mapper;
     mapper.setFlag( QwtPointMapper::RoundPoints,
@@ -980,11 +977,11 @@ void QwtPlotCurve::drawSymbols( QPainter* painter, const QwtSymbol& symbol,
     const QRectF clipRect = qwtIntersectedClipRect( canvasRect, painter );
     mapper.setBoundingRect( clipRect );
 
-    const int chunkSize = 500;
+    const qwtsizetype chunkSize = 500;
 
-    for ( int i = from; i <= to; i += chunkSize )
+    for ( auto i = from; i <= to; i += chunkSize )
     {
-        const int n = qMin( chunkSize, to - i + 1 );
+        const auto n = qMin( chunkSize, to - i + 1 );
 
         const QPolygonF points = mapper.toPointsF( xMap, yMap,
             data(), i, i + n - 1 );
@@ -1039,14 +1036,14 @@ double QwtPlotCurve::baseline() const
    \note closestPoint() implements a dumb algorithm, that iterates
         over all points
  */
-int QwtPlotCurve::closestPoint( const QPointF& pos, double* dist ) const
+qwtsizetype QwtPlotCurve::closestPoint( const QPointF& pos, double* dist ) const
 {
     const QwtPlot* plot = this->plot();
 
     if ( ( plot == nullptr ) || !plot->isAxisValid( xAxis() ) || !plot->isAxisValid( yAxis() ) )
         return -1;
 
-    const size_t numSamples = dataSize();
+    const auto numSamples = dataSize();
     if ( numSamples <= 0 )
         return -1;
 
@@ -1055,10 +1052,10 @@ int QwtPlotCurve::closestPoint( const QPointF& pos, double* dist ) const
     const QwtScaleMap xMap = plot->canvasMap( xAxis() );
     const QwtScaleMap yMap = plot->canvasMap( yAxis() );
 
-    int index = -1;
+    qwtsizetype index = -1;
     double dmin = 1.0e10;
 
-    for ( uint i = 0; i < numSamples; i++ )
+    for ( qwtsizetype i = 0; i < numSamples; i++ )
     {
         const QPointF sample = series->sample( i );
 
@@ -1093,7 +1090,8 @@ int QwtPlotCurve::closestPoint( const QPointF& pos, double* dist ) const
 
    \sa qwtUpperSampleIndex()
  */
-int QwtPlotCurve::adjacentPoint( Qt::Orientation orientation, qreal value ) const
+qwtsizetype QwtPlotCurve::adjacentPoint(
+    Qt::Orientation orientation, qreal value ) const
 {
     const QwtSeriesData< QPointF >* data = this->data();
     if ( data == nullptr )
@@ -1156,7 +1154,7 @@ qreal QwtPlotCurve::interpolatedValueAt( Qt::Orientation orientation, double val
         if ( value < br.left() || value > br.right() )
             return qQNaN();
 
-        const int index = adjacentPoint( orientation, value );
+        const auto index = adjacentPoint( orientation, value );
 
         if ( index == -1 )
         {
@@ -1178,7 +1176,7 @@ qreal QwtPlotCurve::interpolatedValueAt( Qt::Orientation orientation, double val
         if ( value < br.top() || value > br.bottom() )
             return qQNaN();
 
-        const int index = adjacentPoint( orientation, value );
+        const auto index = adjacentPoint( orientation, value );
 
         if ( index == -1 )
         {
@@ -1317,7 +1315,7 @@ void QwtPlotCurve::setSamples( const QVector< QPointF >& samples )
    \sa QwtCPointerData
  */
 void QwtPlotCurve::setRawSamples(
-    const double* xData, const double* yData, int size )
+    const double* xData, const double* yData, qwtsizetype size )
 {
     setData( new QwtCPointerData< double >( xData, yData, size ) );
 }
@@ -1337,7 +1335,7 @@ void QwtPlotCurve::setRawSamples(
    \sa QwtCPointerData
  */
 void QwtPlotCurve::setRawSamples(
-    const float* xData, const float* yData, int size )
+    const float* xData, const float* yData, qwtsizetype size )
 {
     setData( new QwtCPointerData< float >( xData, yData, size ) );
 }
@@ -1358,7 +1356,7 @@ void QwtPlotCurve::setRawSamples(
 
    \sa QwtCPointerData
  */
-void QwtPlotCurve::setRawSamples( const double* yData, int size )
+void QwtPlotCurve::setRawSamples( const double* yData, qwtsizetype size )
 {
     setData( new QwtCPointerValueData< double >( yData, size ) );
 }
@@ -1379,7 +1377,7 @@ void QwtPlotCurve::setRawSamples( const double* yData, int size )
 
    \sa QwtCPointerData
  */
-void QwtPlotCurve::setRawSamples( const float* yData, int size )
+void QwtPlotCurve::setRawSamples( const float* yData, qwtsizetype size )
 {
     setData( new QwtCPointerValueData< float >( yData, size ) );
 }
@@ -1396,7 +1394,7 @@ void QwtPlotCurve::setRawSamples( const float* yData, int size )
    \sa QwtPointArrayData
  */
 void QwtPlotCurve::setSamples(
-    const double* xData, const double* yData, int size )
+    const double* xData, const double* yData, qwtsizetype size )
 {
     setData( new QwtPointArrayData< double >( xData, yData, size ) );
 }
@@ -1413,7 +1411,7 @@ void QwtPlotCurve::setSamples(
    \sa QwtPointArrayData
  */
 void QwtPlotCurve::setSamples(
-    const float* xData, const float* yData, int size )
+    const float* xData, const float* yData, qwtsizetype size )
 {
     setData( new QwtPointArrayData< float >( xData, yData, size ) );
 }
@@ -1457,7 +1455,7 @@ void QwtPlotCurve::setSamples( const QVector< float >& xData,
 
    \sa QwtValuePointData
  */
-void QwtPlotCurve::setSamples( const double* yData, int size )
+void QwtPlotCurve::setSamples( const double* yData, qwtsizetype size )
 {
     setData( new QwtValuePointData< double >( yData, size ) );
 }
@@ -1473,7 +1471,7 @@ void QwtPlotCurve::setSamples( const double* yData, int size )
 
    \sa QwtValuePointData
  */
-void QwtPlotCurve::setSamples( const float* yData, int size )
+void QwtPlotCurve::setSamples( const float* yData, qwtsizetype size )
 {
     setData( new QwtValuePointData< float >( yData, size ) );
 }

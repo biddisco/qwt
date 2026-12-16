@@ -8,6 +8,7 @@
  *****************************************************************************/
 
 #include "qwt_point_data.h"
+#include "qwt_math_utils.h"
 
 /*!
    Constructor
@@ -18,8 +19,8 @@
    \sa setInterval(), setSize()
  */
 QwtSyntheticPointData::QwtSyntheticPointData(
-        size_t size, const QwtInterval& interval )
-    : m_size( size )
+        qwtsizetype size, const QwtInterval& interval )
+    : m_size( qwtNormalizedIndex( size ) )
     , m_interval( interval )
 {
 }
@@ -30,16 +31,16 @@ QwtSyntheticPointData::QwtSyntheticPointData(
    \param size Number of points
    \sa size(), setInterval()
  */
-void QwtSyntheticPointData::setSize( size_t size )
+void QwtSyntheticPointData::setSize( qwtsizetype size )
 {
-    m_size = size;
+    m_size = qwtNormalizedIndex( size );
 }
 
 /*!
    \return Number of points
    \sa setSize(), interval()
  */
-size_t QwtSyntheticPointData::size() const
+qwtsizetype QwtSyntheticPointData::size() const
 {
     return m_size;
 }
@@ -122,9 +123,9 @@ QRectF QwtSyntheticPointData::boundingRect() const
    \warning For invalid indices ( index < 0 || index >= size() )
             (0, 0) is returned.
  */
-QPointF QwtSyntheticPointData::sample( size_t index ) const
+QPointF QwtSyntheticPointData::sample( qwtsizetype index ) const
 {
-    if ( index >= m_size )
+    if ( index < 0 || index >= m_size )
         return QPointF( 0, 0 );
 
     const double xValue = x( index );
@@ -145,7 +146,7 @@ QPointF QwtSyntheticPointData::sample( size_t index ) const
 
    \sa interval(), rectOfInterest(), y()
  */
-double QwtSyntheticPointData::x( uint index ) const
+double QwtSyntheticPointData::x( qwtsizetype index ) const
 {
     const QwtInterval& interval = m_interval.isValid() ?
         m_interval : m_intervalOfInterest;

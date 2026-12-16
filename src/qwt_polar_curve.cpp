@@ -24,13 +24,14 @@ static inline bool qwtInsidePole( const QwtScaleMap& map, double radius )
     return map.isInverting() ? ( radius > map.s1() ) : ( radius < map.s1() );
 }
 
-static int qwtVerifyRange( int size, int& i1, int& i2 )
+static qwtsizetype qwtVerifyRange(
+    qwtsizetype size, qwtsizetype& i1, qwtsizetype& i2 )
 {
     if ( size < 1 )
         return 0;
 
-    i1 = qBound( 0, i1, size - 1 );
-    i2 = qBound( 0, i2, size - 1 );
+    i1 = qBound<qwtsizetype>( 0, i1, size - 1 );
+    i2 = qBound<qwtsizetype>( 0, i2, size - 1 );
 
     if ( i1 > i2 )
         qSwap( i1, i2 );
@@ -279,7 +280,7 @@ void QwtPolarCurve::draw( QPainter* painter,
  */
 void QwtPolarCurve::draw( QPainter* painter,
     const QwtScaleMap& azimuthMap, const QwtScaleMap& radialMap,
-    const QPointF& pole, int from, int to ) const
+    const QPointF& pole, qwtsizetype from, qwtsizetype to ) const
 {
     if ( !painter || dataSize() <= 0 )
         return;
@@ -321,7 +322,7 @@ void QwtPolarCurve::draw( QPainter* painter,
  */
 void QwtPolarCurve::drawCurve( QPainter* painter, int style,
     const QwtScaleMap& azimuthMap, const QwtScaleMap& radialMap,
-    const QPointF& pole, int from, int to ) const
+    const QPointF& pole, qwtsizetype from, qwtsizetype to ) const
 {
     switch ( style )
     {
@@ -347,9 +348,9 @@ void QwtPolarCurve::drawCurve( QPainter* painter, int style,
  */
 void QwtPolarCurve::drawLines( QPainter* painter,
     const QwtScaleMap& azimuthMap, const QwtScaleMap& radialMap,
-    const QPointF& pole, int from, int to ) const
+    const QPointF& pole, qwtsizetype from, qwtsizetype to ) const
 {
-    int size = to - from + 1;
+    auto size = to - from + 1;
     if ( size <= 0 )
         return;
 
@@ -358,7 +359,7 @@ void QwtPolarCurve::drawLines( QPainter* painter,
     if ( m_data->curveFitter )
     {
         QPolygonF points( size );
-        for ( int j = from; j <= to; j++ )
+        for ( auto j = from; j <= to; j++ )
         {
             const QwtPointPolar point = sample( j );
             points[j - from] = QPointF( point.azimuth(), point.radius() );
@@ -386,7 +387,7 @@ void QwtPolarCurve::drawLines( QPainter* painter,
         polyline.resize( size );
         QPointF* polylineData = polyline.data();
 
-        for ( int i = from; i <= to; i++ )
+        for ( auto i = from; i <= to; i++ )
         {
             QwtPointPolar point = sample( i );
             if ( !qwtInsidePole( radialMap, point.radius() ) )
@@ -439,16 +440,16 @@ void QwtPolarCurve::drawLines( QPainter* painter,
  */
 void QwtPolarCurve::drawSymbols( QPainter* painter, const QwtSymbol& symbol,
     const QwtScaleMap& azimuthMap, const QwtScaleMap& radialMap,
-    const QPointF& pole, int from, int to ) const
+    const QPointF& pole, qwtsizetype from, qwtsizetype to ) const
 {
     painter->setBrush( symbol.brush() );
     painter->setPen( symbol.pen() );
 
-    const int chunkSize = 500;
+    const qwtsizetype chunkSize = 500;
 
-    for ( int i = from; i <= to; i += chunkSize )
+    for ( auto i = from; i <= to; i += chunkSize )
     {
-        const int n = qMin( chunkSize, to - i + 1 );
+        const auto n = qMin( chunkSize, to - i + 1 );
 
         QPolygonF points;
         for ( int j = 0; j < n; j++ )
@@ -477,7 +478,7 @@ void QwtPolarCurve::drawSymbols( QPainter* painter, const QwtSymbol& symbol,
    \return Number of points
    \sa setData()
  */
-size_t QwtPolarCurve::dataSize() const
+qwtsizetype QwtPolarCurve::dataSize() const
 {
     return m_series->size();
 }
@@ -491,8 +492,7 @@ size_t QwtPolarCurve::dataSize() const
 
    \sa QwtPolarItem::setLegendIconSize(), QwtPolarItem::legendData()
  */
-QwtGraphic QwtPolarCurve::legendIcon( int index,
-    const QSizeF& size ) const
+QwtGraphic QwtPolarCurve::legendIcon( int index, const QSizeF& size ) const
 {
     Q_UNUSED( index );
 

@@ -543,14 +543,14 @@ void Plot::setParametric( const QString& parameterType )
 void Plot::setOverlaying( bool on )
 {
     QPolygonF points;
-    for ( size_t i = 0; i < m_curve->dataSize(); i++ )
+    for ( qwtsizetype i = 0; i < m_curve->dataSize(); i++ )
         points += m_curve->sample( i );
 
-    QwtPlotItemList curves = itemList( QwtPlotItem::Rtti_PlotCurve );
+    const auto curves = itemList( QwtPlotItem::Rtti_PlotCurve );
 
     for ( int i = 0; i < curves.size(); i++ )
     {
-        QwtPlotCurve* curve = static_cast< QwtPlotCurve* >( curves[i] );
+        auto curve = static_cast< QwtPlotCurve* >( curves[i] );
         if ( curve == m_curve )
             continue;
 

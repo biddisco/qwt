@@ -249,7 +249,7 @@ void QwtPlotMultiBarChart::resetSymbolMap()
 
  */
 QwtColumnSymbol* QwtPlotMultiBarChart::specialSymbol(
-    int sampleIndex, int valueIndex ) const
+    qwtsizetype sampleIndex, int valueIndex ) const
 {
     Q_UNUSED( sampleIndex );
     Q_UNUSED( valueIndex );
@@ -289,9 +289,9 @@ QwtPlotMultiBarChart::ChartStyle QwtPlotMultiBarChart::style() const
  */
 QRectF QwtPlotMultiBarChart::boundingRect() const
 {
-    const size_t numSamples = dataSize();
+    const auto numSamples = dataSize();
 
-    if ( numSamples == 0 )
+    if ( numSamples <= 0 )
         return QwtPlotSeriesItem::boundingRect();
 
     const double baseLine = baseline();
@@ -319,7 +319,7 @@ QRectF QwtPlotMultiBarChart::boundingRect() const
 
         const QwtSeriesData< QwtSetSample >* series = data();
 
-        for ( size_t i = 0; i < numSamples; i++ )
+        for ( qwtsizetype i = 0; i < numSamples; i++ )
         {
             const QwtSetSample sample = series->sample( i );
             if ( i == 0 )
@@ -361,7 +361,7 @@ QRectF QwtPlotMultiBarChart::boundingRect() const
  */
 void QwtPlotMultiBarChart::drawSeries( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int from, int to ) const
+    const QRectF& canvasRect, qwtsizetype from, qwtsizetype to ) const
 {
     if ( to < 0 )
         to = dataSize() - 1;
@@ -378,7 +378,7 @@ void QwtPlotMultiBarChart::drawSeries( QPainter* painter,
 
     painter->save();
 
-    for ( int i = from; i <= to; i++ )
+    for ( auto i = from; i <= to; i++ )
     {
         drawSample( painter, xMap, yMap,
             canvasRect, interval, i, sample( i ) );
@@ -403,7 +403,7 @@ void QwtPlotMultiBarChart::drawSeries( QPainter* painter,
 void QwtPlotMultiBarChart::drawSample( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
     const QRectF& canvasRect, const QwtInterval& boundingInterval,
-    int index, const QwtSetSample& sample ) const
+    qwtsizetype index, const QwtSetSample& sample ) const
 {
     if ( sample.set.size() <= 0 )
         return;
@@ -448,7 +448,7 @@ void QwtPlotMultiBarChart::drawSample( QPainter* painter,
  */
 void QwtPlotMultiBarChart::drawGroupedBars( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int index, double sampleWidth,
+    const QRectF& canvasRect, qwtsizetype sampleIndex, double sampleWidth,
     const QwtSetSample& sample ) const
 {
     Q_UNUSED( canvasRect );
@@ -481,7 +481,7 @@ void QwtPlotMultiBarChart::drawGroupedBars( QPainter* painter,
 
             barRect.vInterval = QwtInterval( y1, y2 ).normalized();
 
-            drawBar( painter, index, i, barRect );
+            drawBar( painter, sampleIndex, i, barRect );
         }
     }
     else
@@ -508,7 +508,7 @@ void QwtPlotMultiBarChart::drawGroupedBars( QPainter* painter,
             if ( i != 0 )
                 barRect.vInterval.setBorderFlags( QwtInterval::ExcludeMinimum );
 
-            drawBar( painter, index, i, barRect );
+            drawBar( painter, sampleIndex, i, barRect );
         }
     }
 }
@@ -520,7 +520,7 @@ void QwtPlotMultiBarChart::drawGroupedBars( QPainter* painter,
    \param xMap x map
    \param yMap y map
    \param canvasRect Contents rectangle of the canvas
-   \param index Index of the sample to be painted
+   \param sampleIndex Index of the sample to be painted
    \param sampleWidth Width of the bars
    \param sample Sample
 
@@ -528,7 +528,7 @@ void QwtPlotMultiBarChart::drawGroupedBars( QPainter* painter,
  */
 void QwtPlotMultiBarChart::drawStackedBars( QPainter* painter,
     const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-    const QRectF& canvasRect, int index,
+    const QRectF& canvasRect, qwtsizetype sampleIndex,
     double sampleWidth, const QwtSetSample& sample ) const
 {
     Q_UNUSED( canvasRect ); // clipping the bars ?
@@ -572,7 +572,7 @@ void QwtPlotMultiBarChart::drawStackedBars( QPainter* painter,
             bar.vInterval = QwtInterval( y1, y2 ).normalized();
             bar.vInterval.setBorderFlags( borderFlags );
 
-            drawBar( painter, index, i, bar );
+            drawBar( painter, sampleIndex, i, bar );
 
             sum += si;
 
@@ -614,7 +614,7 @@ void QwtPlotMultiBarChart::drawStackedBars( QPainter* painter,
             bar.hInterval = QwtInterval( x1, x2 ).normalized();
             bar.hInterval.setBorderFlags( borderFlags );
 
-            drawBar( painter, index, i, bar );
+            drawBar( painter, sampleIndex, i, bar );
 
             sum += si;
 
@@ -638,7 +638,7 @@ void QwtPlotMultiBarChart::drawStackedBars( QPainter* painter,
    \sa drawSeries()
  */
 void QwtPlotMultiBarChart::drawBar( QPainter* painter,
-    int sampleIndex, int valueIndex, const QwtColumnRect& rect ) const
+    qwtsizetype sampleIndex, int valueIndex, const QwtColumnRect& rect ) const
 {
     const QwtColumnSymbol* specialSym = nullptr;
     if ( sampleIndex >= 0 )

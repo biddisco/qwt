@@ -125,8 +125,8 @@ inline bool QwtSetSample::operator!=( const QwtSetSample& other ) const
 inline double QwtSetSample::added() const
 {
     double y = 0.0;
-    for ( int i = 0; i < set.size(); i++ )
-        y += set[i];
+    for ( const auto v : set )
+        y += v;
 
     return y;
 }

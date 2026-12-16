@@ -17,8 +17,8 @@ class CircularBuffer : public QwtSeriesData< QPointF >
     void setReferenceTime( double );
     double referenceTime() const;
 
-    size_t size() const override;
-    QPointF sample( size_t index ) const override;
+    qwtsizetype size() const override;
+    QPointF sample( qwtsizetype index ) const override;
 
     QRectF boundingRect() const override;
 
