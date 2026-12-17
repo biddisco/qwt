@@ -25,6 +25,11 @@ CONFIG( debug_and_release ) {
 
     CONFIG -= debug_and_release
     CONFIG += release
+
+    # Keep a release target for the parent debug_and_release Makefile
+    release.target = release
+    release.depends = all
+    QMAKE_EXTRA_TARGETS += release
 }
 
 contains(QWT_CONFIG, QwtDesigner ) {

@@ -154,10 +154,21 @@ jobs:
           cache: false
           setup-python: false
 
-      - name: Enable examples and tests
+      - name: Prepare Qwt
         shell: bash
         run: |
           printf '\nQWT_CONFIG += QwtExamples QwtTests\n' >> qwtconfig.pri
+
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            # MSVC mkspecs enable debug_and_release by default; build release only
+            printf '\nwin32-msvc* {\n    CONFIG -= debug_and_release debug_and_release_target\n}\n' >> qwtconfig.pri
+
+            # Treat C4275 (non-exported base class in DLL-exported class) as an error
+            printf '\nwin32-msvc* {\n    QMAKE_CXXFLAGS += /we4275\n}\n' >> qwtbuild.pri
+
+            # Avoid compiling the Qwt sources a second time into the designer plugin
+            printf '\nQWT_CONFIG -= QwtDesignerSelfContained\n' >> qwtconfig.pri
+          fi
 
       - name: Configure Qwt (Release)
         run: qmake qwt.pro
