@@ -407,7 +407,7 @@ QList< QwtLegendData > QwtPlotBarChart::legendData() const
         const auto numSamples = dataSize();
         list.reserve( numSamples );
 
-        for ( auto i = 0; i < numSamples; i++ )
+        for ( qwtsizetype i = 0; i < numSamples; i++ )
         {
             QwtLegendData data;
 
