@@ -36,6 +36,8 @@ class QWT_EXPORT QwtPlotPicker : public QwtPicker
 {
     Q_OBJECT
 
+    using Inherited = QwtPicker;
+
   public:
     explicit QwtPlotPicker( QWidget* canvas );
     ~QwtPlotPicker() override;

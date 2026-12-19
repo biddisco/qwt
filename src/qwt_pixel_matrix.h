@@ -23,6 +23,8 @@
  */
 class QWT_EXPORT QwtPixelMatrix : public QBitArray
 {
+    using Inherited = QBitArray;
+
   public:
     explicit QwtPixelMatrix( const QRect& rect );
     ~QwtPixelMatrix();

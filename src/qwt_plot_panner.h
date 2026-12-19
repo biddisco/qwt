@@ -35,6 +35,8 @@ class QWT_EXPORT QwtPlotPanner : public QwtPanner
 {
     Q_OBJECT
 
+    using Inherited = QwtPanner;
+
   public:
     explicit QwtPlotPanner( QWidget* );
     ~QwtPlotPanner() override;

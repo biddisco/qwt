@@ -80,6 +80,8 @@ class QWT_EXPORT QwtDialNeedle
 
 class QWT_EXPORT QwtDialSimpleNeedle : public QwtDialNeedle
 {
+    using Inherited = QwtDialNeedle;
+
   public:
     //! Style of the needle
     enum Style
@@ -126,6 +128,8 @@ class QWT_EXPORT QwtDialSimpleNeedle : public QwtDialNeedle
 
 class QWT_EXPORT QwtCompassMagnetNeedle : public QwtDialNeedle
 {
+    using Inherited = QwtDialNeedle;
+
   public:
     //! Style of the needle
     enum Style
@@ -163,6 +167,8 @@ class QWT_EXPORT QwtCompassMagnetNeedle : public QwtDialNeedle
 
 class QWT_EXPORT QwtCompassWindArrow : public QwtDialNeedle
 {
+    using Inherited = QwtDialNeedle;
+
   public:
     //! Style of the arrow
     enum Style

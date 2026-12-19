@@ -23,6 +23,8 @@
 template< typename T >
 class QwtPointArrayData : public QwtSeriesData< QPointF >
 {
+    using Inherited = QwtSeriesData< QPointF >;
+
   public:
     QwtPointArrayData( const QVector< T >& x, const QVector< T >& y );
     QwtPointArrayData( const T* x, const T* y, qwtsizetype size );
@@ -44,6 +46,8 @@ class QwtPointArrayData : public QwtSeriesData< QPointF >
 template< typename T >
 class QwtCPointerData : public QwtSeriesData< QPointF >
 {
+    using Inherited = QwtSeriesData< QPointF >;
+
   public:
     QwtCPointerData( const T* x, const T* y, qwtsizetype size );
 
@@ -68,6 +72,8 @@ class QwtCPointerData : public QwtSeriesData< QPointF >
 template< typename T >
 class QwtValuePointData : public QwtSeriesData< QPointF >
 {
+    using Inherited = QwtSeriesData< QPointF >;
+
   public:
     QwtValuePointData( const QVector< T >& y );
     QwtValuePointData( const T* y, qwtsizetype size );
@@ -90,6 +96,8 @@ class QwtValuePointData : public QwtSeriesData< QPointF >
 template< typename T >
 class QwtCPointerValueData : public QwtSeriesData< QPointF >
 {
+    using Inherited = QwtSeriesData< QPointF >;
+
   public:
     QwtCPointerValueData( const T* y, qwtsizetype size );
 
@@ -158,6 +166,8 @@ class QwtCPointerValueData : public QwtSeriesData< QPointF >
  */
 class QWT_EXPORT QwtSyntheticPointData : public QwtSeriesData< QPointF >
 {
+    using Inherited = QwtSeriesData< QPointF >;
+
   public:
     QwtSyntheticPointData( qwtsizetype size,
         const QwtInterval& = QwtInterval() );

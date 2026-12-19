@@ -22,6 +22,8 @@ namespace
 {
     class QwtStyleSheetRecorder final : public QwtNullPaintDevice
     {
+        using Inherited = QwtNullPaintDevice;
+
       public:
         explicit QwtStyleSheetRecorder( const QSize& size )
             : m_size( size )

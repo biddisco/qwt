@@ -29,6 +29,8 @@ class QWT_EXPORT QwtMagnifier : public QObject
 {
     Q_OBJECT
 
+    using Inherited = QObject;
+
   public:
     explicit QwtMagnifier( QWidget* );
     ~QwtMagnifier() override;

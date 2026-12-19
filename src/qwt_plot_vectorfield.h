@@ -33,6 +33,8 @@ class QWT_EXPORT QwtPlotVectorField
     : public QwtPlotSeriesItem
     , public QwtSeriesStore< QwtVectorFieldSample >
 {
+    using Inherited = QwtPlotSeriesItem;
+
   public:
     /*!
         Depending on the origin the indicator symbol ( usually an arrow )

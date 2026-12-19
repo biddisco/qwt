@@ -13,6 +13,8 @@ class QwtPolarItemDict::PrivateData
   public:
     class ItemList : public QList< QwtPolarItem* >
     {
+        using Inherited = QList< QwtPolarItem* >;
+
       public:
         void insertItem( QwtPolarItem* item )
         {

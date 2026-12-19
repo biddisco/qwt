@@ -115,6 +115,8 @@ class QWT_EXPORT QwtPicker : public QObject, public QwtEventPattern
     Q_PROPERTY( RubberBand rubberBand READ rubberBand WRITE setRubberBand )
     Q_PROPERTY( QPen rubberBandPen READ rubberBandPen WRITE setRubberBandPen )
 
+    using Inherited = QObject;
+
   public:
     /*!
        Rubber band style

@@ -25,6 +25,8 @@ class QWT_EXPORT QwtPlotSpectroCurve
     : public QwtPlotSeriesItem
     , public QwtSeriesStore< QwtPoint3D >
 {
+    using Inherited = QwtPlotSeriesItem;
+
   public:
     //! Paint attributes
     enum PaintAttribute

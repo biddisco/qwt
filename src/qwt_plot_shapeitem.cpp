@@ -121,7 +121,7 @@ QwtPlotShapeItem::QwtPlotShapeItem( const QwtText& title )
     : QwtPlotItem( title )
     , m_data( new PrivateData )
 {
-    m_data->boundingRect = QwtPlotItem::boundingRect();
+    m_data->boundingRect = Inherited::boundingRect();
 
     setItemAttribute( QwtPlotItem::AutoScale, true );
     setItemAttribute( QwtPlotItem::Legend, false );
@@ -235,7 +235,7 @@ void QwtPlotShapeItem::setShape( const QPainterPath& shape )
         m_data->shape = shape;
         if ( shape.isEmpty() )
         {
-            m_data->boundingRect = QwtPlotItem::boundingRect();
+            m_data->boundingRect = Inherited::boundingRect();
         }
         else
         {

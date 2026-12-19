@@ -63,6 +63,8 @@ class QWT_EXPORT QwtThermo : public QwtAbstractScale
     Q_PROPERTY( int pipeWidth READ pipeWidth WRITE setPipeWidth )
     Q_PROPERTY( double value READ value WRITE setValue USER true )
 
+    using Inherited = QwtAbstractScale;
+
   public:
 
     /*!

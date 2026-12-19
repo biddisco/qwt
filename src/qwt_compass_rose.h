@@ -52,6 +52,8 @@ class QWT_EXPORT QwtCompassRose
  */
 class QWT_EXPORT QwtSimpleCompassRose : public QwtCompassRose
 {
+    using Inherited = QwtCompassRose;
+
   public:
     QwtSimpleCompassRose( int numThorns = 8, int numThornLevels = -1 );
     ~QwtSimpleCompassRose() override;

@@ -44,6 +44,8 @@ class QWT_EXPORT QwtPlotMultiBarChart
     : public QwtPlotAbstractBarChart
     , public QwtSeriesStore< QwtSetSample >
 {
+    using Inherited = QwtPlotSeriesItem;
+
   public:
     /*!
         \brief Chart styles.

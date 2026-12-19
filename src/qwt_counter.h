@@ -63,6 +63,8 @@ class QWT_EXPORT QwtCounter : public QWidget
     Q_PROPERTY( bool readOnly READ isReadOnly WRITE setReadOnly )
     Q_PROPERTY( bool wrapping READ wrapping WRITE setWrapping )
 
+    using Inherited = QWidget;
+
   public:
     //! Button index
     enum Button

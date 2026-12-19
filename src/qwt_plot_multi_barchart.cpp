@@ -292,7 +292,7 @@ QRectF QwtPlotMultiBarChart::boundingRect() const
     const auto numSamples = dataSize();
 
     if ( numSamples <= 0 )
-        return QwtPlotSeriesItem::boundingRect();
+        return Inherited::boundingRect();
 
     const double baseLine = baseline();
 
@@ -300,7 +300,7 @@ QRectF QwtPlotMultiBarChart::boundingRect() const
 
     if ( m_data->style != QwtPlotMultiBarChart::Stacked )
     {
-        rect = QwtPlotSeriesItem::boundingRect();
+        rect = Inherited::boundingRect();
 
         if ( rect.height() >= 0 )
         {

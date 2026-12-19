@@ -356,7 +356,7 @@ QwtScaleDraw* QwtSlider::scaleDraw()
 //! Notify changed scale
 void QwtSlider::scaleChange()
 {
-    QwtAbstractSlider::scaleChange();
+    Inherited::scaleChange();
 
     if ( testAttribute( Qt::WA_WState_Polished ) )
         layoutSlider( true );
@@ -575,7 +575,7 @@ void QwtSlider::mousePressEvent( QMouseEvent* event )
         }
     }
 
-    QwtAbstractSlider::mousePressEvent( event );
+    Inherited::mousePressEvent( event );
 }
 
 /*!
@@ -598,7 +598,7 @@ void QwtSlider::mouseReleaseEvent( QMouseEvent* event )
         Q_EMIT valueChanged( value() );
     }
 
-    QwtAbstractSlider::mouseReleaseEvent( event );
+    Inherited::mouseReleaseEvent( event );
 }
 
 /*!
@@ -613,7 +613,7 @@ void QwtSlider::timerEvent( QTimerEvent* event )
 {
     if ( event->timerId() != m_data->repeatTimerId )
     {
-        QwtAbstractSlider::timerEvent( event );
+        Inherited::timerEvent( event );
         return;
     }
 
@@ -679,7 +679,7 @@ void QwtSlider::paintEvent( QPaintEvent* event )
 void QwtSlider::resizeEvent( QResizeEvent* event )
 {
     layoutSlider( false );
-    QwtAbstractSlider::resizeEvent( event );
+    Inherited::resizeEvent( event );
 }
 
 /*!
@@ -693,7 +693,7 @@ bool QwtSlider::event( QEvent* event )
     if ( event->type() == QEvent::PolishRequest )
         layoutSlider( false );
 
-    return QwtAbstractSlider::event( event );
+    return Inherited::event( event );
 }
 
 /*!
@@ -709,7 +709,7 @@ void QwtSlider::changeEvent( QEvent* event )
             layoutSlider( true );
     }
 
-    QwtAbstractSlider::changeEvent( event );
+    Inherited::changeEvent( event );
 }
 
 /*!

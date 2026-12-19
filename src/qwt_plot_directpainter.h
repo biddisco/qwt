@@ -41,6 +41,8 @@ class QwtPlotSeriesItem;
  */
 class QWT_EXPORT QwtPlotDirectPainter : public QObject
 {
+    using Inherited = QObject;
+
   public:
     /*!
        \brief Paint attributes

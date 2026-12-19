@@ -23,6 +23,8 @@
  */
 class QWT_EXPORT QwtSplineLocal : public QwtSplineC1
 {
+    using Inherited = QwtSplineC1;
+
   public:
     /*!
         \brief Spline interpolation type

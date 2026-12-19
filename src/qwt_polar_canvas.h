@@ -30,6 +30,8 @@ class QWT_EXPORT QwtPolarCanvas : public QFrame
 {
     Q_OBJECT
 
+    using Inherited = QFrame;
+
   public:
     /*!
        \brief Paint attributes

@@ -33,6 +33,8 @@ template< class Key, class T > class QMap;
  */
 class QWT_EXPORT QwtCompassScaleDraw : public QwtRoundScaleDraw
 {
+    using Inherited = QwtRoundScaleDraw;
+
   public:
     explicit QwtCompassScaleDraw();
     explicit QwtCompassScaleDraw( const QMap< double, QString >& map );
@@ -63,6 +65,8 @@ class QWT_EXPORT QwtCompassScaleDraw : public QwtRoundScaleDraw
 class QWT_EXPORT QwtCompass : public QwtDial
 {
     Q_OBJECT
+
+    using Inherited = QwtDial;
 
   public:
     explicit QwtCompass( QWidget* parent = nullptr );

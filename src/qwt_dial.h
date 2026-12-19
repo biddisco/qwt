@@ -60,6 +60,8 @@ class QWT_EXPORT QwtDial : public QwtAbstractSlider
     Q_PROPERTY( double minScaleArc READ minScaleArc WRITE setMinScaleArc )
     Q_PROPERTY( double maxScaleArc READ maxScaleArc WRITE setMaxScaleArc )
 
+    using Inherited = QwtAbstractSlider;
+
   public:
 
     /*!

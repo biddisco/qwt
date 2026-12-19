@@ -139,6 +139,8 @@ class QwtLegend::PrivateData
 
 class QwtLegend::PrivateData::LegendView final : public QScrollArea
 {
+    using Inherited = QScrollArea;
+
   public:
     explicit LegendView( QWidget * parent ) :
         QScrollArea( parent )
@@ -182,12 +184,12 @@ class QwtLegend::PrivateData::LegendView final : public QScrollArea
             contentsWidget->resize( w, h );
         }
 
-        return QScrollArea::event( event );
+        return Inherited::event( event );
     }
 
     bool viewportEvent( QEvent* event ) override
     {
-        bool ok = QScrollArea::viewportEvent( event );
+        bool ok = Inherited::viewportEvent( event );
 
         if ( event->type() == QEvent::Resize )
         {
@@ -600,7 +602,7 @@ bool QwtLegend::eventFilter( QObject* object, QEvent* event )
         }
     }
 
-    return QwtAbstractLegend::eventFilter( object, event );
+    return Inherited::eventFilter( object, event );
 }
 
 /*!

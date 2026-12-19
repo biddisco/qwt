@@ -44,6 +44,8 @@ class QWT_EXPORT QwtAnalogClock : public QwtDial
 {
     Q_OBJECT
 
+    using Inherited = QwtDial;
+
   public:
     /*!
         Hand type

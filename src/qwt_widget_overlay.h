@@ -43,6 +43,8 @@ class QWT_EXPORT QwtWidgetOverlay : public QWidget
 {
     Q_OBJECT
 
+    using Inherited = QWidget;
+
   public:
     /*!
        \brief Mask mode

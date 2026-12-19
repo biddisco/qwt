@@ -487,7 +487,7 @@ QPainterPath QwtSplineLocal::painterPath( const QPolygonF& points ) const
         return qwtSplineLocal< PathStore >( this, points).path;
     }
 
-    return QwtSplineC1::painterPath( points );
+    return Inherited::painterPath( points );
 }
 
 /*!
@@ -507,7 +507,7 @@ QVector< QLineF > QwtSplineLocal::bezierControlLines( const QPolygonF& points ) 
         return qwtSplineLocal< ControlPointsStore >( this, points ).controlPoints;
     }
 
-    return QwtSplineC1::bezierControlLines( points );
+    return Inherited::bezierControlLines( points );
 }
 
 /*!
@@ -537,7 +537,7 @@ QVector< double > QwtSplineLocal::slopes( const QPolygonF& points ) const
 QVector< QwtSplinePolynomial > QwtSplineLocal::polynomials( const QPolygonF& points ) const
 {
     // Polynomial store -> TODO
-    return QwtSplineC1::polynomials( points );
+    return Inherited::polynomials( points );
 }
 
 /*!
@@ -567,5 +567,5 @@ uint QwtSplineLocal::locality() const
         }
     }
 
-    return QwtSplineC1::locality();
+    return Inherited::locality();
 }

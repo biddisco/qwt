@@ -29,6 +29,8 @@ class QWT_EXPORT QwtPolarPicker : public QwtPicker
 {
     Q_OBJECT
 
+    using Inherited = QwtPicker;
+
   public:
     explicit QwtPolarPicker( QwtPolarCanvas* );
     ~QwtPolarPicker() override;

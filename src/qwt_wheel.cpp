@@ -255,7 +255,7 @@ void QwtWheel::timerEvent( QTimerEvent* event )
 {
     if ( event->timerId() != m_data->timerId )
     {
-        QWidget::timerEvent( event );
+        Inherited::timerEvent( event );
         return;
     }
 

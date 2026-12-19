@@ -31,6 +31,8 @@ class QWT_EXPORT QwtPolarPanner : public QwtPanner
 {
     Q_OBJECT
 
+    using Inherited = QwtPanner;
+
   public:
     explicit QwtPolarPanner( QwtPolarCanvas* );
     ~QwtPolarPanner() override;

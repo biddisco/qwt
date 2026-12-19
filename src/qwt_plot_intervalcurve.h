@@ -30,6 +30,8 @@ class QWT_EXPORT QwtPlotIntervalCurve
     : public QwtPlotSeriesItem
     , public QwtSeriesStore< QwtIntervalSample >
 {
+    using Inherited = QwtPlotSeriesItem;
+
   public:
     /*!
         \brief Curve styles.

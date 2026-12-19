@@ -47,6 +47,8 @@ namespace
 {
     class QwtRichTextDocument : public QTextDocument
     {
+        using Inherited = QTextDocument;
+
       public:
         QwtRichTextDocument( const QString& text, int flags, const QFont& font )
         {

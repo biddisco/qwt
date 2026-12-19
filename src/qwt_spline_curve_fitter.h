@@ -24,6 +24,8 @@ class QwtSpline;
  */
 class QWT_EXPORT QwtSplineCurveFitter : public QwtCurveFitter
 {
+    using Inherited = QwtCurveFitter;
+
   public:
     QwtSplineCurveFitter();
     ~QwtSplineCurveFitter() override;

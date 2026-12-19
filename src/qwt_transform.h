@@ -79,6 +79,8 @@ class QWT_EXPORT QwtTransform
  */
 class QWT_EXPORT QwtNullTransform : public QwtTransform
 {
+    using Inherited = QwtTransform;
+
   public:
     QwtNullTransform();
     ~QwtNullTransform() override;
@@ -99,6 +101,8 @@ class QWT_EXPORT QwtNullTransform : public QwtTransform
  */
 class QWT_EXPORT QwtLogTransform : public QwtTransform
 {
+    using Inherited = QwtTransform;
+
   public:
     QwtLogTransform();
     ~QwtLogTransform() override;
@@ -124,6 +128,8 @@ class QWT_EXPORT QwtLogTransform : public QwtTransform
  */
 class QWT_EXPORT QwtPowerTransform : public QwtTransform
 {
+    using Inherited = QwtTransform;
+
   public:
     explicit QwtPowerTransform( double exponent );
     ~QwtPowerTransform() override;

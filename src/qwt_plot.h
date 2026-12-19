@@ -82,6 +82,8 @@ class QWT_EXPORT QwtPlot : public QFrame, public QwtPlotDict
 
     Q_PROPERTY( bool autoReplot READ autoReplot WRITE setAutoReplot )
 
+    using Inherited = QFrame;
+
   public:
     /*!
         Position of the legend, relative to the canvas.

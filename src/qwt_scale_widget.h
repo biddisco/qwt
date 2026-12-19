@@ -36,6 +36,8 @@ class QWT_EXPORT QwtScaleWidget : public QWidget
 {
     Q_OBJECT
 
+    using Inherited = QWidget;
+
   public:
     //! Layout flags of the title
     enum LayoutFlag

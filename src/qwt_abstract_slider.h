@@ -48,6 +48,8 @@ class QWT_EXPORT QwtAbstractSlider : public QwtAbstractScale
 
     Q_PROPERTY( bool invertedControls READ invertedControls WRITE setInvertedControls )
 
+    using Inherited = QwtAbstractScale;
+
   public:
     explicit QwtAbstractSlider( QWidget* parent = nullptr );
     ~QwtAbstractSlider() override;

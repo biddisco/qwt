@@ -41,6 +41,8 @@ class QWT_EXPORT QwtPlotRenderer : public QObject
 {
     Q_OBJECT
 
+    using Inherited = QObject;
+
   public:
     //! Discard flags
     enum DiscardFlag

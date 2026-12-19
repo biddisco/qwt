@@ -45,6 +45,8 @@ class QWT_EXPORT QwtSlider : public QwtAbstractSlider
     Q_PROPERTY( int borderWidth READ borderWidth WRITE setBorderWidth )
     Q_PROPERTY( int spacing READ spacing WRITE setSpacing )
 
+    using Inherited = QwtAbstractSlider;
+
   public:
 
     /*!

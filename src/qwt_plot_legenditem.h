@@ -42,6 +42,8 @@ class QFont;
 
 class QWT_EXPORT QwtPlotLegendItem : public QwtPlotItem
 {
+    using Inherited = QwtPlotItem;
+
   public:
     /*!
        \brief Background mode

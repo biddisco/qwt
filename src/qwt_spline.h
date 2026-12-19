@@ -194,6 +194,8 @@ class QWT_EXPORT QwtSpline
  */
 class QWT_EXPORT QwtSplineInterpolating : public QwtSpline
 {
+    using Inherited = QwtSpline;
+
   public:
     QwtSplineInterpolating();
     virtual ~QwtSplineInterpolating();
@@ -216,6 +218,8 @@ class QWT_EXPORT QwtSplineInterpolating : public QwtSpline
  */
 class QWT_EXPORT QwtSplineG1 : public QwtSplineInterpolating
 {
+    using Inherited = QwtSplineInterpolating;
+
   public:
     QwtSplineG1();
     ~QwtSplineG1() override;
@@ -235,6 +239,8 @@ class QWT_EXPORT QwtSplineG1 : public QwtSplineInterpolating
  */
 class QWT_EXPORT QwtSplineC1 : public QwtSplineG1
 {
+    using Inherited = QwtSplineG1;
+
   public:
     QwtSplineC1();
     ~QwtSplineC1() override;
@@ -267,6 +273,8 @@ class QWT_EXPORT QwtSplineC1 : public QwtSplineG1
  */
 class QWT_EXPORT QwtSplineC2 : public QwtSplineC1
 {
+    using Inherited = QwtSplineC1;
+
   public:
     /*!
        Boundary condition that requires C2 continuity

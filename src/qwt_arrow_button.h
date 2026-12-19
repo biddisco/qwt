@@ -23,6 +23,8 @@
  */
 class QWT_EXPORT QwtArrowButton : public QPushButton
 {
+    using Inherited = QPushButton;
+
   public:
     explicit QwtArrowButton ( int num, Qt::ArrowType, QWidget* parent = nullptr );
     ~QwtArrowButton() override;

@@ -23,6 +23,8 @@
  */
 class QWT_EXPORT QwtSplineBasis : public QwtSpline
 {
+    using Inherited = QwtSpline;
+
   public:
     QwtSplineBasis();
     ~QwtSplineBasis() override;

@@ -81,6 +81,9 @@ template< typename T > class QStack;
 class QWT_EXPORT QwtPlotZoomer : public QwtPlotPicker
 {
     Q_OBJECT
+
+    using Inherited = QwtPlotPicker;
+
   public:
     explicit QwtPlotZoomer( QWidget*, bool doReplot = true );
     explicit QwtPlotZoomer( QwtAxisId xAxis, QwtAxisId yAxis,

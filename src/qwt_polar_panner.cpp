@@ -111,7 +111,7 @@ void QwtPolarPanner::widgetMousePressEvent( QMouseEvent* event )
     if ( plot )
     {
         if ( plot->zoomFactor() < 1.0 )
-            QwtPanner::widgetMousePressEvent( event );
+            Inherited::widgetMousePressEvent( event );
     }
 }
 

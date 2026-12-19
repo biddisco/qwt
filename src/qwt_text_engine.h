@@ -112,6 +112,8 @@ class QWT_EXPORT QwtTextEngine
  */
 class QWT_EXPORT QwtPlainTextEngine : public QwtTextEngine
 {
+    using Inherited = QwtTextEngine;
+
   public:
     QwtPlainTextEngine();
     ~QwtPlainTextEngine() override;
@@ -147,6 +149,8 @@ class QWT_EXPORT QwtPlainTextEngine : public QwtTextEngine
  */
 class QWT_EXPORT QwtRichTextEngine : public QwtTextEngine
 {
+    using Inherited = QwtTextEngine;
+
   public:
     QwtRichTextEngine();
 

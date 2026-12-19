@@ -144,6 +144,8 @@ void QwtSeriesData< T >::setRectOfInterest( const QRectF& )
 template< typename T >
 class QwtArraySeriesData : public QwtSeriesData< T >
 {
+    using Inherited = QwtSeriesData< T >;
+
   public:
     //! Constructor
     QwtArraySeriesData();

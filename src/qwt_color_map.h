@@ -98,6 +98,8 @@ class QWT_EXPORT QwtColorMap
  */
 class QWT_EXPORT QwtLinearColorMap : public QwtColorMap
 {
+    using Inherited = QwtColorMap;
+
   public:
     /*!
        Mode of color map
@@ -147,6 +149,8 @@ class QWT_EXPORT QwtLinearColorMap : public QwtColorMap
  */
 class QWT_EXPORT QwtAlphaColorMap : public QwtColorMap
 {
+    using Inherited = QwtColorMap;
+
   public:
     explicit QwtAlphaColorMap( const QColor& = QColor( Qt::gray ) );
     ~QwtAlphaColorMap() override;
@@ -179,6 +183,8 @@ class QWT_EXPORT QwtAlphaColorMap : public QwtColorMap
  */
 class QWT_EXPORT QwtHueColorMap : public QwtColorMap
 {
+    using Inherited = QwtColorMap;
+
   public:
     explicit QwtHueColorMap( QwtColorMap::Format = QwtColorMap::RGB );
     ~QwtHueColorMap() override;
@@ -212,6 +218,8 @@ class QWT_EXPORT QwtHueColorMap : public QwtColorMap
  */
 class QWT_EXPORT QwtSaturationValueColorMap : public QwtColorMap
 {
+    using Inherited = QwtColorMap;
+
   public:
     QwtSaturationValueColorMap();
     ~QwtSaturationValueColorMap() override;

@@ -43,6 +43,8 @@ class QWT_EXPORT QwtPlotBarChart
     : public QwtPlotAbstractBarChart
     , public QwtSeriesStore< QPointF >
 {
+    using Inherited = QwtPlotSeriesItem;
+
   public:
     /*!
        \brief Legend modes.

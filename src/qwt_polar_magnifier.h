@@ -33,6 +33,8 @@ class QWT_EXPORT QwtPolarMagnifier : public QwtMagnifier
 {
     Q_OBJECT
 
+    using Inherited = QwtMagnifier;
+
   public:
     explicit QwtPolarMagnifier( QwtPolarCanvas* );
     ~QwtPolarMagnifier() override;

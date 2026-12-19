@@ -53,6 +53,8 @@ class QWT_EXPORT QwtPolarPlot : public QFrame, public QwtPolarItemDict
     Q_PROPERTY( double azimuthOrigin READ azimuthOrigin WRITE setAzimuthOrigin )
 
 
+    using Inherited = QFrame;
+
   public:
     /*!
         Position of the legend, relative to the canvas.

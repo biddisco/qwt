@@ -997,7 +997,7 @@ QwtScaleDiv QwtDateScaleEngine::divideScale( double x1, double x2,
     if ( intvType == QwtDate::Millisecond )
     {
         // for milliseconds and below we can use the decimal system
-        scaleDiv = QwtLinearScaleEngine::divideScale( min, max,
+        scaleDiv = Inherited::divideScale( min, max,
             maxMajorSteps, maxMinorSteps, stepSize );
     }
     else

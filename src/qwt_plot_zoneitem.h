@@ -34,6 +34,8 @@ class QBrush;
 class QWT_EXPORT QwtPlotZoneItem :
     public QwtPlotItem
 {
+    using Inherited = QwtPlotItem;
+
   public:
     explicit QwtPlotZoneItem();
     ~QwtPlotZoneItem() override;

@@ -27,6 +27,8 @@ class QByteArray;
 
 class QWT_EXPORT QwtPlotSvgItem : public QwtPlotGraphicItem
 {
+    using Inherited = QwtPlotGraphicItem;
+
   public:
     explicit QwtPlotSvgItem( const QString& title = QString() );
     explicit QwtPlotSvgItem( const QwtText& title );

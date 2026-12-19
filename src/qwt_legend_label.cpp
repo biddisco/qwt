@@ -109,7 +109,7 @@ void QwtLegendLabel::setText( const QwtText& text )
     QwtText txt = text;
     txt.setRenderFlags( flags );
 
-    QwtTextLabel::setText( txt );
+    Inherited::setText( txt );
 }
 
 /*!
@@ -261,7 +261,7 @@ bool QwtLegendLabel::isDown() const
 //! Return a size hint
 QSize QwtLegendLabel::sizeHint() const
 {
-    QSize sz = QwtTextLabel::sizeHint();
+    QSize sz = Inherited::sizeHint();
     sz.setHeight( qMax( sz.height(), m_data->icon.height() + 4 ) );
 
     if ( m_data->itemMode != QwtLegendData::ReadOnly )
@@ -336,7 +336,7 @@ void QwtLegendLabel::mousePressEvent( QMouseEvent* e )
             default:;
         }
     }
-    QwtTextLabel::mousePressEvent( e );
+    Inherited::mousePressEvent( e );
 }
 
 //! Handle mouse release events
@@ -358,7 +358,7 @@ void QwtLegendLabel::mouseReleaseEvent( QMouseEvent* e )
             default:;
         }
     }
-    QwtTextLabel::mouseReleaseEvent( e );
+    Inherited::mouseReleaseEvent( e );
 }
 
 //! Handle key press events
@@ -384,7 +384,7 @@ void QwtLegendLabel::keyPressEvent( QKeyEvent* e )
         }
     }
 
-    QwtTextLabel::keyPressEvent( e );
+    Inherited::keyPressEvent( e );
 }
 
 //! Handle key release events
@@ -408,7 +408,7 @@ void QwtLegendLabel::keyReleaseEvent( QKeyEvent* e )
         }
     }
 
-    QwtTextLabel::keyReleaseEvent( e );
+    Inherited::keyReleaseEvent( e );
 }
 
 #include "moc_qwt_legend_label.cpp"

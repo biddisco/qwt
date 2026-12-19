@@ -75,6 +75,8 @@ class QImage;
  */
 class QWT_EXPORT QwtGraphic : public QwtNullPaintDevice
 {
+    using Inherited = QwtNullPaintDevice;
+
   public:
     /*!
         Hint how to render a graphic

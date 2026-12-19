@@ -24,6 +24,8 @@ namespace
 {
     class LayoutItem final : public QLayoutItem
     {
+        using Inherited = QLayoutItem;
+
       public:
         LayoutItem( const QwtPlotLegendItem*, const QwtPlotItem* );
         ~LayoutItem() override;

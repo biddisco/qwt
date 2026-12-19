@@ -33,6 +33,8 @@ class QWT_EXPORT QwtPlotMagnifier : public QwtMagnifier
 {
     Q_OBJECT
 
+    using Inherited = QwtMagnifier;
+
   public:
     explicit QwtPlotMagnifier( QWidget* );
     ~QwtPlotMagnifier() override;

@@ -47,6 +47,8 @@ class QPalette;
 
 class QWT_EXPORT QwtPlotScaleItem : public QwtPlotItem
 {
+    using Inherited = QwtPlotItem;
+
   public:
     explicit QwtPlotScaleItem(
         QwtScaleDraw::Alignment = QwtScaleDraw::BottomScale,

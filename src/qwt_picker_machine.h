@@ -84,6 +84,8 @@ class QWT_EXPORT QwtPickerMachine
  */
 class QWT_EXPORT QwtPickerTrackerMachine : public QwtPickerMachine
 {
+    using Inherited = QwtPickerMachine;
+
   public:
     QwtPickerTrackerMachine();
 
@@ -101,6 +103,8 @@ class QWT_EXPORT QwtPickerTrackerMachine : public QwtPickerMachine
  */
 class QWT_EXPORT QwtPickerClickPointMachine : public QwtPickerMachine
 {
+    using Inherited = QwtPickerMachine;
+
   public:
     QwtPickerClickPointMachine();
 
@@ -117,6 +121,8 @@ class QWT_EXPORT QwtPickerClickPointMachine : public QwtPickerMachine
  */
 class QWT_EXPORT QwtPickerDragPointMachine : public QwtPickerMachine
 {
+    using Inherited = QwtPickerMachine;
+
   public:
     QwtPickerDragPointMachine();
 
@@ -139,6 +145,8 @@ class QWT_EXPORT QwtPickerDragPointMachine : public QwtPickerMachine
 
 class QWT_EXPORT QwtPickerClickRectMachine : public QwtPickerMachine
 {
+    using Inherited = QwtPickerMachine;
+
   public:
     QwtPickerClickRectMachine();
 
@@ -160,6 +168,8 @@ class QWT_EXPORT QwtPickerClickRectMachine : public QwtPickerMachine
 
 class QWT_EXPORT QwtPickerDragRectMachine : public QwtPickerMachine
 {
+    using Inherited = QwtPickerMachine;
+
   public:
     QwtPickerDragRectMachine();
 
@@ -184,6 +194,8 @@ class QWT_EXPORT QwtPickerDragRectMachine : public QwtPickerMachine
 
 class QWT_EXPORT QwtPickerDragLineMachine : public QwtPickerMachine
 {
+    using Inherited = QwtPickerMachine;
+
   public:
     QwtPickerDragLineMachine();
 
@@ -204,6 +216,8 @@ class QWT_EXPORT QwtPickerDragLineMachine : public QwtPickerMachine
 
 class QWT_EXPORT QwtPickerPolygonMachine : public QwtPickerMachine
 {
+    using Inherited = QwtPickerMachine;
+
   public:
     QwtPickerPolygonMachine();
 

@@ -748,7 +748,7 @@ void QwtPlotSpectrogram::draw( QPainter* painter,
     const QRectF& canvasRect ) const
 {
     if ( m_data->displayMode & ImageMode )
-        QwtPlotRasterItem::draw( painter, xMap, yMap, canvasRect );
+        Inherited::draw( painter, xMap, yMap, canvasRect );
 
     if ( m_data->displayMode & ContourMode )
     {

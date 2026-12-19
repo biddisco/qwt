@@ -68,6 +68,8 @@ namespace
 {
     class Rubberband final : public QwtWidgetOverlay
     {
+        using Inherited = QwtWidgetOverlay;
+
       public:
         Rubberband( QwtPicker* picker, QWidget* parent )
             : QwtWidgetOverlay( parent )
@@ -93,6 +95,8 @@ namespace
 
     class Tracker final : public QwtWidgetOverlay
     {
+        using Inherited = QwtWidgetOverlay;
+
       public:
         Tracker( QwtPicker* picker, QWidget* parent )
             : QwtWidgetOverlay( parent )

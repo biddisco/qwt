@@ -112,7 +112,7 @@ void QwtPolarMagnifier::widgetKeyPressEvent( QKeyEvent* event )
         return;
     }
 
-    QwtMagnifier::widgetKeyPressEvent( event );
+    Inherited::widgetKeyPressEvent( event );
 }
 
 /*!

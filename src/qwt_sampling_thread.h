@@ -31,6 +31,8 @@ class QWT_EXPORT QwtSamplingThread : public QThread
 {
     Q_OBJECT
 
+    using Inherited = QThread;
+
   public:
     ~QwtSamplingThread() override;
 

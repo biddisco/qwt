@@ -240,7 +240,7 @@ void QwtPolarCanvas::paintEvent( QPaintEvent* event )
  */
 void QwtPolarCanvas::resizeEvent( QResizeEvent* event )
 {
-    QFrame::resizeEvent( event );
+    Inherited::resizeEvent( event );
 
     for ( int scaleId = 0; scaleId < QwtPolar::ScaleCount; scaleId++ )
         plot()->updateScale( scaleId );

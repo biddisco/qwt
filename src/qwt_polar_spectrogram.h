@@ -29,6 +29,8 @@ class QwtColorMap;
  */
 class QWT_EXPORT QwtPolarSpectrogram : public QwtPolarItem
 {
+    using Inherited = QwtPolarItem;
+
   public:
     /*!
         Attributes to modify the drawing algorithm.

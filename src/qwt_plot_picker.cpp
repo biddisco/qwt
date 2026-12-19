@@ -242,7 +242,7 @@ QwtText QwtPlotPicker::trackerTextF( const QPointF& pos ) const
  */
 void QwtPlotPicker::append( const QPoint& pos )
 {
-    QwtPicker::append( pos );
+    Inherited::append( pos );
     Q_EMIT appended( invTransform( pos ) );
 }
 
@@ -257,7 +257,7 @@ void QwtPlotPicker::append( const QPoint& pos )
  */
 void QwtPlotPicker::move( const QPoint& pos )
 {
-    QwtPicker::move( pos );
+    Inherited::move( pos );
     Q_EMIT moved( invTransform( pos ) );
 }
 
@@ -271,7 +271,7 @@ void QwtPlotPicker::move( const QPoint& pos )
 
 bool QwtPlotPicker::end( bool ok )
 {
-    ok = QwtPicker::end( ok );
+    ok = Inherited::end( ok );
     if ( !ok )
         return false;
 

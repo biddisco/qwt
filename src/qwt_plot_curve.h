@@ -58,6 +58,8 @@ class QWT_EXPORT QwtPlotCurve
     : public QwtPlotSeriesItem
     , public QwtSeriesStore< QPointF >
 {
+    using Inherited = QwtPlotSeriesItem;
+
   public:
     /*!
         Curve styles.

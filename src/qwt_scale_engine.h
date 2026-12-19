@@ -152,6 +152,8 @@ class QWT_EXPORT QwtScaleEngine
 
 class QWT_EXPORT QwtLinearScaleEngine : public QwtScaleEngine
 {
+    using Inherited = QwtScaleEngine;
+
   public:
     explicit QwtLinearScaleEngine( uint base = 10 );
     ~QwtLinearScaleEngine() override;
@@ -192,6 +194,8 @@ class QWT_EXPORT QwtLinearScaleEngine : public QwtScaleEngine
 
 class QWT_EXPORT QwtLogScaleEngine : public QwtScaleEngine
 {
+    using Inherited = QwtScaleEngine;
+
   public:
     explicit QwtLogScaleEngine( uint base = 10 );
     ~QwtLogScaleEngine() override;

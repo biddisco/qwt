@@ -715,7 +715,7 @@ const QBrush& QwtPlotIntervalCurve::brush() const
  */
 QRectF QwtPlotIntervalCurve::boundingRect() const
 {
-    QRectF rect = QwtPlotSeriesItem::boundingRect();
+    QRectF rect = Inherited::boundingRect();
     if ( orientation() == Qt::Vertical )
         rect.setRect( rect.y(), rect.x(), rect.height(), rect.width() );
 

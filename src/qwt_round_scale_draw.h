@@ -31,6 +31,8 @@
 
 class QWT_EXPORT QwtRoundScaleDraw : public QwtAbstractScaleDraw
 {
+    using Inherited = QwtAbstractScaleDraw;
+
   public:
     QwtRoundScaleDraw();
     ~QwtRoundScaleDraw() override;

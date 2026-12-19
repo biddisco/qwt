@@ -503,7 +503,7 @@ void QwtScaleWidget::changeEvent( QEvent* event )
         m_data->scaleDraw->invalidateCache();
     }
 
-    QWidget::changeEvent( event );
+    Inherited::changeEvent( event );
 }
 
 /*!

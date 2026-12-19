@@ -38,6 +38,8 @@ class QPolygonF;
  */
 class QWT_EXPORT QwtPlotShapeItem : public QwtPlotItem
 {
+    using Inherited = QwtPlotItem;
+
   public:
     /*!
         Attributes to modify the drawing algorithm.

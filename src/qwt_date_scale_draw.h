@@ -55,6 +55,8 @@ class QTimeZone;
  */
 class QWT_EXPORT QwtDateScaleDraw : public QwtScaleDraw
 {
+    using Inherited = QwtScaleDraw;
+
   public:
     explicit QwtDateScaleDraw();
     explicit QwtDateScaleDraw( const QTimeZone& );

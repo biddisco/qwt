@@ -46,6 +46,8 @@
 
 class QWT_EXPORT QwtPlotTextLabel : public QwtPlotItem
 {
+    using Inherited = QwtPlotItem;
+
   public:
     QwtPlotTextLabel();
     ~QwtPlotTextLabel() override;

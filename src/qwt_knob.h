@@ -53,6 +53,8 @@ class QWT_EXPORT QwtKnob : public QwtAbstractSlider
     Q_PROPERTY( int markerSize READ markerSize WRITE setMarkerSize )
     Q_PROPERTY( int borderWidth READ borderWidth WRITE setBorderWidth )
 
+    using Inherited = QwtAbstractSlider;
+
   public:
     /*!
        \brief Style of the knob surface

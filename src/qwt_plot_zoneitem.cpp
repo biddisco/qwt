@@ -292,7 +292,7 @@ void QwtPlotZoneItem::draw( QPainter* painter,
  */
 QRectF QwtPlotZoneItem::boundingRect() const
 {
-    QRectF br = QwtPlotItem::boundingRect();
+    QRectF br = Inherited::boundingRect();
 
     const QwtInterval& intv = m_data->interval;
 

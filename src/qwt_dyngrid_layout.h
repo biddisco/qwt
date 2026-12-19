@@ -28,6 +28,9 @@ template< typename T > class QList;
 class QWT_EXPORT QwtDynGridLayout : public QLayout
 {
     Q_OBJECT
+
+    using Inherited = QLayout;
+
   public:
     explicit QwtDynGridLayout( QWidget*, int margin = 0, int spacing = -1 );
     explicit QwtDynGridLayout( int spacing = -1 );

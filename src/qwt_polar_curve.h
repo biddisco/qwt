@@ -31,6 +31,8 @@ class QwtCurveFitter;
 
 class QWT_EXPORT QwtPolarCurve : public QwtPolarItem
 {
+    using Inherited = QwtPolarItem;
+
   public:
     /*!
         Curve styles.

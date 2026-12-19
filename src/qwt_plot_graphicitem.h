@@ -29,6 +29,8 @@
 
 class QWT_EXPORT QwtPlotGraphicItem : public QwtPlotItem
 {
+    using Inherited = QwtPlotItem;
+
   public:
     explicit QwtPlotGraphicItem( const QString& title = QString() );
     explicit QwtPlotGraphicItem( const QwtText& title );

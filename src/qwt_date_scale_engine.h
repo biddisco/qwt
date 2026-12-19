@@ -38,6 +38,8 @@
  */
 class QWT_EXPORT QwtDateScaleEngine : public QwtLinearScaleEngine
 {
+    using Inherited = QwtLinearScaleEngine;
+
   public:
     QwtDateScaleEngine();
     explicit QwtDateScaleEngine( const QTimeZone& );

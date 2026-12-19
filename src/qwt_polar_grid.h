@@ -42,6 +42,8 @@ class QwtScaleDraw;
 
 class QWT_EXPORT QwtPolarGrid : public QwtPolarItem
 {
+    using Inherited = QwtPolarItem;
+
   public:
     /*!
        Mysterious flags trying to avoid conflicts, when painting the

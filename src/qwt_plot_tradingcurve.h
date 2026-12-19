@@ -40,11 +40,13 @@ class QWT_EXPORT QwtPlotTradingCurve
     : public QwtPlotSeriesItem
     , public QwtSeriesStore< QwtOHLCSample >
 {
+    using Inherited = QwtPlotSeriesItem;
+
   public:
     /*!
         \brief Symbol styles.
 
-        The default setting is QwtPlotSeriesItem::CandleStick.
+        The default setting is CandleStick.
         \sa setSymbolStyle(), symbolStyle()
      */
     enum SymbolStyle

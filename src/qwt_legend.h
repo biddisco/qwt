@@ -33,6 +33,8 @@ class QWT_EXPORT QwtLegend : public QwtAbstractLegend
 {
     Q_OBJECT
 
+    using Inherited = QwtAbstractLegend;
+
   public:
     explicit QwtLegend( QWidget* parent = nullptr );
     ~QwtLegend() override;

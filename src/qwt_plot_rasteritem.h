@@ -37,6 +37,8 @@ class QwtInterval;
 
 class QWT_EXPORT QwtPlotRasterItem : public QwtPlotItem
 {
+    using Inherited = QwtPlotItem;
+
   public:
     /*!
        \brief Cache policy

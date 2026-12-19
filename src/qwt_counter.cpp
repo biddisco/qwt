@@ -476,7 +476,7 @@ bool QwtCounter::event( QEvent* event )
         }
     }
 
-    return QWidget::event( event );
+    return Inherited::event( event );
 }
 
 /*!
@@ -561,7 +561,7 @@ void QwtCounter::keyPressEvent ( QKeyEvent* event )
         return;
     }
 
-    QWidget::keyPressEvent ( event );
+    Inherited::keyPressEvent( event );
 }
 
 /*!
@@ -753,9 +753,9 @@ QSize QwtCounter::sizeHint() const
     // Now we replace default sizeHint contribution of m_data->valueEdit by
     // what we really need.
 
-    w += QWidget::sizeHint().width() - m_data->valueEdit->sizeHint().width();
+    w += Inherited::sizeHint().width() - m_data->valueEdit->sizeHint().width();
 
-    const int h = qMin( QWidget::sizeHint().height(),
+    const int h = qMin( Inherited::sizeHint().height(),
         m_data->valueEdit->minimumSizeHint().height() );
 
     return QSize( w, h );

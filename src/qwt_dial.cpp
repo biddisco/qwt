@@ -806,7 +806,7 @@ void QwtDial::changeEvent( QEvent* event )
             break;
     }
 
-    QwtAbstractSlider::changeEvent( event );
+    Inherited::changeEvent( event );
 }
 
 /*!
@@ -819,7 +819,7 @@ void QwtDial::wheelEvent( QWheelEvent* event )
 
     const QRegion region( innerRect(), QRegion::Ellipse );
     if ( region.contains( wheelPos ) )
-        QwtAbstractSlider::wheelEvent( event );
+        Inherited::wheelEvent( event );
 }
 
 void QwtDial::setAngleRange( double angle, double span )
@@ -838,7 +838,7 @@ void QwtDial::setAngleRange( double angle, double span )
 void QwtDial::scaleChange()
 {
     invalidateCache();
-    QwtAbstractSlider::scaleChange();
+    Inherited::scaleChange();
 }
 
 void QwtDial::sliderChange()
@@ -853,7 +853,7 @@ void QwtDial::sliderChange()
             m_data->maxScaleArc - m_data->minScaleArc );
     }
 
-    QwtAbstractSlider::sliderChange();
+    Inherited::sliderChange();
 }
 
 #include "moc_qwt_dial.cpp"

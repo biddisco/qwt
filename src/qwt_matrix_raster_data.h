@@ -28,6 +28,8 @@ template< typename T > class QVector;
  */
 class QWT_EXPORT QwtMatrixRasterData : public QwtRasterData
 {
+    using Inherited = QwtRasterData;
+
   public:
     /*!
        \brief Resampling algorithm

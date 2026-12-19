@@ -1035,7 +1035,7 @@ QPainterPath QwtSplineC1::painterPath( const QPolygonF& points ) const
 {
     const int n = points.size();
     if ( n <= 2 )
-        return QwtSplineInterpolating::painterPath( points );
+        return Inherited::painterPath( points );
 
     using namespace QwtSplineC1P;
 
@@ -1171,7 +1171,7 @@ QPolygonF QwtSplineC1::equidistantPolygon( const QPolygonF& points,
         }
     }
 
-    return QwtSplineInterpolating::equidistantPolygon( points, distance, withNodes );
+    return Inherited::equidistantPolygon( points, distance, withNodes );
 }
 
 /*!
@@ -1242,7 +1242,7 @@ QPainterPath QwtSplineC2::painterPath( const QPolygonF& points ) const
     // could be implemented from curvatures without the extra
     // loop for calculating the slopes vector. TODO ...
 
-    return QwtSplineC1::painterPath( points );
+    return Inherited::painterPath( points );
 }
 
 /*!
@@ -1263,7 +1263,7 @@ QVector< QLineF > QwtSplineC2::bezierControlLines( const QPolygonF& points ) con
     // could be implemented from curvatures without the extra
     // loop for calculating the slopes vector. TODO ...
 
-    return QwtSplineC1::bezierControlLines( points );
+    return Inherited::bezierControlLines( points );
 }
 
 /*!

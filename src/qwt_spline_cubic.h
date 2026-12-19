@@ -32,6 +32,8 @@
  */
 class QWT_EXPORT QwtSplineCubic : public QwtSplineC2
 {
+    using Inherited = QwtSplineC2;
+
   public:
     QwtSplineCubic();
     ~QwtSplineCubic() override;

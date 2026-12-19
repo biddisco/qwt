@@ -38,6 +38,8 @@
  */
 class QWT_EXPORT QwtWeedingCurveFitter : public QwtCurveFitter
 {
+    using Inherited = QwtCurveFitter;
+
   public:
     explicit QwtWeedingCurveFitter( double tolerance = 1.0 );
     ~QwtWeedingCurveFitter() override;

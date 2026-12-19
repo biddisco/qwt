@@ -1161,6 +1161,6 @@ QVector< QLineF > QwtSplineCubic::bezierControlLines( const QPolygonF& points ) 
  */
 QVector< QwtSplinePolynomial > QwtSplineCubic::polynomials( const QPolygonF& points ) const
 {
-    return QwtSplineC2::polynomials( points );
+    return Inherited::polynomials( points );
 }
 

@@ -44,6 +44,8 @@ class QWT_EXPORT QwtPlotHistogram
     : public QwtPlotSeriesItem
     , public QwtSeriesStore< QwtIntervalSample >
 {
+    using Inherited = QwtPlotSeriesItem;
+
   public:
     /*!
         Histogram styles.

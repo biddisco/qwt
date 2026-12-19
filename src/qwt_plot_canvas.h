@@ -33,6 +33,8 @@ class QWT_EXPORT QwtPlotCanvas : public QFrame, public QwtPlotAbstractCanvas
 
     Q_PROPERTY( double borderRadius READ borderRadius WRITE setBorderRadius )
 
+    using Inherited = QFrame;
+
   public:
 
     /*!

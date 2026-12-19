@@ -25,6 +25,8 @@ class QwtScaleDiv;
 class QWT_EXPORT QwtPlotSeriesItem : public QwtPlotItem,
     public virtual QwtAbstractSeriesStore
 {
+    using Inherited = QwtPlotItem;
+
   public:
     explicit QwtPlotSeriesItem( const QString& title = QString() );
     explicit QwtPlotSeriesItem( const QwtText& title );

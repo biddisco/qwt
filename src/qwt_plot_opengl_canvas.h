@@ -46,6 +46,8 @@ class QWT_EXPORT QwtPlotOpenGLCanvas : public QOpenGLWidget, public QwtPlotAbstr
 
     Q_PROPERTY( double borderRadius READ borderRadius WRITE setBorderRadius )
 
+    using Inherited = QOpenGLWidget;
+
   public:
     /*!
        \brief Paint attributes

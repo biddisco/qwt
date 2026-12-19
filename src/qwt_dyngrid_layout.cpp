@@ -79,7 +79,7 @@ QwtDynGridLayout::~QwtDynGridLayout()
 void QwtDynGridLayout::invalidate()
 {
     m_data->isDirty = true;
-    QLayout::invalidate();
+    Inherited::invalidate();
 }
 
 /*!
@@ -205,7 +205,7 @@ Qt::Orientations QwtDynGridLayout::expandingDirections() const
  */
 void QwtDynGridLayout::setGeometry( const QRect& rect )
 {
-    QLayout::setGeometry( rect );
+    Inherited::setGeometry( rect );
 
     if ( isEmpty() )
         return;

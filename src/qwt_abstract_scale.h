@@ -47,6 +47,8 @@ class QWT_EXPORT QwtAbstractScale : public QWidget
 
     Q_PROPERTY( double scaleStepSize READ scaleStepSize WRITE setScaleStepSize )
 
+    using Inherited = QWidget;
+
   public:
     explicit QwtAbstractScale( QWidget* parent = nullptr );
     ~QwtAbstractScale() override;

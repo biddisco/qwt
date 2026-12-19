@@ -33,6 +33,8 @@
 
 class QWT_EXPORT QwtNullPaintDevice : public QPaintDevice
 {
+    using Inherited = QPaintDevice;
+
   public:
     /*!
        \brief Render mode

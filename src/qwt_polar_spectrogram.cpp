@@ -440,5 +440,5 @@ QwtInterval QwtPolarSpectrogram::boundingInterval( int scaleId ) const
     if ( scaleId == QwtPolar::ScaleRadius )
         return m_data->data->interval( Qt::YAxis );
 
-    return QwtPolarItem::boundingInterval( scaleId );
+    return Inherited::boundingInterval( scaleId );
 }

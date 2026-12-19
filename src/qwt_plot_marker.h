@@ -46,6 +46,8 @@ class QwtSymbol;
 
 class QWT_EXPORT QwtPlotMarker : public QwtPlotItem
 {
+    using Inherited = QwtPlotItem;
+
   public:
 
     /*!

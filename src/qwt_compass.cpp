@@ -315,7 +315,7 @@ void QwtCompass::keyPressEvent( QKeyEvent* kev )
     }
     else
     {
-        QwtDial::keyPressEvent( kev );
+        Inherited::keyPressEvent( kev );
     }
 }
 

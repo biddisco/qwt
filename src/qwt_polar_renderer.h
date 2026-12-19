@@ -38,6 +38,8 @@ class QWT_EXPORT QwtPolarRenderer : public QObject
 {
     Q_OBJECT
 
+    using Inherited = QObject;
+
   public:
     explicit QwtPolarRenderer( QObject* parent = nullptr );
     ~QwtPolarRenderer() override;

@@ -24,6 +24,9 @@ class QwtText;
 class QWT_EXPORT QwtLegendLabel : public QwtTextLabel
 {
     Q_OBJECT
+
+    using Inherited = QwtTextLabel;
+
   public:
     explicit QwtLegendLabel( QWidget* parent = 0 );
     ~QwtLegendLabel() override;

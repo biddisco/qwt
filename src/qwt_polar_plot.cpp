@@ -791,7 +791,7 @@ QwtScaleMap QwtPolarPlot::scaleMap( int scaleId, const double radius ) const
  */
 bool QwtPolarPlot::event( QEvent* e )
 {
-    bool ok = QWidget::event( e );
+    bool ok = Inherited::event( e );
     switch( e->type() )
     {
         case QEvent::LayoutRequest:
@@ -813,7 +813,7 @@ bool QwtPolarPlot::event( QEvent* e )
 //! Resize and update internal layout
 void QwtPolarPlot::resizeEvent( QResizeEvent* e )
 {
-    QFrame::resizeEvent( e );
+    Inherited::resizeEvent( e );
     updateLayout();
 }
 

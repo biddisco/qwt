@@ -121,7 +121,7 @@ QwtText QwtPolarPicker::trackerTextPolar( const QwtPointPolar& pos ) const
  */
 void QwtPolarPicker::append( const QPoint& pos )
 {
-    QwtPicker::append( pos );
+    Inherited::append( pos );
     Q_EMIT appended( invTransform( pos ) );
 }
 
@@ -136,7 +136,7 @@ void QwtPolarPicker::append( const QPoint& pos )
  */
 void QwtPolarPicker::move( const QPoint& pos )
 {
-    QwtPicker::move( pos );
+    Inherited::move( pos );
     Q_EMIT moved( invTransform( pos ) );
 }
 
@@ -150,7 +150,7 @@ void QwtPolarPicker::move( const QPoint& pos )
 
 bool QwtPolarPicker::end( bool ok )
 {
-    ok = QwtPicker::end( ok );
+    ok = Inherited::end( ok );
     if ( !ok )
         return false;
 

@@ -127,7 +127,7 @@ QRect QwtArrowButton::labelRect() const
  */
 void QwtArrowButton::paintEvent( QPaintEvent* event )
 {
-    QPushButton::paintEvent( event );
+    Inherited::paintEvent( event );
     QPainter painter( this );
     drawButtonLabel( &painter );
 }
@@ -326,5 +326,5 @@ void QwtArrowButton::keyPressEvent( QKeyEvent* event )
     if ( event->isAutoRepeat() && event->key() == Qt::Key_Space )
         Q_EMIT clicked();
 
-    QPushButton::keyPressEvent( event );
+    Inherited::keyPressEvent( event );
 }

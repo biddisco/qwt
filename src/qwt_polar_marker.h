@@ -37,6 +37,8 @@ class QwtSymbol;
  */
 class QWT_EXPORT QwtPolarMarker : public QwtPolarItem
 {
+    using Inherited = QwtPolarItem;
+
   public:
     explicit QwtPolarMarker();
     ~QwtPolarMarker() override;

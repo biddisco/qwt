@@ -266,7 +266,7 @@ int QwtPlotOpenGLCanvas::frameWidth() const
 void QwtPlotOpenGLCanvas::paintEvent( QPaintEvent* event )
 {
     if ( m_data->isPolished )
-        QOpenGLWidget::paintEvent( event );
+        Inherited::paintEvent( event );
 }
 
 /*!
@@ -289,7 +289,7 @@ bool QwtPlotOpenGLCanvas::event( QEvent* event )
         }
     }
 
-    const bool ok = QOpenGLWidget::event( event );
+    const bool ok = Inherited::event( event );
 
     if ( event->type() == QEvent::PolishRequest )
     {

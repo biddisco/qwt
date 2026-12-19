@@ -156,7 +156,7 @@ bool QwtPlotCanvas::event( QEvent* event )
         updateStyleSheetInfo();
     }
 
-    return QFrame::event( event );
+    return Inherited::event( event );
 }
 
 /*!
@@ -278,7 +278,7 @@ void QwtPlotCanvas::drawBorder( QPainter* painter )
  */
 void QwtPlotCanvas::resizeEvent( QResizeEvent* event )
 {
-    QFrame::resizeEvent( event );
+    Inherited::resizeEvent( event );
     updateStyleSheetInfo();
 }
 

@@ -22,6 +22,8 @@
  */
 class QWT_EXPORT QwtSplinePleasing : public QwtSplineG1
 {
+    using Inherited = QwtSplineG1;
+
   public:
     QwtSplinePleasing();
     ~QwtSplinePleasing() override;

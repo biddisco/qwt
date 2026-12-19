@@ -173,9 +173,9 @@ QwtPlotBarChart::LegendMode QwtPlotBarChart::legendMode() const
 QRectF QwtPlotBarChart::boundingRect() const
 {
     if ( dataSize() <= 0 )
-        return QwtPlotSeriesItem::boundingRect();
+        return Inherited::boundingRect();
 
-    QRectF rect = QwtPlotSeriesItem::boundingRect();
+    QRectF rect = Inherited::boundingRect();
     if ( rect.height() >= 0 )
     {
         const double baseLine = baseline();

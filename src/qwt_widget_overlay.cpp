@@ -385,7 +385,7 @@ bool QwtWidgetOverlay::eventFilter( QObject* object, QEvent* event )
         resize( resizeEvent->size() );
     }
 
-    return QObject::eventFilter( object, event );
+    return Inherited::eventFilter( object, event );
 }
 
 #include "moc_qwt_widget_overlay.cpp"

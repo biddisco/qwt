@@ -291,7 +291,7 @@ QPainterPath QwtSplinePleasing::painterPath( const QPolygonF& points ) const
 {
     const int size = points.size();
     if ( size <= 2 )
-        return QwtSplineG1::painterPath( points );
+        return Inherited::painterPath( points );
 
     const bool isClosing = ( boundaryType() == QwtSpline::ClosedPolygon );
 

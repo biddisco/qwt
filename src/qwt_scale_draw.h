@@ -35,6 +35,8 @@ class QRect;
  */
 class QWT_EXPORT QwtScaleDraw : public QwtAbstractScaleDraw
 {
+    using Inherited = QwtAbstractScaleDraw;
+
   public:
     /*!
         Alignment of the scale draw

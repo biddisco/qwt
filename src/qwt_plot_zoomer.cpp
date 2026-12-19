@@ -451,9 +451,9 @@ void QwtPlotZoomer::rescale()
 
 void QwtPlotZoomer::setAxes( QwtAxisId xAxisId, QwtAxisId yAxisId )
 {
-    if ( xAxisId != QwtPlotPicker::xAxis() || yAxisId != QwtPlotPicker::yAxis() )
+    if ( xAxisId != xAxis() || yAxisId != yAxis() )
     {
-        QwtPlotPicker::setAxes( xAxisId, yAxisId );
+        Inherited::setAxes( xAxisId, yAxisId );
         setZoomBase( scaleRect() );
     }
 }
@@ -477,7 +477,7 @@ void QwtPlotZoomer::widgetMouseReleaseEvent( QMouseEvent* me )
     else if ( mouseMatch( MouseSelect6, me ) )
         zoom( +1 );
     else
-        QwtPlotPicker::widgetMouseReleaseEvent( me );
+        Inherited::widgetMouseReleaseEvent( me );
 }
 
 /*!
@@ -503,7 +503,7 @@ void QwtPlotZoomer::widgetKeyPressEvent( QKeyEvent* ke )
             zoom( 0 );
     }
 
-    QwtPlotPicker::widgetKeyPressEvent( ke );
+    Inherited::widgetKeyPressEvent( ke );
 }
 
 /*!
@@ -624,7 +624,7 @@ void QwtPlotZoomer::begin()
         }
     }
 
-    QwtPlotPicker::begin();
+    Inherited::begin();
 }
 
 /*!
@@ -639,7 +639,7 @@ void QwtPlotZoomer::begin()
  */
 bool QwtPlotZoomer::end( bool ok )
 {
-    ok = QwtPlotPicker::end( ok );
+    ok = Inherited::end( ok );
     if ( !ok )
         return false;
 

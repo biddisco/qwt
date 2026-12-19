@@ -37,6 +37,8 @@ template< typename T > class QList;
 
 class QWT_EXPORT QwtPlotSpectrogram : public QwtPlotRasterItem
 {
+    using Inherited = QwtPlotRasterItem;
+
   public:
     /*!
        The display mode controls how the raster data will be represented.

@@ -19,6 +19,8 @@ class QwtNullPaintDevice::PrivateData
 
 class QwtNullPaintDevice::PaintEngine final : public QPaintEngine
 {
+    using Inherited = QPaintEngine;
+
   public:
     PaintEngine();
 
@@ -95,7 +97,7 @@ void QwtNullPaintDevice::PaintEngine::drawRects(
 
     if ( device->mode() != QwtNullPaintDevice::NormalMode )
     {
-        QPaintEngine::drawRects( rects, rectCount );
+        Inherited::drawRects( rects, rectCount );
         return;
     }
 
@@ -111,7 +113,7 @@ void QwtNullPaintDevice::PaintEngine::drawRects(
 
     if ( device->mode() != QwtNullPaintDevice::NormalMode )
     {
-        QPaintEngine::drawRects( rects, rectCount );
+        Inherited::drawRects( rects, rectCount );
         return;
     }
 
@@ -127,7 +129,7 @@ void QwtNullPaintDevice::PaintEngine::drawLines(
 
     if ( device->mode() != QwtNullPaintDevice::NormalMode )
     {
-        QPaintEngine::drawLines( lines, lineCount );
+        Inherited::drawLines( lines, lineCount );
         return;
     }
 
@@ -143,7 +145,7 @@ void QwtNullPaintDevice::PaintEngine::drawLines(
 
     if ( device->mode() != QwtNullPaintDevice::NormalMode )
     {
-        QPaintEngine::drawLines( lines, lineCount );
+        Inherited::drawLines( lines, lineCount );
         return;
     }
 
@@ -159,7 +161,7 @@ void QwtNullPaintDevice::PaintEngine::drawEllipse(
 
     if ( device->mode() != QwtNullPaintDevice::NormalMode )
     {
-        QPaintEngine::drawEllipse( rect );
+        Inherited::drawEllipse( rect );
         return;
     }
 
@@ -175,7 +177,7 @@ void QwtNullPaintDevice::PaintEngine::drawEllipse(
 
     if ( device->mode() != QwtNullPaintDevice::NormalMode )
     {
-        QPaintEngine::drawEllipse( rect );
+        Inherited::drawEllipse( rect );
         return;
     }
 
@@ -202,7 +204,7 @@ void QwtNullPaintDevice::PaintEngine::drawPoints(
 
     if ( device->mode() != QwtNullPaintDevice::NormalMode )
     {
-        QPaintEngine::drawPoints( points, pointCount );
+        Inherited::drawPoints( points, pointCount );
         return;
     }
 
@@ -218,7 +220,7 @@ void QwtNullPaintDevice::PaintEngine::drawPoints(
 
     if ( device->mode() != QwtNullPaintDevice::NormalMode )
     {
-        QPaintEngine::drawPoints( points, pointCount );
+        Inherited::drawPoints( points, pointCount );
         return;
     }
 
@@ -300,7 +302,7 @@ void QwtNullPaintDevice::PaintEngine::drawTextItem(
 
     if ( device->mode() != QwtNullPaintDevice::NormalMode )
     {
-        QPaintEngine::drawTextItem( pos, textItem );
+        Inherited::drawTextItem( pos, textItem );
         return;
     }
 
@@ -317,7 +319,7 @@ void QwtNullPaintDevice::PaintEngine::drawTiledPixmap(
 
     if ( device->mode() != QwtNullPaintDevice::NormalMode )
     {
-        QPaintEngine::drawTiledPixmap( rect, pixmap, subRect );
+        Inherited::drawTiledPixmap( rect, pixmap, subRect );
         return;
     }
 
@@ -459,7 +461,7 @@ int QwtNullPaintDevice::metric( PaintDeviceMetric deviceMetric ) const
         }
         default:
         {
-            value = QPaintDevice::metric( deviceMetric );
+            value = Inherited::metric( deviceMetric );
         }
     }
 

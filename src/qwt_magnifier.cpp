@@ -335,7 +335,7 @@ bool QwtMagnifier::eventFilter( QObject* object, QEvent* event )
             default:;
         }
     }
-    return QObject::eventFilter( object, event );
+    return Inherited::eventFilter( object, event );
 }
 
 /*!

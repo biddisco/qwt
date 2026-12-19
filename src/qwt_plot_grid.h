@@ -33,6 +33,8 @@ class QwtScaleDiv;
 
 class QWT_EXPORT QwtPlotGrid : public QwtPlotItem
 {
+    using Inherited = QwtPlotItem;
+
   public:
     explicit QwtPlotGrid();
     ~QwtPlotGrid() override;
