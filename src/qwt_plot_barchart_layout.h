@@ -7,24 +7,40 @@
  * modify it under the terms of the Qwt License, Version 1.0
  *****************************************************************************/
 
-#ifndef QWT_PLOT_ABSTRACT_BAR_CHART_H
-#define QWT_PLOT_ABSTRACT_BAR_CHART_H
+#ifndef QWT_PLOT_BARCHART_LAYOUT_H
+#define QWT_PLOT_BARCHART_LAYOUT_H
 
 #include "qwt_global.h"
-#include "qwt_plot_seriesitem.h"
+#include "qwt_qt_compat.h"
 
+#include <qnamespace.h>
 #include <memory>
 
+class QwtPlotItem;
+class QwtPlotBarChart;
+class QwtPlotMultiBarChart;
+class QwtScaleMap;
+class QRectF;
+
 /*!
-   \brief Abstract base class for bar chart items
+   \brief layout properties and calculations shared by
+          QwtPlotBarChart and QwtPlotMultiBarChart
 
    In opposite to almost all other plot items bar charts can't be
    displayed inside of their bounding rectangle and need a special
    API  how to calculate the width of the bars and how they affect
    the layout of the attached plot.
+
+   This class is intended only as a base class of QwtPlotBarChart and
+   QwtPlotMultiBarChart. Its private constructor enforces this restriction.
+
+   \sa QwtPlotBarChart, QwtPlotMultiBarChart
  */
-class QWT_EXPORT QwtPlotAbstractBarChart : public QwtPlotSeriesItem
+class QWT_EXPORT QwtPlotBarChartLayout
 {
+    friend class QwtPlotBarChart;
+    friend class QwtPlotMultiBarChart;
+
   public:
     /*!
         \brief Mode how to calculate the bar width
@@ -61,9 +77,6 @@ class QWT_EXPORT QwtPlotAbstractBarChart : public QwtPlotSeriesItem
         FixedSampleSize
     };
 
-    explicit QwtPlotAbstractBarChart( const QwtText& title );
-    ~QwtPlotAbstractBarChart() override;
-
     void setLayoutPolicy( LayoutPolicy );
     LayoutPolicy layoutPolicy() const;
 
@@ -79,18 +92,23 @@ class QWT_EXPORT QwtPlotAbstractBarChart : public QwtPlotSeriesItem
     void setBaseline( double );
     double baseline() const;
 
-    void getCanvasMarginHint(
-        const QwtScaleMap& xMap, const QwtScaleMap& yMap,
-        const QRectF& canvasRect, double& left, double& top,
-        double& right, double& bottom) const override;
-
-
   protected:
+    virtual ~QwtPlotBarChartLayout();
+
     double sampleWidth( const QwtScaleMap& map,
         double canvasSize, double boundingSize,
-        double value ) const;
+        double value, qwtsizetype numSamples ) const;
+
+    void getCanvasMarginHint(
+        const QwtScaleMap& xMap, const QwtScaleMap& yMap,
+        const QRectF& canvasRect, Qt::Orientation orientation,
+        qwtsizetype numSamples, const QRectF& dataRect,
+        double& left, double& top, double& right, double& bottom ) const;
 
   private:
+    explicit QwtPlotBarChartLayout( QwtPlotItem* );
+
+    QwtPlotItem& m_item;
     class PrivateData;
     std::unique_ptr< PrivateData > m_data;
 };

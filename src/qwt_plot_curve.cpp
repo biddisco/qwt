@@ -1005,7 +1005,7 @@ void QwtPlotCurve::drawSymbols( QPainter* painter, const QwtSymbol& symbol,
    The default value is 0.0.
 
    \param value Value of the baseline
-   \sa baseline(), setBrush(), setStyle(), QwtPlotAbstractSeriesItem::orientation()
+   \sa baseline(), setBrush(), setStyle(), orientation()
  */
 void QwtPlotCurve::setBaseline( double value )
 {

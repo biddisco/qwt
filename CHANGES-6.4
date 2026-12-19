@@ -39,3 +39,9 @@ Qwt 6.4.0
   Qt5 containers - something application code has to take care of.
   Unfortunately this affects the API of several virtual methods and
   overloaded methods need to be adjusted.
+
+- QwtPlotAbstractBarChart replaced by QwtPlotBarChartLayout
+
+  Shared bar-chart layout functionality is now provided by a mixin used
+  only by QwtPlotBarChart and QwtPlotMultiBarChart. QwtPlotBarChartLayout
+  is not intended to be used directly.

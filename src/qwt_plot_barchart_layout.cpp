@@ -7,9 +7,12 @@
  * modify it under the terms of the Qwt License, Version 1.0
  *****************************************************************************/
 
-#include "qwt_plot_abstract_barchart.h"
+#include "qwt_plot_barchart_layout.h"
 #include "qwt_scale_map.h"
 #include "qwt_math_utils.h"
+#include "qwt_plot_item.h"
+
+#include <qrect.h>
 
 static inline double qwtTransformWidth(
     const QwtScaleMap& map, double value, double width )
@@ -22,7 +25,7 @@ static inline double qwtTransformWidth(
     return qAbs( v2 - v1 );
 }
 
-class QwtPlotAbstractBarChart::PrivateData
+class QwtPlotBarChartLayout::PrivateData
 {
   public:
     LayoutPolicy layoutPolicy = AutoAdjustSamples;
@@ -32,22 +35,18 @@ class QwtPlotAbstractBarChart::PrivateData
     double baseline = 0.0;
 };
 
-/*!
-   Constructor
-   \param title Title of the chart
- */
-QwtPlotAbstractBarChart::QwtPlotAbstractBarChart( const QwtText& title )
-    : QwtPlotSeriesItem( title )
+QwtPlotBarChartLayout::QwtPlotBarChartLayout( QwtPlotItem* item )
+    : m_item( *item )
     , m_data( new PrivateData )
 {
-    setItemAttribute( QwtPlotItem::Legend, true );
-    setItemAttribute( QwtPlotItem::AutoScale, true );
-    setItemAttribute( QwtPlotItem::Margins, true );
-    setZ( 19.0 );
+    m_item.setItemAttribute( QwtPlotItem::Legend, true );
+    m_item.setItemAttribute( QwtPlotItem::AutoScale, true );
+    m_item.setItemAttribute( QwtPlotItem::Margins, true );
+    m_item.setZ( 19.0 );
 }
 
 //! Destructor
-QwtPlotAbstractBarChart::~QwtPlotAbstractBarChart()
+QwtPlotBarChartLayout::~QwtPlotBarChartLayout()
 {
 }
 
@@ -59,12 +58,12 @@ QwtPlotAbstractBarChart::~QwtPlotAbstractBarChart()
 
    \sa layoutPolicy(), layoutHint()
  */
-void QwtPlotAbstractBarChart::setLayoutPolicy( LayoutPolicy policy )
+void QwtPlotBarChartLayout::setLayoutPolicy( LayoutPolicy policy )
 {
     if ( policy != m_data->layoutPolicy )
     {
         m_data->layoutPolicy = policy;
-        itemChanged();
+        m_item.itemChanged();
     }
 }
 
@@ -75,7 +74,8 @@ void QwtPlotAbstractBarChart::setLayoutPolicy( LayoutPolicy policy )
    \return Layout policy of the chart item
    \sa setLayoutPolicy(), layoutHint()
  */
-QwtPlotAbstractBarChart::LayoutPolicy QwtPlotAbstractBarChart::layoutPolicy() const
+QwtPlotBarChartLayout::LayoutPolicy
+QwtPlotBarChartLayout::layoutPolicy() const
 {
     return m_data->layoutPolicy;
 }
@@ -88,13 +88,13 @@ QwtPlotAbstractBarChart::LayoutPolicy QwtPlotAbstractBarChart::layoutPolicy() co
 
    \sa LayoutPolicy, layoutPolicy(), layoutHint()
  */
-void QwtPlotAbstractBarChart::setLayoutHint( double hint )
+void QwtPlotBarChartLayout::setLayoutHint( double hint )
 {
     hint = qwtMaxF( 0.0, hint );
     if ( hint != m_data->layoutHint )
     {
         m_data->layoutHint = hint;
-        itemChanged();
+        m_item.itemChanged();
     }
 }
 
@@ -105,7 +105,7 @@ void QwtPlotAbstractBarChart::setLayoutHint( double hint )
    \return Layout policy of the chart item
    \sa LayoutPolicy, setLayoutHint(), layoutPolicy()
  */
-double QwtPlotAbstractBarChart::layoutHint() const
+double QwtPlotBarChartLayout::layoutHint() const
 {
     return m_data->layoutHint;
 }
@@ -118,13 +118,13 @@ double QwtPlotAbstractBarChart::layoutHint() const
 
    \sa spacing()
  */
-void QwtPlotAbstractBarChart::setSpacing( int spacing )
+void QwtPlotBarChartLayout::setSpacing( int spacing )
 {
     spacing = qMax( spacing, 0 );
     if ( spacing != m_data->spacing )
     {
         m_data->spacing = spacing;
-        itemChanged();
+        m_item.itemChanged();
     }
 }
 
@@ -132,7 +132,7 @@ void QwtPlotAbstractBarChart::setSpacing( int spacing )
    \return Spacing between 2 samples ( bars or groups of bars )
    \sa setSpacing(), margin()
  */
-int QwtPlotAbstractBarChart::spacing() const
+int QwtPlotBarChartLayout::spacing() const
 {
     return m_data->spacing;
 }
@@ -146,13 +146,13 @@ int QwtPlotAbstractBarChart::spacing() const
 
    \sa spacing(), margin()
  */
-void QwtPlotAbstractBarChart::setMargin( int margin )
+void QwtPlotBarChartLayout::setMargin( int margin )
 {
     margin = qMax( margin, 0 );
     if ( margin != m_data->margin )
     {
         m_data->margin = margin;
-        itemChanged();
+        m_item.itemChanged();
     }
 }
 
@@ -162,7 +162,7 @@ void QwtPlotAbstractBarChart::setMargin( int margin )
 
    \sa setMargin(), spacing()
  */
-int QwtPlotAbstractBarChart::margin() const
+int QwtPlotBarChartLayout::margin() const
 {
     return m_data->margin;
 }
@@ -179,22 +179,24 @@ int QwtPlotAbstractBarChart::margin() const
 
    \param value Value for the baseline
 
-   \sa baseline(), QwtPlotSeriesItem::orientation()
+   \sa baseline(), QwtPlotBarChart::orientation(),
+       QwtPlotMultiBarChart::orientation()
  */
-void QwtPlotAbstractBarChart::setBaseline( double value )
+void QwtPlotBarChartLayout::setBaseline( double value )
 {
     if ( value != m_data->baseline )
     {
         m_data->baseline = value;
-        itemChanged();
+        m_item.itemChanged();
     }
 }
 
 /*!
    \return Value for the origin of the bar chart
-   \sa setBaseline(), QwtPlotSeriesItem::orientation()
+   \sa setBaseline(), QwtPlotBarChart::orientation(),
+       QwtPlotMultiBarChart::orientation()
  */
-double QwtPlotAbstractBarChart::baseline() const
+double QwtPlotBarChartLayout::baseline() const
 {
     return m_data->baseline;
 }
@@ -207,12 +209,14 @@ double QwtPlotAbstractBarChart::baseline() const
    \param boundingSize Bounding size of the chart in plot coordinates
                        ( used in AutoAdjustSamples mode )
    \param value Value of the sample
+   \param numSamples Number of samples in the chart
 
    \return Sample width
    \sa layoutPolicy(), layoutHint()
  */
-double QwtPlotAbstractBarChart::sampleWidth( const QwtScaleMap& map,
-    double canvasSize, double boundingSize, double value ) const
+double QwtPlotBarChartLayout::sampleWidth( const QwtScaleMap& map,
+    double canvasSize, double boundingSize, double value,
+    qwtsizetype numSamples ) const
 {
     double width;
 
@@ -236,8 +240,6 @@ double QwtPlotAbstractBarChart::sampleWidth( const QwtScaleMap& map,
         case AutoAdjustSamples:
         default:
         {
-            const auto numSamples = dataSize();
-
             double w = 1.0;
             if ( numSamples > 1 )
             {
@@ -265,6 +267,9 @@ double QwtPlotAbstractBarChart::sampleWidth( const QwtScaleMap& map,
    \param xMap Maps x-values into pixel coordinates.
    \param yMap Maps y-values into pixel coordinates.
    \param canvasRect Contents rectangle of the canvas in painter coordinates
+   \param orientation Chart orientation
+   \param numSamples Number of samples in the chart
+   \param dataRect Bounding rectangle of the series
    \param left Returns the left margin
    \param top Returns the top margin
    \param right Returns the right margin
@@ -273,8 +278,10 @@ double QwtPlotAbstractBarChart::sampleWidth( const QwtScaleMap& map,
    \sa layoutPolicy(), layoutHint(), QwtPlotItem::Margins
        QwtPlot::getCanvasMarginsHint(), QwtPlot::updateCanvasMargins()
  */
-void QwtPlotAbstractBarChart::getCanvasMarginHint( const QwtScaleMap& xMap,
+void QwtPlotBarChartLayout::getCanvasMarginHint( const QwtScaleMap& xMap,
     const QwtScaleMap& yMap, const QRectF& canvasRect,
+    Qt::Orientation orientation, qwtsizetype numSamples,
+    const QRectF& dataRect,
     double& left, double& top, double& right, double& bottom ) const
 {
     double hint = -1.0;
@@ -283,7 +290,7 @@ void QwtPlotAbstractBarChart::getCanvasMarginHint( const QwtScaleMap& xMap,
     {
         case ScaleSampleToCanvas:
         {
-            if ( orientation() == Qt::Vertical )
+            if ( orientation == Qt::Vertical )
                 hint = 0.5 * canvasRect.width() * m_data->layoutHint;
             else
                 hint = 0.5 * canvasRect.height() * m_data->layoutHint;
@@ -299,13 +306,11 @@ void QwtPlotAbstractBarChart::getCanvasMarginHint( const QwtScaleMap& xMap,
         case ScaleSamplesToAxes:
         default:
         {
-            const auto numSamples = dataSize();
             if ( numSamples <= 0 )
                 break;
 
             // doesn't work for nonlinear scales
 
-            const QRectF br = dataRect();
             double spacing = 0.0;
             double sampleWidthS = 1.0;
 
@@ -319,12 +324,12 @@ void QwtPlotAbstractBarChart::getCanvasMarginHint( const QwtScaleMap& xMap,
 
                 if ( numSamples > 1 )
                 {
-                    sampleWidthS = qAbs( br.width() / ( numSamples - 1 ) );
+                    sampleWidthS = qAbs( dataRect.width() / ( numSamples - 1 ) );
                 }
             }
 
             double ds, w;
-            if ( orientation() == Qt::Vertical )
+            if ( orientation == Qt::Vertical )
             {
                 ds = qAbs( xMap.sDist() );
                 w = canvasRect.width();
@@ -343,7 +348,7 @@ void QwtPlotAbstractBarChart::getCanvasMarginHint( const QwtScaleMap& xMap,
         }
     }
 
-    if ( orientation() == Qt::Vertical )
+    if ( orientation == Qt::Vertical )
     {
         left = right = hint;
         top = bottom = -1.0; // no hint

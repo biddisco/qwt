@@ -42,7 +42,8 @@ QwtPlotBarChart::QwtPlotBarChart( const QString& title )
    \param title Title of the curve
  */
 QwtPlotBarChart::QwtPlotBarChart( const QwtText& title )
-    : QwtPlotAbstractBarChart( title )
+    : QwtPlotSeriesItem( title )
+    , QwtPlotBarChartLayout( this )
     , m_data( new PrivateData )
 {
     setData( new QwtPointSeriesData() );
@@ -51,6 +52,14 @@ QwtPlotBarChart::QwtPlotBarChart( const QwtText& title )
 //! Destructor
 QwtPlotBarChart::~QwtPlotBarChart()
 {
+}
+
+void QwtPlotBarChart::getCanvasMarginHint( const QwtScaleMap& xMap,
+    const QwtScaleMap& yMap, const QRectF& canvasRect,
+    double& left, double& top, double& right, double& bottom ) const
+{
+    QwtPlotBarChartLayout::getCanvasMarginHint( xMap, yMap, canvasRect,
+        orientation(), dataSize(), dataRect(), left, top, right, bottom );
 }
 
 //! \return QwtPlotItem::Rtti_PlotBarChart
@@ -254,8 +263,9 @@ QwtColumnRect QwtPlotBarChart::columnRect(
 
     if ( orientation() == Qt::Horizontal )
     {
-        const double barHeight = sampleWidth( yMap, canvasRect.height(),
-            boundingInterval.width(), sample.y() );
+        const double barHeight = QwtPlotBarChartLayout::sampleWidth(
+            yMap, canvasRect.height(), boundingInterval.width(),
+            sample.y(), dataSize() );
 
         const double x1 = xMap.transform( baseline() );
         const double x2 = xMap.transform( sample.y() );
@@ -272,8 +282,9 @@ QwtColumnRect QwtPlotBarChart::columnRect(
     }
     else
     {
-        const double barWidth = sampleWidth( xMap, canvasRect.width(),
-            boundingInterval.width(), sample.y() );
+        const double barWidth = QwtPlotBarChartLayout::sampleWidth(
+            xMap, canvasRect.width(), boundingInterval.width(),
+            sample.y(), dataSize() );
 
         const double x = xMap.transform( sample.x() );
         const double x1 = x - 0.5 * barWidth;
@@ -425,7 +436,7 @@ QList< QwtLegendData > QwtPlotBarChart::legendData() const
     }
     else
     {
-        return QwtPlotAbstractBarChart::legendData();
+        return Inherited::legendData();
     }
 
     return list;

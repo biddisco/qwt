@@ -110,7 +110,7 @@ bool QwtPlotTradingCurve::testPaintAttribute(
    Initialize data with an array of samples.
    \param samples Vector of samples
 
-   \sa QwtPlotSeriesItem::setData()
+   \sa setData()
  */
 void QwtPlotTradingCurve::setSamples(
     const QVector< QwtOHLCSample >& samples )
