@@ -81,7 +81,12 @@ static QRectF qwtExpandedZoomRect( const QRectF& zoomRect, const QSizeF& minSize
 class QwtPlotZoomer::PrivateData
 {
   public:
-    uint zoomRectIndex = -1;
+    PrivateData()
+    {
+        zoomStack.push( QRectF( 0.0, 0.0, -1.0, -1.0 ) );
+    }
+
+    int zoomRectIndex = 0;
     QStack< QRectF > zoomStack;
 
     int maxStackDepth = -1;
@@ -160,7 +165,7 @@ QwtPlotZoomer::~QwtPlotZoomer()
 /*!
    \brief Limit the number of recursive zoom operations to depth.
 
-   A value of -1 set the depth to unlimited, 0 disables zooming.
+   Any negative value sets the depth to unlimited, 0 disables zooming.
    If the current zoom rectangle is below depth, the plot is unzoomed.
 
    \param depth Maximum for the stack depth
@@ -174,20 +179,13 @@ void QwtPlotZoomer::setMaxStackDepth( int depth )
 
     if ( depth >= 0 )
     {
-        // unzoom if the current depth is below m_data->maxStackDepth
-
-        const int zoomOut =
-            m_data->zoomStack.count() - 1 - depth; // -1 for the zoom base
-
+        const auto zoomOut = m_data->zoomRectIndex - depth;
         if ( zoomOut > 0 )
-        {
             zoom( -zoomOut );
-            for ( int i = m_data->zoomStack.count() - 1;
-                i > int( m_data->zoomRectIndex ); i-- )
-            {
-                ( void )m_data->zoomStack.pop(); // remove trailing rects
-            }
-        }
+
+        const auto stackDepth = m_data->zoomStack.count() - 1;
+        if ( stackDepth > depth )
+            m_data->zoomStack.resize( depth + 1 );
     }
 }
 
@@ -291,7 +289,7 @@ QRectF QwtPlotZoomer::zoomRect() const
  */
 uint QwtPlotZoomer::zoomRectIndex() const
 {
-    return m_data->zoomRectIndex;
+    return static_cast< uint >( m_data->zoomRectIndex );
 }
 
 /*!
@@ -307,7 +305,7 @@ uint QwtPlotZoomer::zoomRectIndex() const
 void QwtPlotZoomer::zoom( const QRectF& rect )
 {
     if ( m_data->maxStackDepth >= 0 &&
-        int( m_data->zoomRectIndex ) >= m_data->maxStackDepth )
+        m_data->zoomRectIndex >= m_data->maxStackDepth )
     {
         return;
     }
@@ -315,11 +313,7 @@ void QwtPlotZoomer::zoom( const QRectF& rect )
     const QRectF zoomRect = rect.normalized();
     if ( zoomRect != m_data->zoomStack[m_data->zoomRectIndex] )
     {
-        for ( uint i = m_data->zoomStack.count() - 1;
-            i > m_data->zoomRectIndex; i-- )
-        {
-            ( void )m_data->zoomStack.pop();
-        }
+        m_data->zoomStack.resize( m_data->zoomRectIndex + 1 );
 
         m_data->zoomStack.push( zoomRect );
         m_data->zoomRectIndex++;
@@ -343,19 +337,29 @@ void QwtPlotZoomer::zoom( const QRectF& rect )
  */
 void QwtPlotZoomer::zoom( int offset )
 {
-    int newIndex;
+    if ( m_data->zoomStack.isEmpty() )
+        return;
 
-    if ( offset == 0 )
+    int newIndex = 0;
+
+    if ( offset )
     {
-        newIndex = 0;
-    }
-    else
-    {
-        newIndex = m_data->zoomRectIndex + offset;
-        newIndex = qBound( 0, newIndex, m_data->zoomStack.count() - 1 );
+        const int currentIndex = m_data->zoomRectIndex;
+
+        if ( offset > 0 )
+        {
+            const int maxIndex = static_cast< int >( m_data->zoomStack.count() - 1 );
+            offset = qMin( offset, maxIndex - currentIndex );
+        }
+        else
+        {
+            offset = qMax( offset, -currentIndex );
+        }
+
+        newIndex = currentIndex + offset;
     }
 
-    if ( newIndex != static_cast< int >( m_data->zoomRectIndex ) )
+    if ( newIndex != m_data->zoomRectIndex )
     {
         m_data->zoomRectIndex = newIndex;
         rescale();
@@ -383,19 +387,21 @@ void QwtPlotZoomer::setZoomStack(
     if ( zoomStack.isEmpty() )
         return;
 
+    const int depth = zoomStack.count() - 1;
+
     if ( m_data->maxStackDepth >= 0 &&
-        zoomStack.count() > m_data->maxStackDepth )
+        depth > m_data->maxStackDepth )
     {
         return;
     }
 
-    if ( zoomRectIndex < 0 || zoomRectIndex > zoomStack.count() )
-        zoomRectIndex = zoomStack.count() - 1;
+    if ( zoomRectIndex < 0 || zoomRectIndex > depth )
+        zoomRectIndex = depth;
 
     const bool doRescale = zoomStack[zoomRectIndex] != zoomRect();
 
     m_data->zoomStack = zoomStack;
-    m_data->zoomRectIndex = uint( zoomRectIndex );
+    m_data->zoomRectIndex = zoomRectIndex;
 
     if ( doRescale )
     {
@@ -607,7 +613,7 @@ void QwtPlotZoomer::begin()
 {
     if ( m_data->maxStackDepth >= 0 )
     {
-        if ( m_data->zoomRectIndex >= uint( m_data->maxStackDepth ) )
+        if ( m_data->zoomRectIndex >= m_data->maxStackDepth )
             return;
     }
 
