@@ -104,4 +104,24 @@ qwtQtIndexCast( T index )
     return static_cast< qwtindextype >( index );
 }
 
+/*!
+   \brief Returns a const reference to \a value
+
+   This helper has the same semantics as \c std::as_const and \c qAsConst.
+   It does not copy the value. The rvalue overload is deleted to prevent
+   returning a reference to a temporary.
+
+   \tparam T Type of \a value
+   \param value Value to reference
+   \return A const reference to \a value
+ */
+template< typename T >
+constexpr typename std::add_const< T >::type& qwtAsConst( T& value ) noexcept
+{
+    return value;
+}
+
+template< typename T >
+void qwtAsConst( const T&& ) = delete;
+
 #endif
