@@ -8,6 +8,7 @@
  *****************************************************************************/
 
 #include "qwt_widget_overlay.h"
+#include "qwt_qt_compat.h"
 #include "qwt_painter.h"
 
 #include <qpainter.h>
@@ -35,15 +36,12 @@ static QRegion qwtAlphaMask( const QImage& image, const QRegion& region )
     QRect rect;
 
 #if QT_VERSION >= QT_VERSION_CHECK(5, 8, 0)
-    for ( QRegion::const_iterator it = region.cbegin();
-        it != region.cend(); ++it )
+    for ( const QRect& r : region )
     {
-        const QRect& r = *it;
 #else
-    const QVector< QRect > rects = region.rects();
-    for ( int i = 0; i < rects.size(); i++ )
+    const auto rects = region.rects();
+    for ( const QRect& r : rects )
     {
-        const QRect& r = rects[i];
 #endif
         int x1, x2, y1, y2;
         r.getCoords( &x1, &y1, &x2, &y2 );
@@ -284,17 +282,14 @@ void QwtWidgetOverlay::paintEvent( QPaintEvent* event )
         else
         {
 #if QT_VERSION >= QT_VERSION_CHECK(5, 8, 0)
-            for ( QRegion::const_iterator it = clipRegion.cbegin();
-                it != clipRegion.cend(); ++it )
+            for ( const QRect& r : qwtAsConst( clipRegion ) )
             {
-                const QRect& r = *it;
                 painter.drawImage( r.topLeft(), image, r );
             }
 #else
             const QVector< QRect > rects = clipRegion.rects();
-            for ( int i = 0; i < rects.size(); i++ )
+            for ( const QRect& r : rects )
             {
-                const QRect& r = rects[i];
                 painter.drawImage( r.topLeft(), image, r );
             }
 #endif

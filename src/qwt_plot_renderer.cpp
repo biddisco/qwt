@@ -1023,7 +1023,7 @@ bool QwtPlotRenderer::exportTo( QwtPlot* plot, const QString& documentName,
     filter += QString( "SVG " ) + tr( "Documents" ) + " (*.svg)";
 #endif
 
-    if ( imageFormats.size() > 0 )
+    if ( !imageFormats.isEmpty() )
     {
         QString imageFilter( tr( "Images" ) );
         imageFilter += " (";

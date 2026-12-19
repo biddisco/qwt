@@ -104,7 +104,7 @@ namespace
                     }
                     case QPainterPath::CurveToDataElement:
                     {
-                        if ( clipRects.size() > 0 )
+                        if ( !clipRects.isEmpty() )
                         {
                             QRectF r = clipRects.last();
                             r.setCoords(
@@ -130,9 +130,8 @@ namespace
       private:
         void alignCornerRects( const QRectF& rect )
         {
-            for ( int i = 0; i < clipRects.size(); i++ )
+            for ( QRectF& r : clipRects )
             {
-                QRectF& r = clipRects[i];
                 if ( r.center().x() < rect.center().x() )
                     r.setLeft( rect.left() );
                 else
@@ -175,10 +174,9 @@ namespace
 static void qwtFillRegion( QPainter* painter, const QRegion& region )
 {
 #if QT_VERSION >= QT_VERSION_CHECK(5, 8, 0)
-    for ( QRegion::const_iterator it = region.cbegin();
-        it != region.cend(); ++it )
+    for ( const QRect& rect : region )
     {
-        painter->drawRect( *it );
+        painter->drawRect( rect );
     }
 #else
     painter->drawRects( region.rects() );
@@ -198,7 +196,7 @@ static void qwtDrawBackground( QPainter* painter, QWidget* canvas )
     if ( !borderClip.isEmpty() )
         painter->setClipPath( borderClip, Qt::IntersectClip );
 
-    const QBrush& brush = canvas->palette().brush( canvas->backgroundRole() );
+    const auto brush = canvas->palette().brush( canvas->backgroundRole() );
 
     if ( brush.style() == Qt::TexturePattern )
     {
@@ -283,9 +281,9 @@ static void qwtFillBackground( QPainter* painter,
 
     QWidget* bgWidget = qwtBackgroundWidget( widget->parentWidget() );
 
-    for ( int i = 0; i < fillRects.size(); i++ )
+    for ( const auto& fillRect : fillRects )
     {
-        const QRect rect = fillRects[i].toAlignedRect();
+        const auto rect = fillRect.toAlignedRect();
         if ( clipRegion.intersects( rect ) )
         {
             QPixmap pm( rect.size() );
@@ -350,12 +348,12 @@ static QPainterPath qwtCombinePathList( const QRectF& rect,
 
     QPainterPath ordered[8]; // starting top left
 
-    for ( int i = 0; i < pathList.size(); i++ )
+    for ( const auto& path : pathList )
     {
         int index = -1;
-        QPainterPath subPath = pathList[i];
+        auto subPath = path;
 
-        const QRectF br = pathList[i].controlPointRect();
+        const QRectF br = path.controlPointRect();
         if ( br.center().x() < rect.center().x() )
         {
             if ( br.center().y() < rect.center().y() )

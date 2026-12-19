@@ -161,15 +161,13 @@ class Curve4 : public Curve
         const double s = speed * std::sin( phase );
         const double c = std::sqrt( 1.0 - s * s );
 
-        for ( int i = 0; i < m_points.size(); i++ )
+        for ( QPointF& point : m_points )
         {
-            const QPointF p = m_points[i];
+            const double u = point.x();
+            const double v = point.y();
 
-            const double u = p.x();
-            const double v = p.y();
-
-            m_points[i].setX( u * c - v * s );
-            m_points[i].setY( v * c + u * s );
+            point.setX( u * c - v * s );
+            point.setY( v * c + u * s );
         }
 
         return m_points;

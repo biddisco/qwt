@@ -13,6 +13,7 @@
 #include <QwtPlotGrid>
 #include <QwtPlotLayout>
 #include <QwtMath>
+#include <qwt_qt_compat.h>
 
 #include <QPen>
 
@@ -238,9 +239,9 @@ void Plot::applySettings( const Settings& settings )
     }
 
     curveList = itemList( QwtPlotItem::Rtti_PlotCurve );
-    for ( int i = 0; i < curveList.count(); i++ )
+    for ( auto* item : qwtAsConst( curveList ) )
     {
-        Curve* curve = static_cast< Curve* >( curveList[i] );
+        auto* curve = static_cast< Curve* >( item );
         curve->setCurveTitle( settings.curve.title );
 
         int sz = 0.5 * settings.legendItem.size;

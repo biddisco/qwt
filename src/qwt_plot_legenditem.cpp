@@ -13,6 +13,7 @@
 #include "qwt_graphic.h"
 #include "qwt_legend_data.h"
 #include "qwt_math_utils.h"
+#include "qwt_qt_compat.h"
 
 #include <qlayoutitem.h>
 #include <qpen.h>
@@ -706,10 +707,10 @@ void QwtPlotLegendItem::updateLegend( const QwtPlotItem* plotItem,
     {
         changed = true;
 
-        for ( int i = 0; i < layoutItems.size(); i++ )
+        for ( auto* layoutItem : qwtAsConst( layoutItems ) )
         {
-            m_data->layout->removeItem( layoutItems[i] );
-            delete layoutItems[i];
+            m_data->layout->removeItem( layoutItem );
+            delete layoutItem;
         }
         layoutItems.clear();
 
@@ -898,8 +899,8 @@ QList< QRect > QwtPlotLegendItem::legendGeometries(
     QList< QRect > geometries;
     geometries.reserve(layoutItems.size() );
 
-    for ( int i = 0; i < layoutItems.size(); i++ )
-        geometries += layoutItems[i]->geometry();
+    for ( auto* const item : qwtAsConst( layoutItems ) )
+        geometries += item->geometry();
 
     return geometries;
 }

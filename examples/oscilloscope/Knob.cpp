@@ -22,14 +22,12 @@ Knob::Knob( const QString& title, double min, double max, QWidget* parent )
     m_knob = new QwtKnob( this );
     m_knob->setFont( font );
 
-    QwtScaleDiv scaleDiv =
-        m_knob->scaleEngine()->divideScale( min, max, 5, 3 );
+    auto scaleDiv = m_knob->scaleEngine()->divideScale( min, max, 5, 3 );
 
-    QList< double > ticks = scaleDiv.ticks( QwtScaleDiv::MajorTick );
-    if ( ticks.size() > 0 && ticks[0] > min )
+    auto ticks = scaleDiv.ticks( QwtScaleDiv::MajorTick );
+    if ( !ticks.isEmpty() && ticks.first() > min )
     {
-        if ( ticks.first() > min )
-            ticks.prepend( min );
+        ticks.prepend( min );
         if ( ticks.last() < max )
             ticks.append( max );
     }

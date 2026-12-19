@@ -574,18 +574,18 @@ void QwtPolarGrid::draw( QPainter* painter,
             const AxisData& axis = m_data->axisData[axisId];
             if ( axisId != QwtPolar::AxisAzimuth && axis.isVisible )
             {
-                QwtScaleDraw* scaleDraw = static_cast< QwtScaleDraw* >( axis.scaleDraw );
+                auto* scaleDraw = static_cast< QwtScaleDraw* >( axis.scaleDraw );
                 if ( scaleDraw->hasComponent( QwtScaleDraw::Labels ) )
                 {
-                    const QList< double >& ticks =
+                    const auto ticks =
                         scaleDraw->scaleDiv().ticks( QwtScaleDiv::MajorTick );
-                    for ( int i = 0; i < int( ticks.size() ); i++ )
+                    for ( const double tick : ticks )
                     {
-                        if ( !scaleDraw->scaleDiv().contains( ticks[i] ) )
+                        if ( !scaleDraw->scaleDiv().contains( tick ) )
                             continue;
 
                         QRect labelRect =
-                            scaleDraw->boundingLabelRect( axis.font, ticks[i] );
+                            scaleDraw->boundingLabelRect( axis.font, tick );
 
                         const int margin = 2;
                         labelRect.adjust( -margin, -margin, margin, margin );
@@ -669,9 +669,9 @@ void QwtPolarGrid::drawRays(
     const QPointF& pole, double radius,
     const QwtScaleMap& azimuthMap, const QList< double >& values ) const
 {
-    for ( int i = 0; i < int( values.size() ); i++ )
+    for ( const double value : values )
     {
-        double azimuth = azimuthMap.transform( values[i] );
+        double azimuth = azimuthMap.transform( value );
         azimuth = ::fmod( azimuth, 2 * M_PI );
 
         bool skipLine = false;
@@ -739,10 +739,8 @@ void QwtPolarGrid::drawCircles(
     const QPointF& pole, const QwtScaleMap& radialMap,
     const QList< double >& values ) const
 {
-    for ( int i = 0; i < int( values.size() ); i++ )
+    for ( const double val : values )
     {
-        const double val = values[i];
-
         const GridData& gridData =
             m_data->gridData[QwtPolar::Radius];
 
@@ -779,10 +777,8 @@ void QwtPolarGrid::drawCircles(
                 const QVector< QwtInterval > angles =
                     QwtClipper::clipCircle( canvasRect, pole, radius );
 
-                for ( int j = 0; j < angles.size(); j++ )
+                for ( const auto& intv : angles )
                 {
-                    const QwtInterval intv = angles[j];
-
                     if ( intv.minValue() == 0 && intv.maxValue() == 2 * M_PI )
                     {
                         QwtPainter::drawEllipse( painter, outerRect );
@@ -999,7 +995,7 @@ void QwtPolarGrid::updateScaleDiv( const QwtScaleDiv& azimuthScaleDiv,
                                 skipOrigin = true;
                         }
                     }
-                    if ( ticks.size() > 0 && ticks.first() == sd.lowerBound() )
+                    if ( !ticks.isEmpty() && ticks.first() == sd.lowerBound() )
                     {
                         if ( skipOrigin )
                             ticks.removeFirst();
@@ -1010,7 +1006,7 @@ void QwtPolarGrid::updateScaleDiv( const QwtScaleDiv& azimuthScaleDiv,
 
                 if ( testDisplayFlag( HideMaxRadiusLabel ) )
                 {
-                    if ( ticks.size() > 0 && ticks.last() == sd.upperBound() )
+                    if ( !ticks.isEmpty() && ticks.last() == sd.upperBound() )
                         ticks.removeLast();
                 }
 

@@ -364,10 +364,10 @@ Plot::Plot( bool parametric, QWidget* parent )
     curve->setCurveFitter( new SplineFitter( SplineFitter::BasisSpline ) );
     curves += curve;
 
-    for ( int i = 0; i < curves.size(); i++ )
+    for ( auto* curve : curves )
     {
-        curves[i]->attach( this );
-        showCurve( curves[i], true );
+        curve->attach( this );
+        showCurve( curve, true );
     }
 
 #if 0
@@ -497,10 +497,10 @@ void Plot::showCurve( QwtPlotItem* item, bool on )
 
 void Plot::setClosed( bool on )
 {
-    QwtPlotItemList curves = itemList( QwtPlotItem::Rtti_PlotCurve );
-    for ( int i = 0; i < curves.size(); i++ )
+    const auto curves = itemList( QwtPlotItem::Rtti_PlotCurve );
+    for ( auto* item : curves )
     {
-        QwtPlotCurve* curve = dynamic_cast< QwtPlotCurve* >( curves[i] );
+        auto* curve = dynamic_cast< QwtPlotCurve* >( item );
 
         SplineFitter* fitter = dynamic_cast< SplineFitter* >( curve->curveFitter() );
         if ( fitter )
@@ -512,10 +512,10 @@ void Plot::setClosed( bool on )
 
 void Plot::setBoundaryCondition( const QString& condition )
 {
-    QwtPlotItemList curves = itemList( QwtPlotItem::Rtti_PlotCurve );
-    for ( int i = 0; i < curves.size(); i++ )
+    const auto curves = itemList( QwtPlotItem::Rtti_PlotCurve );
+    for ( auto* item : curves )
     {
-        QwtPlotCurve* curve = dynamic_cast< QwtPlotCurve* >( curves[i] );
+        auto* curve = dynamic_cast< QwtPlotCurve* >( item );
 
         SplineFitter* fitter = dynamic_cast< SplineFitter* >( curve->curveFitter() );
         if ( fitter )
@@ -527,10 +527,10 @@ void Plot::setBoundaryCondition( const QString& condition )
 
 void Plot::setParametric( const QString& parameterType )
 {
-    QwtPlotItemList curves = itemList( QwtPlotItem::Rtti_PlotCurve );
-    for ( int i = 0; i < curves.size(); i++ )
+    const auto curves = itemList( QwtPlotItem::Rtti_PlotCurve );
+    for ( auto* item : curves )
     {
-        QwtPlotCurve* curve = ( QwtPlotCurve*)curves[i];
+        auto* curve = static_cast< QwtPlotCurve* >( item );
 
         SplineFitter* fitter = dynamic_cast< SplineFitter* >( curve->curveFitter() );
         if ( fitter )
@@ -548,9 +548,9 @@ void Plot::setOverlaying( bool on )
 
     const auto curves = itemList( QwtPlotItem::Rtti_PlotCurve );
 
-    for ( int i = 0; i < curves.size(); i++ )
+    for ( auto* item : curves )
     {
-        auto curve = static_cast< QwtPlotCurve* >( curves[i] );
+        auto* curve = static_cast< QwtPlotCurve* >( item );
         if ( curve == m_curve )
             continue;
 

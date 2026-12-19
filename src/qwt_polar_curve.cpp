@@ -469,7 +469,7 @@ void QwtPolarCurve::drawSymbols( QPainter* painter, const QwtSymbol& symbol,
             }
         }
 
-        if ( points.size() > 0 )
+        if ( !points.isEmpty() )
             symbol.drawSymbols( painter, points );
     }
 }

@@ -407,11 +407,11 @@ void QwtPlotShapeItem::draw( QPainter* painter,
         QPainterPath clippedPath;
         clippedPath.setFillRule( path.fillRule() );
 
-        QList< QPolygonF > polygons = path.toSubpathPolygons();
-        for ( int i = 0; i < polygons.size(); i++ )
+        auto polygons = path.toSubpathPolygons();
+        for ( auto& polygon : polygons )
         {
-            QwtClipper::clipPolygonF( clipRect, polygons[i], true );
-            clippedPath.addPolygon( polygons[i] );
+            QwtClipper::clipPolygonF( clipRect, polygon, true );
+            clippedPath.addPolygon( polygon );
 
         }
 
@@ -425,9 +425,9 @@ void QwtPlotShapeItem::draw( QPainter* painter,
         QPainterPath fittedPath;
         fittedPath.setFillRule( path.fillRule() );
 
-        const QList< QPolygonF > polygons = path.toSubpathPolygons();
-        for ( int i = 0; i < polygons.size(); i++ )
-            fittedPath.addPolygon( fitter.fitCurve( polygons[ i ] ) );
+        const auto polygons = path.toSubpathPolygons();
+        for ( const auto& polygon : polygons )
+            fittedPath.addPolygon( fitter.fitCurve( polygon ) );
 
         path = fittedPath;
     }

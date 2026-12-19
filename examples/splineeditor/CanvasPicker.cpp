@@ -149,10 +149,10 @@ void CanvasPicker::move( const QPointF& pos )
     }
     m_selectedCurve->setSamples( xData, yData );
 
-    const QwtPlotItemList curves = plot()->itemList( QwtPlotItem::Rtti_PlotCurve );
-    for ( int i = 0; i < curves.size(); i++ )
+    const auto curves = plot()->itemList( QwtPlotItem::Rtti_PlotCurve );
+    for ( auto* item : curves )
     {
-        QwtPlotCurve* curve = static_cast< QwtPlotCurve* >( curves[i] );
+        auto* curve = static_cast< QwtPlotCurve* >( item );
         if ( curve == m_selectedCurve )
             continue;
 

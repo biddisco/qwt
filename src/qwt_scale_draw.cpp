@@ -35,7 +35,7 @@ namespace QwtScaleRendererReal
 
         if ( painter->pen().isCosmetic() )
         {
-            const QTransform& transform = painter->transform();
+            const auto transform = painter->transform();
 
             switch ( scaleDraw->alignment() )
             {
@@ -359,8 +359,8 @@ void QwtScaleDraw::getBorderDistHint(
     if ( !hasComponent( QwtAbstractScaleDraw::Labels ) )
         return;
 
-    const QList< double >& ticks = scaleDiv().ticks( QwtScaleDiv::MajorTick );
-    if ( ticks.count() == 0 )
+    const auto ticks = scaleDiv().ticks( QwtScaleDiv::MajorTick );
+    if ( ticks.isEmpty() )
         return;
 
     // Find the ticks, that are mapped to the borders.
@@ -430,7 +430,7 @@ int QwtScaleDraw::minLabelDist( const QFont& font ) const
     if ( !hasComponent( QwtAbstractScaleDraw::Labels ) )
         return 0;
 
-    const QList< double >& ticks = scaleDiv().ticks( QwtScaleDiv::MajorTick );
+    const auto ticks = scaleDiv().ticks( QwtScaleDiv::MajorTick );
     if ( ticks.isEmpty() )
         return 0;
 
@@ -753,13 +753,13 @@ double QwtScaleDraw::length() const
  */
 void QwtScaleDraw::drawLabel( QPainter* painter, double value ) const
 {
-    QwtText lbl = tickLabel( painter->font(), value );
+    const QwtText lbl = tickLabel( painter->font(), value );
     if ( lbl.isEmpty() )
         return;
 
-    QPointF pos = labelPosition( value );
+    const QPointF pos = labelPosition( value );
 
-    QSizeF labelSize = lbl.textSize( painter->font() );
+    const QSizeF labelSize = lbl.textSize( painter->font() );
 
     const QTransform transform = labelTransformation( pos, labelSize );
 
@@ -785,12 +785,12 @@ void QwtScaleDraw::drawLabel( QPainter* painter, double value ) const
  */
 QRect QwtScaleDraw::boundingLabelRect( const QFont& font, double value ) const
 {
-    QwtText lbl = tickLabel( font, value );
+    const QwtText lbl = tickLabel( font, value );
     if ( lbl.isEmpty() )
         return QRect();
 
     const QPointF pos = labelPosition( value );
-    QSizeF labelSize = lbl.textSize( font );
+    const QSizeF labelSize = lbl.textSize( font );
 
     const QTransform transform = labelTransformation( pos, labelSize );
     return transform.mapRect( QRect( QPoint( 0, 0 ), labelSize.toSize() ) );
@@ -878,7 +878,7 @@ QTransform QwtScaleDraw::labelTransformation(
  */
 QRectF QwtScaleDraw::labelRect( const QFont& font, double value ) const
 {
-    QwtText lbl = tickLabel( font, value );
+    const QwtText lbl = tickLabel( font, value );
     if ( lbl.isEmpty() )
         return QRectF( 0.0, 0.0, 0.0, 0.0 );
 
@@ -980,13 +980,12 @@ int QwtScaleDraw::maxLabelWidth( const QFont& font ) const
 {
     double maxWidth = 0.0;
 
-    const QList< double >& ticks = scaleDiv().ticks( QwtScaleDiv::MajorTick );
-    for ( int i = 0; i < ticks.count(); i++ )
+    const auto ticks = scaleDiv().ticks( QwtScaleDiv::MajorTick );
+    for ( const double tick : ticks )
     {
-        const double v = ticks[i];
-        if ( scaleDiv().contains( v ) )
+        if ( scaleDiv().contains( tick ) )
         {
-            const double w = labelSize( font, ticks[i] ).width();
+            const double w = labelSize( font, tick ).width();
             if ( w > maxWidth )
                 maxWidth = w;
         }
@@ -1003,13 +1002,12 @@ int QwtScaleDraw::maxLabelHeight( const QFont& font ) const
 {
     double maxHeight = 0.0;
 
-    const QList< double >& ticks = scaleDiv().ticks( QwtScaleDiv::MajorTick );
-    for ( int i = 0; i < ticks.count(); i++ )
+    const auto ticks = scaleDiv().ticks( QwtScaleDiv::MajorTick );
+    for ( const double tick : ticks )
     {
-        const double v = ticks[i];
-        if ( scaleDiv().contains( v ) )
+        if ( scaleDiv().contains( tick ) )
         {
-            const double h = labelSize( font, ticks[i] ).height();
+            const double h = labelSize( font, tick ).height();
             if ( h > maxHeight )
                 maxHeight = h;
         }

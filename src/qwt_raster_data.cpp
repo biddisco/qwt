@@ -288,7 +288,7 @@ QwtRasterData::ContourLines QwtRasterData::contourLines(
 {
     ContourLines contourLines;
 
-    if ( levels.size() == 0 || !rect.isValid() || !raster.isValid() )
+    if ( levels.isEmpty() || !rect.isValid() || !raster.isValid() )
         return contourLines;
 
     const double dx = rect.width() / raster.width();

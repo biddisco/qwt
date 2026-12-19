@@ -22,9 +22,8 @@ inline static bool qwtIsIncreasing(
 {
     bool isInverting = map.isInverting();
 
-    for ( int i = 0; i < values.size(); i++ )
+    for ( const double y : values )
     {
-        const double y = values[ i ];
         if ( y != 0.0 )
             return ( map.isInverting() != ( y > 0.0 ) );
     }

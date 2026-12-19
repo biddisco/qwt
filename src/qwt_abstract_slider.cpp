@@ -17,7 +17,7 @@
 static double qwtAlignToScaleDiv(
     const QwtAbstractSlider* slider, double value )
 {
-    const QwtScaleDiv& sd = slider->scaleDiv();
+    const auto& sd = slider->scaleDiv();
 
     const int tValue = slider->transform( value );
 
@@ -29,11 +29,11 @@ static double qwtAlignToScaleDiv(
 
     for ( int i = 0; i < QwtScaleDiv::NTickTypes; i++ )
     {
-        const QList< double > ticks = sd.ticks( i );
-        for ( int j = 0; j < ticks.size(); j++ )
+        const auto ticks = sd.ticks( i );
+        for ( const double tick : ticks )
         {
-            if ( slider->transform( ticks[ j ] ) == tValue )
-                return ticks[ j ];
+            if ( slider->transform( tick ) == tValue )
+                return tick;
         }
     }
 

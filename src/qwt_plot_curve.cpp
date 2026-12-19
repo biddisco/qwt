@@ -986,7 +986,7 @@ void QwtPlotCurve::drawSymbols( QPainter* painter, const QwtSymbol& symbol,
         const QPolygonF points = mapper.toPointsF( xMap, yMap,
             data(), i, i + n - 1 );
 
-        if ( points.size() > 0 )
+        if ( !points.isEmpty() )
             symbol.drawSymbols( painter, points );
     }
 }

@@ -403,7 +403,7 @@ void QwtPlotHistogram::drawOutline( QPainter* painter,
                 y = qRound( y );
             }
 
-            if ( polygon.size() == 0 )
+            if ( polygon.isEmpty() )
                 polygon += QPointF( x1, v0 );
 
             polygon += QPointF( x1, y );
@@ -421,7 +421,7 @@ void QwtPlotHistogram::drawOutline( QPainter* painter,
                 x = qRound( x );
             }
 
-            if ( polygon.size() == 0 )
+            if ( polygon.isEmpty() )
                 polygon += QPointF( v0, y1 );
 
             polygon += QPointF( x, y1 );
@@ -539,7 +539,7 @@ void QwtPlotHistogram::drawLines( QPainter* painter,
 void QwtPlotHistogram::flushPolygon( QPainter* painter,
     double baseLine, QPolygonF& polygon ) const
 {
-    if ( polygon.size() == 0 )
+    if ( polygon.isEmpty() )
         return;
 
     if ( orientation() == Qt::Horizontal )

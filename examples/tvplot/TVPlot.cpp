@@ -78,23 +78,24 @@ TVPlot::TVPlot( QWidget* parent )
 
     replot(); // creating the legend items
 
-    QwtPlotItemList items = itemList( QwtPlotItem::Rtti_PlotHistogram );
+    const auto items = itemList( QwtPlotItem::Rtti_PlotHistogram );
     for ( int i = 0; i < items.size(); i++ )
     {
+        auto* item = items[i];
         if ( i == 0 )
         {
-            const QVariant itemInfo = itemToInfo( items[i] );
+            const QVariant itemInfo = itemToInfo( item );
 
-            QwtLegendLabel* legendLabel =
+            auto* legendLabel =
                 qobject_cast< QwtLegendLabel* >( legend->legendWidget( itemInfo ) );
             if ( legendLabel )
                 legendLabel->setChecked( true );
 
-            items[i]->setVisible( true );
+            item->setVisible( true );
         }
         else
         {
-            items[i]->setVisible( false );
+            item->setVisible( false );
         }
     }
 
@@ -133,11 +134,11 @@ void TVPlot::exportPlot()
 
 void TVPlot::setMode( int mode )
 {
-    QwtPlotItemList items = itemList( QwtPlotItem::Rtti_PlotHistogram );
+    const auto items = itemList( QwtPlotItem::Rtti_PlotHistogram );
 
-    for ( int i = 0; i < items.size(); i++ )
+    for ( auto* item : items )
     {
-        QwtPlotHistogram* histogram = static_cast< QwtPlotHistogram* >( items[i] );
+        auto* histogram = static_cast< QwtPlotHistogram* >( item );
         if ( mode < 3 )
         {
             histogram->setStyle( static_cast< QwtPlotHistogram::HistogramStyle >( mode ) );

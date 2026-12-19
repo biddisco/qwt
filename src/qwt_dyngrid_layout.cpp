@@ -8,6 +8,7 @@
  *****************************************************************************/
 
 #include "qwt_dyngrid_layout.h"
+#include "qwt_qt_compat.h"
 
 #include <qvector.h>
 #include <qlist.h>
@@ -31,15 +32,10 @@ class QwtDynGridLayout::PrivateData
 
 void QwtDynGridLayout::PrivateData::updateLayoutCache()
 {
-    itemSizeHints.resize( itemList.count() );
+    itemSizeHints.clear();
 
-    int index = 0;
-
-    for ( QList< QLayoutItem* >::const_iterator it = itemList.constBegin();
-        it != itemList.constEnd(); ++it, index++ )
-    {
-        itemSizeHints[ index ] = ( *it )->sizeHint();
-    }
+    for ( auto* item : qwtAsConst( itemList ) )
+        itemSizeHints += item->sizeHint();
 
     isDirty = false;
 }
@@ -215,13 +211,12 @@ void QwtDynGridLayout::setGeometry( const QRect& rect )
     if ( itemCount() % m_data->numColumns )
         m_data->numRows++;
 
-    const QList< QRect > itemGeometries = layoutItems( rect, m_data->numColumns );
+    const auto itemGeometries = layoutItems( rect, m_data->numColumns );
 
     int index = 0;
-    for ( QList< QLayoutItem* >::const_iterator it = m_data->itemList.constBegin();
-        it != m_data->itemList.constEnd(); ++it )
+    for ( auto* item : qwtAsConst( m_data->itemList ) )
     {
-        ( *it )->setGeometry( itemGeometries[index] );
+        item->setGeometry( itemGeometries[index] );
         index++;
     }
 }

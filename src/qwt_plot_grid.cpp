@@ -325,9 +325,9 @@ void QwtPlotGrid::drawLines( QPainter* painter, const QRectF& canvasRect,
 
     const bool doAlign = QwtPainter::roundingAlignment( painter );
 
-    for ( int i = 0; i < values.count(); i++ )
+    for ( auto value : values )
     {
-        double value = scaleMap.transform( values[i] );
+        value = scaleMap.transform( value );
         if ( doAlign )
             value = qRound( value );
 

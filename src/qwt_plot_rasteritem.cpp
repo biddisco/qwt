@@ -893,8 +893,8 @@ QImage QwtPlotRasterItem::compose(
                     &qwtToRgba, &image, &alphaImage, tile, m_data->alpha );
             }
         }
-        for ( int i = 0; i < futures.size(); i++ )
-            futures[i].waitForFinished();
+        for ( auto& future : futures )
+            future.waitForFinished();
 #else
         const QRect tile( 0, 0, image.width(), image.height() );
         qwtToRgba( &image, &alphaImage, tile, m_data->alpha );

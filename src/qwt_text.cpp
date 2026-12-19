@@ -12,6 +12,7 @@
 #include "qwt_text_engine.h"
 #include "qwt_math_utils.h"
 
+#include <qalgorithms.h>
 #include <qmap.h>
 #include <qfont.h>
 #include <qcolor.h>
@@ -81,12 +82,7 @@ namespace
 
     TextEngineDict::~TextEngineDict()
     {
-        for ( EngineMap::const_iterator it = m_map.constBegin();
-            it != m_map.constEnd(); ++it )
-        {
-            const QwtTextEngine* textEngine = engine( it );
-            delete textEngine;
-        }
+        qDeleteAll( m_map );
     }
 
     const QwtTextEngine* TextEngineDict::textEngine( const QString& text,

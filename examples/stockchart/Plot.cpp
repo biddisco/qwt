@@ -242,14 +242,14 @@ void Plot::populate( const QTimeZone& timeZone )
 
 void Plot::setMode( int style )
 {
-    QwtPlotTradingCurve::SymbolStyle symbolStyle =
+    const auto symbolStyle =
         static_cast< QwtPlotTradingCurve::SymbolStyle >( style );
 
-    QwtPlotItemList curves = itemList( QwtPlotItem::Rtti_PlotTradingCurve );
-    for ( int i = 0; i < curves.size(); i++ )
+    const auto curves = itemList( QwtPlotItem::Rtti_PlotTradingCurve );
+    for ( auto* item : curves )
     {
         QwtPlotTradingCurve* curve =
-            static_cast< QwtPlotTradingCurve* >( curves[i] );
+            static_cast< QwtPlotTradingCurve* >( item );
         curve->setSymbolStyle( symbolStyle );
     }
 

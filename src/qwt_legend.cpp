@@ -14,6 +14,7 @@
 #include "qwt_graphic.h"
 #include "qwt_utils.h"
 #include "qwt_math_utils.h"
+#include "qwt_qt_compat.h"
 
 #include <qapplication.h>
 #include <qscrollbar.h>
@@ -56,9 +57,8 @@ namespace
     void LegendMap::insert( const QVariant& itemInfo,
         const QList< QWidget* >& widgets )
     {
-        for ( int i = 0; i < m_entries.size(); i++ )
+        for ( auto& entry : m_entries )
         {
-            Entry& entry = m_entries[i];
             if ( entry.itemInfo == itemInfo )
             {
                 entry.widgets = widgets;
@@ -90,19 +90,18 @@ namespace
     {
         QWidget* w = const_cast< QWidget* >( widget );
 
-        for ( int i = 0; i < m_entries.size(); i++ )
-            m_entries[ i ].widgets.removeAll( w );
+        for ( auto& entry : m_entries )
+            entry.widgets.removeAll( w );
     }
 
     QVariant LegendMap::itemInfo( const QWidget* widget ) const
     {
         if ( widget != nullptr )
         {
-            QWidget* w = const_cast< QWidget* >( widget );
+            auto* w = const_cast< QWidget* >( widget );
 
-            for ( int i = 0; i < m_entries.size(); i++ )
+            for ( const auto& entry : qwtAsConst( m_entries ) )
             {
-                const Entry& entry = m_entries[i];
                 if ( entry.widgets.indexOf( w ) >= 0 )
                     return entry.itemInfo;
             }
@@ -115,9 +114,8 @@ namespace
     {
         if ( itemInfo.isValid() )
         {
-            for ( int i = 0; i < m_entries.size(); i++ )
+            for ( const Entry& entry : qwtAsConst( m_entries ) )
             {
-                const Entry& entry = m_entries[i];
                 if ( entry.itemInfo == itemInfo )
                     return entry.widgets;
             }
@@ -736,7 +734,7 @@ void QwtLegend::renderItem( QPainter* painter,
     {
         // icon
 
-        const QwtGraphic& icon = label->data().icon();
+        const QwtGraphic icon = label->data().icon();
         const QSizeF sz = icon.defaultSize();
 
         const QRectF iconRect( rect.x() + label->margin(),

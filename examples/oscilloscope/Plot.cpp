@@ -234,9 +234,9 @@ void Plot::incrementInterval()
 
     for ( int i = 0; i < QwtScaleDiv::NTickTypes; i++ )
     {
-        QList< double > ticks = scaleDiv.ticks( i );
-        for ( int j = 0; j < ticks.size(); j++ )
-            ticks[j] += m_interval.width();
+        auto ticks = scaleDiv.ticks( i );
+        for ( double& tick : ticks )
+            tick += m_interval.width();
         scaleDiv.setTicks( i, ticks );
     }
     setAxisScaleDiv( QwtAxis::XBottom, scaleDiv );

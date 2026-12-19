@@ -11,6 +11,7 @@
 #include "qwt_point_polar.h"
 #include "qwt_interval.h"
 #include "qwt_math_utils.h"
+#include "qwt_qt_compat.h"
 
 #include <qpolygon.h>
 #include <qrect.h>
@@ -271,8 +272,8 @@ QVector< QwtInterval > QwtCircleClipper::clipCircle(
         QVector< double > angles;
         angles.reserve( points.size() );
 
-        for ( int i = 0; i < points.size(); i++ )
-            angles += toAngle( pos, points[i] );
+        for ( const auto& point : qwtAsConst( points ) )
+            angles += toAngle( pos, point );
 
         std::sort( angles.begin(), angles.end() );
 

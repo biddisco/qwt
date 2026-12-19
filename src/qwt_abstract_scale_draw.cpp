@@ -166,14 +166,11 @@ void QwtAbstractScaleDraw::draw( QPainter* painter,
         painter->save();
         painter->setPen( palette.color( QPalette::Text ) ); // ignore pen style
 
-        const QList< double >& majorTicks =
-            m_data->scaleDiv.ticks( QwtScaleDiv::MajorTick );
-
-        for ( int i = 0; i < majorTicks.count(); i++ )
+        const auto majorTicks = m_data->scaleDiv.ticks( QwtScaleDiv::MajorTick );
+        for ( const double tick : majorTicks )
         {
-            const double v = majorTicks[i];
-            if ( m_data->scaleDiv.contains( v ) )
-                drawLabel( painter, v );
+            if ( m_data->scaleDiv.contains( tick ) )
+                drawLabel( painter, tick );
         }
 
         painter->restore();
@@ -196,12 +193,11 @@ void QwtAbstractScaleDraw::draw( QPainter* painter,
             if ( tickLen <= 0.0 )
                 continue;
 
-            const QList< double >& ticks = m_data->scaleDiv.ticks( tickType );
-            for ( int i = 0; i < ticks.count(); i++ )
+            const auto ticks = m_data->scaleDiv.ticks( tickType );
+            for ( const double tick : ticks )
             {
-                const double v = ticks[i];
-                if ( m_data->scaleDiv.contains( v ) )
-                    drawTick( painter, v, tickLen );
+                if ( m_data->scaleDiv.contains( tick ) )
+                    drawTick( painter, tick, tickLen );
             }
         }
 

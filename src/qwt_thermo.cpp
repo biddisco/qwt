@@ -56,13 +56,11 @@ static QVector< double > qwtTickList( const QwtScaleDiv& scaleDiv )
     for ( int tickType = QwtScaleDiv::MinorTick;
         tickType < QwtScaleDiv::NTickTypes; tickType++ )
     {
-        const QList< double > ticks = scaleDiv.ticks( tickType );
-
-        for ( int i = 0; i < ticks.count(); i++ )
+        const auto ticks = scaleDiv.ticks( tickType );
+        for ( const double tick : ticks )
         {
-            const double v = ticks[i];
-            if ( v > lowerLimit && v < upperLimit )
-                values += v;
+            if ( tick > lowerLimit && tick < upperLimit )
+                values += tick;
         }
     }
 

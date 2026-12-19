@@ -280,7 +280,7 @@ bool QwtPlotPicker::end( bool ok )
         return false;
 
     const QPolygon points = selection();
-    if ( points.count() == 0 )
+    if ( points.isEmpty() )
         return false;
 
     QwtPickerMachine::SelectionType selectionType =

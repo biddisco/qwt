@@ -387,7 +387,7 @@ bool QwtPolarRenderer::exportTo( QwtPolarPlot* plot,
     filter += QString( "Postscript " ) + tr( "Documents" ) + " (*.ps)";
 #endif
 
-    if ( imageFormats.size() > 0 )
+    if ( !imageFormats.isEmpty() )
     {
         QString imageFilter( tr( "Images" ) );
         imageFilter += " (";

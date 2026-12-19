@@ -14,6 +14,7 @@
 #include "qwt_text.h"
 #include "qwt_utils.h"
 #include "qwt_math_utils.h"
+#include "qwt_qt_compat.h"
 
 #include <qevent.h>
 #include <qpainter.h>
@@ -800,7 +801,7 @@ QRect QwtPicker::trackerRect( const QFont& font ) const
     if ( m_data->trackerPosition.x() < 0 || m_data->trackerPosition.y() < 0 )
         return QRect();
 
-    QwtText text = trackerText( m_data->trackerPosition );
+    const QwtText text = trackerText( m_data->trackerPosition );
     if ( text.isEmpty() )
         return QRect();
 
@@ -1194,9 +1195,9 @@ void QwtPicker::transition( const QEvent* event )
             pos = parentWidget()->mapFromGlobal( QCursor::pos() );
     }
 
-    for ( int i = 0; i < commandList.count(); i++ )
+    for ( auto command : qwtAsConst( commandList ) )
     {
-        switch ( commandList[i] )
+        switch ( command )
         {
             case QwtPickerMachine::Begin:
             {
@@ -1417,11 +1418,10 @@ void QwtPicker::stretchSelection( const QSize& oldSize, const QSize& newSize )
     const double xRatio = double( newSize.width() ) / double( oldSize.width() );
     const double yRatio = double( newSize.height() ) / double( oldSize.height() );
 
-    for ( int i = 0; i < m_data->pickedPoints.count(); i++ )
+    for ( auto& point : m_data->pickedPoints )
     {
-        QPoint& p = m_data->pickedPoints[i];
-        p.setX( qRound( p.x() * xRatio ) );
-        p.setY( qRound( p.y() * yRatio ) );
+        point.setX( qRound( point.x() * xRatio ) );
+        point.setY( qRound( point.y() * yRatio ) );
 
         Q_EMIT changed( m_data->pickedPoints );
     }

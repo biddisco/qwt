@@ -299,8 +299,8 @@ QImage QwtPolarSpectrogram::renderImage(
         }
     }
 
-    for ( int i = 0; i < futures.size(); i++ )
-        futures[i].waitForFinished();
+    for ( auto& future : futures )
+        future.waitForFinished();
 
 #else
     renderTile( azimuthMap, radialMap, pole, rect.topLeft(), rect, &image );

@@ -140,7 +140,7 @@ void QwtLinearColorMap::ColorStops::insert( double pos, const QColor& color )
         return;
 
     int index;
-    if ( m_stops.size() == 0 )
+    if ( m_stops.isEmpty() )
     {
         index = 0;
         m_stops.resize( 1 );

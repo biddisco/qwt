@@ -355,7 +355,7 @@ bool QwtScaleEngine::contains(
 QList< double > QwtScaleEngine::strip( const QList< double >& ticks,
     const QwtInterval& interval ) const
 {
-    if ( !interval.isValid() || ticks.count() == 0 )
+    if ( !interval.isValid() || ticks.isEmpty() )
         return QList< double >();
 
     if ( contains( interval, ticks.first() )
@@ -365,10 +365,10 @@ QList< double > QwtScaleEngine::strip( const QList< double >& ticks,
     }
 
     QList< double > strippedTicks;
-    for ( int i = 0; i < ticks.count(); i++ )
+    for ( const double tick : ticks )
     {
-        if ( contains( interval, ticks[i] ) )
-            strippedTicks += ticks[i];
+        if ( contains( interval, tick ) )
+            strippedTicks += tick;
     }
     return strippedTicks;
 }
@@ -636,10 +636,10 @@ void QwtLinearScaleEngine::buildTicks(
 
         // ticks very close to 0.0 are explicitly set to 0.0
 
-        for ( int j = 0; j < ticks[i].count(); j++ )
+        for ( double& tick : ticks[i] )
         {
-            if ( qwtFuzzyCompare( ticks[i][j], 0.0, stepSize ) == 0 )
-                ticks[i][j] = 0.0;
+            if ( qwtFuzzyCompare( tick, 0.0, stepSize ) == 0 )
+                tick = 0.0;
         }
     }
 }
@@ -699,9 +699,9 @@ void QwtLinearScaleEngine::buildMinorTicks(
 
     // calculate minor ticks
 
-    for ( int i = 0; i < majorTicks.count(); i++ )
+    for ( const double tick : majorTicks )
     {
-        double val = majorTicks[i];
+        double val = tick;
         for ( int k = 0; k < numTicks; k++ )
         {
             val += minStep;
@@ -1067,9 +1067,9 @@ void QwtLogScaleEngine::buildMinorTicks(
         // substep factor = base^substeps
         const qreal minFactor = qwtMaxF( std::pow( logBase, minStep ), logBase );
 
-        for ( int i = 0; i < majorTicks.count(); i++ )
+        for ( const double majorTick : majorTicks )
         {
-            double tick = majorTicks[i];
+            double tick = majorTick;
             for ( int j = 0; j < numTicks; j++ )
             {
                 tick *= minFactor;

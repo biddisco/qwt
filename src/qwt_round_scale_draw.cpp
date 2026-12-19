@@ -250,18 +250,18 @@ double QwtRoundScaleDraw::extent( const QFont& font ) const
     if ( hasComponent( QwtAbstractScaleDraw::Labels ) )
     {
         const QwtScaleDiv& sd = scaleDiv();
-        const QList< double >& ticks = sd.ticks( QwtScaleDiv::MajorTick );
-        for ( int i = 0; i < ticks.count(); i++ )
+
+        const auto ticks = sd.ticks( QwtScaleDiv::MajorTick );
+        for ( const double tick : ticks )
         {
-            const double value = ticks[i];
-            if ( !sd.contains( value ) )
+            if ( !sd.contains( tick ) )
                 continue;
 
-            const double tval = scaleMap().transform( value );
+            const double tval = scaleMap().transform( tick );
             if ( ( tval < m_data->startAngle + 360 )
                 && ( tval > m_data->startAngle - 360 ) )
             {
-                const QwtText label = tickLabel( font, value );
+                const QwtText label = tickLabel( font, tick );
                 if ( label.isEmpty() )
                     continue;
 

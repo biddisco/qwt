@@ -271,12 +271,11 @@ QwtScaleDiv QwtScaleDiv::bounded(
 
     for ( int tickType = 0; tickType < QwtScaleDiv::NTickTypes; tickType++ )
     {
-        const QList< double >& ticks = m_ticks[ tickType ];
+        const auto& ticks = m_ticks[ tickType ];
 
         QList< double > boundedTicks;
-        for ( int i = 0; i < ticks.size(); i++ )
+        for ( const double tick : ticks )
         {
-            const double tick = ticks[i];
             if ( tick >= min && tick <= max )
                 boundedTicks += tick;
         }

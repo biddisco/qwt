@@ -10,6 +10,7 @@
 #include "qwt_graphic.h"
 #include "qwt_painter_command.h"
 #include "qwt_math_utils.h"
+#include "qwt_qt_compat.h"
 
 #include <qvector.h>
 #include <qpainter.h>
@@ -495,8 +496,8 @@ QRectF QwtGraphic::scaledBoundingRect( qreal sx, qreal sy ) const
 
     QRectF rect = transform.mapRect( m_data->pointRect );
 
-    for ( int i = 0; i < m_data->pathInfos.size(); i++ )
-        rect |= m_data->pathInfos[i].scaledBoundingRect( sx, sy, scalePens );
+    for ( const auto& pathInfo : qwtAsConst( m_data->pathInfos ) )
+        rect |= pathInfo.scaledBoundingRect( sx, sy, scalePens );
 
     return rect;
 }
@@ -662,10 +663,8 @@ void QwtGraphic::render( QPainter* painter, const QRectF& rect,
 
     const bool scalePens = !m_data->renderHints.testFlag( RenderPensUnscaled );
 
-    for ( int i = 0; i < m_data->pathInfos.size(); i++ )
+    for ( const auto& info : qwtAsConst( m_data->pathInfos ) )
     {
-        const PathInfo& info = m_data->pathInfos[i];
-
         const double ssx = info.scaleFactorX(
             m_data->pointRect, rect, scalePens );
 

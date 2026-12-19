@@ -8,6 +8,7 @@
  *****************************************************************************/
 
 #include "qwt_point_mapper.h"
+#include "qwt_qt_compat.h"
 #include "qwt_scale_map.h"
 #include "qwt_pixel_matrix.h"
 #include "qwt_series_data.h"
@@ -938,8 +939,8 @@ QImage QwtPointMapper::toImage(
                     xMap, yMap, command, pos, &image );
             }
         }
-        for ( int i = 0; i < futures.size(); i++ )
-            futures[i].waitForFinished();
+        for ( auto& future : futures )
+            future.waitForFinished();
 #else
         command.from = from;
         command.to = to;

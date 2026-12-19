@@ -103,7 +103,7 @@ namespace QwtSplineLocalP
       public:
         inline void init( const QVector< QPointF >& points )
         {
-            if ( points.size() > 0 )
+            if ( !points.isEmpty() )
                 controlPoints.resize( points.size() - 1 );
             m_cp = controlPoints.data();
         }

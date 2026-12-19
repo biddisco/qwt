@@ -10,6 +10,7 @@
 #include "qwt_panner.h"
 #include "qwt_picker.h"
 #include "qwt_painter.h"
+#include "qwt_qt_compat.h"
 
 #include <qpainter.h>
 #include <qpixmap.h>
@@ -22,9 +23,9 @@ static QVector< QwtPicker* > qwtActivePickers( QWidget* w )
     QVector< QwtPicker* > pickers;
 
     QObjectList children = w->children();
-    for ( int i = 0; i < children.size(); i++ )
+    for ( auto* child : qwtAsConst( children ) )
     {
-        QwtPicker* picker = qobject_cast< QwtPicker* >( children[i] );
+        auto* picker = qobject_cast< QwtPicker* >( child );
         if ( picker && picker->isEnabled() )
             pickers += picker;
     }
@@ -378,15 +379,15 @@ void QwtPanner::widgetMousePressEvent( QMouseEvent* mouseEvent )
     setGeometry( parentWidget()->rect() );
 
     // We don't want to grab the picker !
-    QVector< QwtPicker* > pickers = qwtActivePickers( parentWidget() );
-    for ( int i = 0; i < pickers.size(); i++ )
-        pickers[i]->setEnabled( false );
+    auto pickers = qwtActivePickers( parentWidget() );
+    for ( auto* picker : qwtAsConst( pickers ) )
+        picker->setEnabled( false );
 
     m_data->pixmap = grab();
     m_data->contentsMask = contentsMask();
 
-    for ( int i = 0; i < pickers.size(); i++ )
-        pickers[i]->setEnabled( true );
+    for ( auto* picker : qwtAsConst( pickers ) )
+        picker->setEnabled( true );
 
     show();
 }

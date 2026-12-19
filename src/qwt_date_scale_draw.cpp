@@ -203,10 +203,10 @@ QwtDate::IntervalType QwtDateScaleDraw::intervalType(
 
     bool alignedToWeeks = true;
 
-    const QList< double > ticks = scaleDiv.ticks( QwtScaleDiv::MajorTick );
-    for ( int i = 0; i < ticks.size(); i++ )
+    const auto ticks = scaleDiv.ticks( QwtScaleDiv::MajorTick );
+    for ( const double tick : ticks )
     {
-        const QDateTime dt = toDateTime( ticks[i] );
+        const auto dt = toDateTime( tick );
         for ( int j = QwtDate::Second; j <= intvType; j++ )
         {
             const QDateTime dt0 = QwtDate::floor( dt,
