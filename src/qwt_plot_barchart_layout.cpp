@@ -63,7 +63,7 @@ void QwtPlotBarChartLayout::setLayoutPolicy( LayoutPolicy policy )
     if ( policy != m_data->layoutPolicy )
     {
         m_data->layoutPolicy = policy;
-        m_item.itemChanged();
+        m_item.itemChanged( QwtPlotItem::UpdatePlot );
     }
 }
 
@@ -94,7 +94,7 @@ void QwtPlotBarChartLayout::setLayoutHint( double hint )
     if ( hint != m_data->layoutHint )
     {
         m_data->layoutHint = hint;
-        m_item.itemChanged();
+        m_item.itemChanged( QwtPlotItem::UpdatePlot );
     }
 }
 
@@ -124,7 +124,7 @@ void QwtPlotBarChartLayout::setSpacing( int spacing )
     if ( spacing != m_data->spacing )
     {
         m_data->spacing = spacing;
-        m_item.itemChanged();
+        m_item.itemChanged( QwtPlotItem::UpdatePlot );
     }
 }
 
@@ -152,7 +152,7 @@ void QwtPlotBarChartLayout::setMargin( int margin )
     if ( margin != m_data->margin )
     {
         m_data->margin = margin;
-        m_item.itemChanged();
+        m_item.itemChanged( QwtPlotItem::UpdatePlot );
     }
 }
 
@@ -187,7 +187,7 @@ void QwtPlotBarChartLayout::setBaseline( double value )
     if ( value != m_data->baseline )
     {
         m_data->baseline = value;
-        m_item.itemChanged();
+        m_item.itemChanged( QwtPlotItem::UpdatePlot );
     }
 }
 

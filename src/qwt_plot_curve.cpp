@@ -180,7 +180,7 @@ void QwtPlotCurve::setLegendAttribute( LegendAttribute attribute, bool on )
             m_data->legendAttributes &= ~attribute;
 
         qwtUpdateLegendIconSize( this );
-        legendChanged();
+        itemChanged( UpdateLegend );
     }
 }
 
@@ -206,7 +206,7 @@ void QwtPlotCurve::setLegendAttributes( LegendAttributes attributes )
         m_data->legendAttributes = attributes;
 
         qwtUpdateLegendIconSize( this );
-        legendChanged();
+        itemChanged( UpdateLegend );
     }
 }
 
@@ -231,8 +231,7 @@ void QwtPlotCurve::setStyle( CurveStyle style )
     {
         m_data->style = style;
 
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -264,8 +263,7 @@ void QwtPlotCurve::setSymbol( QwtSymbol* symbol )
 
         qwtUpdateLegendIconSize( this );
 
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -308,8 +306,7 @@ void QwtPlotCurve::setPen( const QPen& pen )
     {
         m_data->pen = pen;
 
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -343,8 +340,7 @@ void QwtPlotCurve::setBrush( const QBrush& brush )
     {
         m_data->brush = brush;
 
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -814,7 +810,7 @@ void QwtPlotCurve::setCurveAttribute( CurveAttribute attribute, bool on )
     else
         m_data->attributes &= ~attribute;
 
-    itemChanged();
+    itemChanged( UpdatePlot );
 }
 
 /*!
@@ -848,7 +844,7 @@ void QwtPlotCurve::setCurveFitter( QwtCurveFitter* curveFitter )
     delete m_data->curveFitter;
     m_data->curveFitter = curveFitter;
 
-    itemChanged();
+    itemChanged( UpdatePlot );
 }
 
 /*!
@@ -1012,7 +1008,7 @@ void QwtPlotCurve::setBaseline( double value )
     if ( m_data->baseline != value )
     {
         m_data->baseline = value;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 

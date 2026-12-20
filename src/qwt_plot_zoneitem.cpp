@@ -97,7 +97,7 @@ void QwtPlotZoneItem::setPen( const QPen& pen )
     if ( m_data->pen != pen )
     {
         m_data->pen = pen;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -123,7 +123,7 @@ void QwtPlotZoneItem::setBrush( const QBrush& brush )
     if ( m_data->brush != brush )
     {
         m_data->brush = brush;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -150,7 +150,7 @@ void QwtPlotZoneItem::setOrientation( Qt::Orientation orientation )
     if ( m_data->orientation != orientation )
     {
         m_data->orientation = orientation;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -194,7 +194,7 @@ void QwtPlotZoneItem::setInterval( const QwtInterval& interval )
     if ( m_data->interval != interval )
     {
         m_data->interval = interval;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 

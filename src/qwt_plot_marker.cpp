@@ -100,7 +100,8 @@ void QwtPlotMarker::setValue( double x, double y )
     {
         m_data->xValue = x;
         m_data->yValue = y;
-        itemChanged();
+
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -354,8 +355,7 @@ void QwtPlotMarker::setLineStyle( LineStyle style )
     {
         m_data->style = style;
 
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -383,8 +383,7 @@ void QwtPlotMarker::setSymbol( const QwtSymbol* symbol )
         if ( symbol )
             setLegendIconSize( symbol->boundingRect().size() );
 
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -407,7 +406,7 @@ void QwtPlotMarker::setLabel( const QwtText& label )
     if ( label != m_data->label )
     {
         m_data->label = label;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -439,7 +438,7 @@ void QwtPlotMarker::setLabelAlignment( Qt::Alignment align )
     if ( align != m_data->labelAlignment )
     {
         m_data->labelAlignment = align;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -467,7 +466,7 @@ void QwtPlotMarker::setLabelOrientation( Qt::Orientation orientation )
     if ( orientation != m_data->labelOrientation )
     {
         m_data->labelOrientation = orientation;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -498,7 +497,7 @@ void QwtPlotMarker::setSpacing( int spacing )
         return;
 
     m_data->spacing = spacing;
-    itemChanged();
+    itemChanged( UpdatePlot );
 }
 
 /*!
@@ -540,8 +539,7 @@ void QwtPlotMarker::setLinePen( const QPen& pen )
     {
         m_data->pen = pen;
 
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 

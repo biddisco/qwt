@@ -147,9 +147,7 @@ void QwtPlotTradingCurve::setSymbolStyle( SymbolStyle style )
     if ( style != m_data->symbolStyle )
     {
         m_data->symbolStyle = style;
-
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -194,9 +192,7 @@ void QwtPlotTradingCurve::setSymbolPen( const QPen& pen )
     if ( pen != m_data->symbolPen )
     {
         m_data->symbolPen = pen;
-
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -229,9 +225,7 @@ void QwtPlotTradingCurve::setSymbolBrush(
     if ( brush != m_data->symbolBrush[ index ] )
     {
         m_data->symbolBrush[ index ] = brush;
-
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -270,9 +264,7 @@ void QwtPlotTradingCurve::setSymbolExtent( double extent )
     if ( extent != m_data->symbolExtent )
     {
         m_data->symbolExtent = extent;
-
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -298,9 +290,7 @@ void QwtPlotTradingCurve::setMinSymbolWidth( double width )
     if ( width != m_data->minSymbolWidth )
     {
         m_data->minSymbolWidth = width;
-
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -326,9 +316,7 @@ void QwtPlotTradingCurve::setMaxSymbolWidth( double width )
     if ( width != m_data->maxSymbolWidth )
     {
         m_data->maxSymbolWidth = width;
-
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 

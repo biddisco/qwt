@@ -210,6 +210,21 @@ class QWT_EXPORT QwtPlotItem
 
     Q_DECLARE_FLAGS( RenderHints, RenderHint )
 
+    //! Flags describing the effect of a property change
+    enum UpdateFlag
+    {
+        //! No update of the item or its legend entry
+        NoUpdate = 0x00,
+
+        //! repaint the item on the plot canvas
+        UpdatePlot = 0x01,
+
+        //! update the plot legend
+        UpdateLegend = 0x02
+    };
+
+    Q_DECLARE_FLAGS( UpdateFlags, UpdateFlag )
+
     explicit QwtPlotItem();
     explicit QwtPlotItem( const QString& title );
     explicit QwtPlotItem( const QwtText& title );
@@ -258,8 +273,7 @@ class QWT_EXPORT QwtPlotItem
     void setYAxis( QwtAxisId );
     QwtAxisId yAxis() const;
 
-    virtual void itemChanged();
-    virtual void legendChanged();
+    virtual void itemChanged( UpdateFlags );
 
     /*!
        \brief Draw the item
@@ -306,7 +320,9 @@ class QWT_EXPORT QwtPlotItem
 Q_DECLARE_OPERATORS_FOR_FLAGS( QwtPlotItem::ItemAttributes )
 Q_DECLARE_OPERATORS_FOR_FLAGS( QwtPlotItem::ItemInterests )
 Q_DECLARE_OPERATORS_FOR_FLAGS( QwtPlotItem::RenderHints )
+Q_DECLARE_OPERATORS_FOR_FLAGS( QwtPlotItem::UpdateFlags )
 
+Q_DECLARE_METATYPE( QwtPlotItem::UpdateFlags )
 Q_DECLARE_METATYPE( QwtPlotItem* )
 
 #endif

@@ -113,7 +113,7 @@ void QwtPlotTextLabel::setText( const QwtText& text )
         m_data->text = text;
 
         invalidateCache();
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -143,7 +143,7 @@ void QwtPlotTextLabel::setMargin( int margin )
     if ( m_data->margin != margin )
     {
         m_data->margin = margin;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 

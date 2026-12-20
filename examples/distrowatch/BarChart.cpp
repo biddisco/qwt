@@ -78,7 +78,7 @@ namespace
         {
             m_colors += color;
             m_distros += distro;
-            itemChanged();
+            itemChanged( UpdatePlot );
         }
 
         QwtColumnSymbol* specialSymbol(

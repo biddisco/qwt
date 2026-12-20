@@ -161,7 +161,7 @@ void QwtPlotItem::setZ( double z )
         if ( m_data->plot )
             m_data->plot->attachItem( this, true );
 
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -188,10 +188,7 @@ void QwtPlotItem::setTitle( const QwtText& title )
     {
         m_data->title = title;
 
-        legendChanged();
-#if 0
-        itemChanged();
-#endif
+        itemChanged( UpdateLegend );
     }
 }
 
@@ -221,17 +218,19 @@ void QwtPlotItem::setItemAttribute( ItemAttribute attribute, bool on )
         else
             m_data->attributes &= ~attribute;
 
+        UpdateFlags flags = UpdatePlot;
+
         if ( attribute == QwtPlotItem::Legend )
         {
             if ( on )
             {
-                legendChanged();
+                flags |= UpdateLegend;
             }
             else
             {
                 /*
                     In the special case of taking an item from
-                    the legend we can't use legendChanged() as
+                    the legend we can't use QwtPlotItem::UpdateLegend as
                     it depends on QwtPlotItem::Legend being enabled
                  */
                 if ( m_data->plot )
@@ -239,7 +238,7 @@ void QwtPlotItem::setItemAttribute( ItemAttribute attribute, bool on )
             }
         }
 
-        itemChanged();
+        itemChanged( flags );
     }
 }
 
@@ -272,7 +271,7 @@ void QwtPlotItem::setItemInterest( ItemInterest interest, bool on )
         else
             m_data->interests &= ~interest;
 
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -305,7 +304,7 @@ void QwtPlotItem::setRenderHint( RenderHint hint, bool on )
         else
             m_data->renderHints &= ~hint;
 
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -362,7 +361,7 @@ void QwtPlotItem::setLegendIconSize( const QSize& size )
     if ( m_data->legendIconSize != size )
     {
         m_data->legendIconSize = size;
-        legendChanged();
+        itemChanged( UpdateLegend );
     }
 }
 
@@ -446,7 +445,7 @@ void QwtPlotItem::setVisible( bool on )
     if ( on != m_data->isVisible )
     {
         m_data->isVisible = on;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -460,25 +459,25 @@ bool QwtPlotItem::isVisible() const
 }
 
 /*!
-   Update the legend and call QwtPlot::autoRefresh() for the
-   parent plot.
+   Notify the plot about changes of the item.
 
-   \sa QwtPlot::legendChanged(), QwtPlot::autoRefresh()
- */
-void QwtPlotItem::itemChanged()
-{
-    if ( m_data->plot )
-        m_data->plot->autoRefresh();
-}
+   \param flags Flags indicating what is affected by the change
 
-/*!
-   Update the legend of the parent plot.
-   \sa QwtPlot::updateLegend(), itemChanged()
+   \note UpdateLegend is ignored when the Legend attribute is disabled.
  */
-void QwtPlotItem::legendChanged()
+void QwtPlotItem::itemChanged( UpdateFlags flags )
 {
-    if ( testItemAttribute( QwtPlotItem::Legend ) && m_data->plot )
-        m_data->plot->updateLegend( this );
+    if ( auto plot = m_data->plot )
+    {
+        if ( flags & UpdateLegend )
+        {
+            if ( testItemAttribute( QwtPlotItem::Legend ) )
+                plot->updateLegend( this );
+        }
+
+        if ( flags & UpdatePlot )
+            plot->autoRefresh();
+    }
 }
 
 /*!
@@ -499,7 +498,7 @@ void QwtPlotItem::setAxes( QwtAxisId xAxisId, QwtAxisId yAxisId )
     if ( QwtAxis::isYAxis( yAxisId ) )
         m_data->yAxisId = yAxisId;
 
-    itemChanged();
+    itemChanged( UpdatePlot );
 }
 
 /*!
@@ -515,7 +514,7 @@ void QwtPlotItem::setXAxis( QwtAxisId axisId )
     if ( QwtAxis::isXAxis( axisId ) )
     {
         m_data->xAxisId = axisId;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -532,7 +531,7 @@ void QwtPlotItem::setYAxis( QwtAxisId axisId )
     if ( QwtAxis::isYAxis( axisId ) )
     {
         m_data->yAxisId = axisId;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 

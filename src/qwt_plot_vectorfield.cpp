@@ -318,9 +318,7 @@ void QwtPlotVectorField::setPen( const QPen& pen )
     if ( m_data->pen != pen )
     {
         m_data->pen = pen;
-
-        itemChanged();
-        legendChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -346,9 +344,7 @@ void QwtPlotVectorField::setBrush( const QBrush& brush )
     if ( m_data->brush != brush )
     {
         m_data->brush = brush;
-
-        itemChanged();
-        legendChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -369,11 +365,10 @@ QBrush QwtPlotVectorField::brush() const
  */
 void QwtPlotVectorField::setIndicatorOrigin( IndicatorOrigin origin )
 {
-    m_data->indicatorOrigin = origin;
     if ( m_data->indicatorOrigin != origin )
     {
         m_data->indicatorOrigin = origin;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -399,7 +394,7 @@ void QwtPlotVectorField::setMagnitudeScaleFactor( double factor )
     if ( factor != m_data->magnitudeScaleFactor )
     {
         m_data->magnitudeScaleFactor = factor;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -432,7 +427,7 @@ void QwtPlotVectorField::setRasterSize( const QSizeF& size )
     if ( size != m_data->rasterSize )
     {
         m_data->rasterSize = size;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -465,7 +460,7 @@ void QwtPlotVectorField::setPaintAttribute(
     if ( m_data->paintAttributes != attributes )
     {
         m_data->paintAttributes = attributes;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -501,8 +496,7 @@ void QwtPlotVectorField::setSymbol( QwtVectorFieldSymbol* symbol )
     delete m_data->symbol;
     m_data->symbol = symbol;
 
-    itemChanged();
-    legendChanged();
+    itemChanged( UpdatePlot | UpdateLegend );
 }
 
 /*!
@@ -559,8 +553,7 @@ void QwtPlotVectorField::setColorMap( QwtColorMap* colorMap )
         m_data->colorMap = colorMap;
     }
 
-    legendChanged();
-    itemChanged();
+    itemChanged( UpdatePlot | UpdateLegend );
 }
 
 /*!
@@ -589,7 +582,7 @@ void QwtPlotVectorField::setMagnitudeMode( MagnitudeMode mode, bool on )
     else
         m_data->magnitudeModes &= ~mode;
 
-    itemChanged();
+    itemChanged( UpdatePlot );
 }
 
 /*!
@@ -614,7 +607,7 @@ void QwtPlotVectorField::setMagnitudeRange( const QwtInterval& magnitudeRange )
     if ( m_data->magnitudeRange != magnitudeRange )
     {
         m_data->magnitudeRange = magnitudeRange;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -642,7 +635,7 @@ void QwtPlotVectorField::setMinArrowLength( double length )
     if ( m_data->minArrowLength != length )
     {
         m_data->minArrowLength = length;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -672,7 +665,7 @@ void QwtPlotVectorField::setMaxArrowLength( double length )
     if ( m_data->maxArrowLength != length )
     {
         m_data->maxArrowLength = length;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 

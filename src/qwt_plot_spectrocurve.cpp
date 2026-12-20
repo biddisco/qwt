@@ -139,8 +139,7 @@ void QwtPlotSpectroCurve::setColorMap( QwtColorMap* colorMap )
         m_data->colorMap = colorMap;
     }
 
-    legendChanged();
-    itemChanged();
+    itemChanged( UpdatePlot | UpdateLegend );
 }
 
 /*!
@@ -165,9 +164,7 @@ void QwtPlotSpectroCurve::setColorRange( const QwtInterval& interval )
     if ( interval != m_data->colorRange )
     {
         m_data->colorRange = interval;
-
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -194,9 +191,7 @@ void QwtPlotSpectroCurve::setPenWidth(double penWidth)
     if ( m_data->penWidth != penWidth )
     {
         m_data->penWidth = penWidth;
-
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 

@@ -78,8 +78,7 @@ void QwtPlotGraphicItem::setGraphic(
     m_data->boundingRect = rect;
     m_data->graphic = graphic;
 
-    legendChanged();
-    itemChanged();
+    itemChanged( UpdatePlot | UpdateLegend );
 }
 
 /*!

@@ -206,7 +206,7 @@ void QwtPlotLegendItem::setAlignmentInCanvas( Qt::Alignment alignment )
     if ( m_data->canvasAlignment != alignment )
     {
         m_data->canvasAlignment = alignment;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -234,7 +234,7 @@ void QwtPlotLegendItem::setMaxColumns( uint maxColumns )
     if ( maxColumns != m_data->layout->maxColumns() )
     {
         m_data->layout->setMaxColumns( maxColumns );
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -263,7 +263,7 @@ void QwtPlotLegendItem::setMargin( int margin )
         m_data->layout->setContentsMargins(
             margin, margin, margin, margin );
 
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -291,7 +291,7 @@ void QwtPlotLegendItem::setSpacing( int spacing )
     if ( spacing != m_data->layout->spacing() )
     {
         m_data->layout->setSpacing( spacing );
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -318,7 +318,7 @@ void QwtPlotLegendItem::setItemMargin( int margin )
         m_data->itemMargin = margin;
 
         m_data->layout->invalidate();
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -345,7 +345,7 @@ void QwtPlotLegendItem::setItemSpacing( int spacing )
         m_data->itemSpacing = spacing;
 
         m_data->layout->invalidate();
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 
 }
@@ -372,7 +372,7 @@ void QwtPlotLegendItem::setFont( const QFont& font )
         m_data->font = font;
 
         m_data->layout->invalidate();
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -425,7 +425,7 @@ void QwtPlotLegendItem::setOffsetInCanvas(
     }
 
     if ( isChanged )
-        itemChanged();
+        itemChanged( UpdatePlot );
 }
 
 /*!
@@ -455,7 +455,7 @@ void QwtPlotLegendItem::setBorderRadius( double radius )
     if ( radius != m_data->borderRadius )
     {
         m_data->borderRadius = radius;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -479,7 +479,7 @@ void QwtPlotLegendItem::setBorderPen( const QPen& pen )
     if ( m_data->borderPen != pen )
     {
         m_data->borderPen = pen;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -505,7 +505,7 @@ void QwtPlotLegendItem::setBackgroundBrush( const QBrush& brush )
     if ( m_data->backgroundBrush != brush )
     {
         m_data->backgroundBrush = brush;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -533,7 +533,7 @@ void QwtPlotLegendItem::setBackgroundMode( BackgroundMode mode )
     if ( mode != m_data->backgroundMode )
     {
         m_data->backgroundMode = mode;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -557,7 +557,7 @@ void QwtPlotLegendItem::setTextPen( const QPen& pen )
     if ( m_data->textPen != pen )
     {
         m_data->textPen = pen;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -745,7 +745,7 @@ void QwtPlotLegendItem::updateLegend( const QwtPlotItem* plotItem,
     if ( changed )
     {
         m_data->layout->invalidate();
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -759,7 +759,7 @@ void QwtPlotLegendItem::clearLegend()
         for ( int i = m_data->layout->count() - 1; i >= 0; i-- )
             delete m_data->layout->takeAt( i );
 
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 

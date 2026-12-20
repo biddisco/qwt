@@ -41,7 +41,7 @@ void GridItem::setGridAttribute( GridAttribute attribute, bool on )
     else
         m_gridAttributes &= ~attribute;
 
-    itemChanged();
+    itemChanged( UpdatePlot );
 }
 
 bool GridItem::testGridAttribute( GridAttribute attribute ) const
@@ -54,7 +54,7 @@ void GridItem::setOrientations( Qt::Orientations orientations )
     if ( m_orientations != orientations )
     {
         m_orientations = orientations;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -68,7 +68,7 @@ void GridItem::enableXMin( bool enabled )
     if ( enabled != m_isXMinEnabled )
     {
         m_isXMinEnabled = enabled;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -82,7 +82,7 @@ void GridItem::enableYMin( bool enabled )
     if ( enabled != m_isYMinEnabled )
     {
         m_isYMinEnabled = enabled;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -96,7 +96,7 @@ void GridItem::setXDiv( const QwtScaleDiv& scaleDiv )
     if ( m_xScaleDiv != scaleDiv )
     {
         m_xScaleDiv = scaleDiv;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -105,7 +105,7 @@ void GridItem::setYDiv( const QwtScaleDiv& scaleDiv )
     if ( m_yScaleDiv != scaleDiv )
     {
         m_yScaleDiv = scaleDiv;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -114,7 +114,7 @@ void GridItem::setPalette( const QPalette& palette )
     if ( m_palette != palette )
     {
         m_palette = palette;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 

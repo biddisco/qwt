@@ -139,8 +139,7 @@ void QwtPlotSpectrogram::setDisplayMode( DisplayMode mode, bool on )
             m_data->displayMode &= ~mode;
     }
 
-    legendChanged();
-    itemChanged();
+    itemChanged( UpdatePlot | UpdateLegend );
 }
 
 /*!
@@ -180,8 +179,7 @@ void QwtPlotSpectrogram::setColorMap( QwtColorMap* colorMap )
 
     invalidateCache();
 
-    legendChanged();
-    itemChanged();
+    itemChanged( UpdatePlot | UpdateLegend );
 }
 
 /*!
@@ -265,9 +263,7 @@ void QwtPlotSpectrogram::setDefaultContourPen( const QPen& pen )
     if ( pen != m_data->defaultContourPen )
     {
         m_data->defaultContourPen = pen;
-
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -323,7 +319,7 @@ void QwtPlotSpectrogram::setConrecFlag(
     else
         m_data->conrecFlags &= ~flag;
 
-    itemChanged();
+    itemChanged( UpdatePlot );
 }
 
 /*!
@@ -358,8 +354,7 @@ void QwtPlotSpectrogram::setContourLevels( const QList< double >& levels )
     m_data->contourLevels = levels;
     std::sort( m_data->contourLevels.begin(), m_data->contourLevels.end() );
 
-    legendChanged();
-    itemChanged();
+    itemChanged( UpdatePlot | UpdateLegend );
 }
 
 /*!
@@ -389,7 +384,7 @@ void QwtPlotSpectrogram::setData( QwtRasterData* data )
         m_data->data = data;
 
         invalidateCache();
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 

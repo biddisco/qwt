@@ -132,7 +132,7 @@ void QwtPlotScaleItem::setScaleDivFromAxis( bool on )
             {
                 updateScaleDiv( plt->axisScaleDiv( xAxis() ),
                     plt->axisScaleDiv( yAxis() ) );
-                itemChanged();
+                itemChanged( UpdatePlot );
             }
         }
     }
@@ -158,8 +158,7 @@ void QwtPlotScaleItem::setPalette( const QPalette& palette )
     {
         m_data->palette = palette;
 
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -181,7 +180,7 @@ void QwtPlotScaleItem::setFont( const QFont& font )
     if ( font != m_data->font )
     {
         m_data->font = font;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -222,7 +221,7 @@ void QwtPlotScaleItem::setScaleDraw( QwtScaleDraw* scaleDraw )
             plt->axisScaleDiv( yAxis() ) );
     }
 
-    itemChanged();
+    itemChanged( UpdatePlot );
 }
 
 /*!
@@ -260,7 +259,8 @@ void QwtPlotScaleItem::setPosition( double pos )
     {
         m_data->position = pos;
         m_data->borderDistance = -1;
-        itemChanged();
+
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -297,7 +297,7 @@ void QwtPlotScaleItem::setBorderDistance( int distance )
     if ( distance != m_data->borderDistance )
     {
         m_data->borderDistance = distance;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -332,7 +332,7 @@ void QwtPlotScaleItem::setAlignment( QwtScaleDraw::Alignment alignment )
     if ( sd->alignment() != alignment )
     {
         sd->setAlignment( alignment );
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 

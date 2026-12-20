@@ -134,8 +134,7 @@ void QwtPlotBarChart::setSymbol( QwtColumnSymbol* symbol )
         delete m_data->symbol;
         m_data->symbol = symbol;
 
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -162,7 +161,7 @@ void QwtPlotBarChart::setLegendMode( LegendMode mode )
     if ( mode != m_data->legendMode )
     {
         m_data->legendMode = mode;
-        legendChanged();
+        itemChanged( UpdateLegend );
     }
 }
 

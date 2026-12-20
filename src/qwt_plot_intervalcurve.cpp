@@ -597,8 +597,7 @@ void QwtPlotIntervalCurve::setStyle( CurveStyle style )
     {
         m_data->style = style;
 
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -624,8 +623,7 @@ void QwtPlotIntervalCurve::setSymbol( const QwtIntervalSymbol* symbol )
         delete m_data->symbol;
         m_data->symbol = symbol;
 
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -667,8 +665,7 @@ void QwtPlotIntervalCurve::setPen( const QPen& pen )
     {
         m_data->pen = pen;
 
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -695,8 +692,7 @@ void QwtPlotIntervalCurve::setBrush( const QBrush& brush )
     {
         m_data->brush = brush;
 
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 

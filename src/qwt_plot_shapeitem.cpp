@@ -175,7 +175,7 @@ void QwtPlotShapeItem::setLegendMode( LegendMode mode )
     if ( mode != m_data->legendMode )
     {
         m_data->legendMode = mode;
-        legendChanged();
+        itemChanged( UpdateLegend );
     }
 }
 
@@ -242,7 +242,7 @@ void QwtPlotShapeItem::setShape( const QPainterPath& shape )
             m_data->boundingRect = shape.boundingRect();
         }
 
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -286,7 +286,7 @@ void QwtPlotShapeItem::setPen( const QPen& pen )
     if ( pen != m_data->pen )
     {
         m_data->pen = pen;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -312,7 +312,7 @@ void QwtPlotShapeItem::setBrush( const QBrush& brush )
     if ( brush != m_data->brush )
     {
         m_data->brush = brush;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -348,7 +348,7 @@ void QwtPlotShapeItem::setRenderTolerance( double tolerance )
     if ( tolerance != m_data->renderTolerance )
     {
         m_data->renderTolerance = tolerance;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 

@@ -134,7 +134,7 @@ void QwtPlotMultiBarChart::setSamples(
 void QwtPlotMultiBarChart::setBarTitles( const QList< QwtText >& titles )
 {
     m_data->barTitles = titles;
-    itemChanged();
+    itemChanged( UpdatePlot );
 }
 
 /*!
@@ -170,8 +170,7 @@ void QwtPlotMultiBarChart::setSymbol( int valueIndex, QwtColumnSymbol* symbol )
         {
             m_data->symbolMap.insert( valueIndex, symbol );
 
-            legendChanged();
-            itemChanged();
+            itemChanged( UpdatePlot | UpdateLegend );
         }
     }
     else
@@ -189,8 +188,7 @@ void QwtPlotMultiBarChart::setSymbol( int valueIndex, QwtColumnSymbol* symbol )
                 it.value() = symbol;
             }
 
-            legendChanged();
-            itemChanged();
+            itemChanged( UpdatePlot | UpdateLegend );
         }
     }
 }
@@ -277,8 +275,7 @@ void QwtPlotMultiBarChart::setStyle( ChartStyle style )
     {
         m_data->style = style;
 
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 

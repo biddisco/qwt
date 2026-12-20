@@ -502,7 +502,7 @@ void QwtPlotRasterItem::setAlpha( int alpha )
     {
         m_data->alpha = alpha;
 
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -531,7 +531,7 @@ void QwtPlotRasterItem::setCachePolicy(
         m_data->cache.policy = policy;
 
         invalidateCache();
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 

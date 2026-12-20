@@ -56,9 +56,7 @@ void QwtPlotSeriesItem::setOrientation( Qt::Orientation orientation )
     if ( m_data->orientation != orientation )
     {
         m_data->orientation = orientation;
-
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -103,5 +101,5 @@ void QwtPlotSeriesItem::updateScaleDiv(
 
 void QwtPlotSeriesItem::dataChanged()
 {
-    itemChanged();
+    itemChanged( UpdatePlot );
 }

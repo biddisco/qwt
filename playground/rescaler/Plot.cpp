@@ -62,7 +62,7 @@ class RectItem : public QwtPlotItem
         if ( pen != m_pen )
         {
             m_pen = pen;
-            itemChanged();
+            itemChanged( UpdatePlot );
         }
     }
 
@@ -71,7 +71,7 @@ class RectItem : public QwtPlotItem
         if ( brush != m_brush )
         {
             m_brush = brush;
-            itemChanged();
+            itemChanged( UpdatePlot );
         }
     }
     void setRect( const QRectF& rect )
@@ -79,7 +79,7 @@ class RectItem : public QwtPlotItem
         if ( m_rect != rect )
         {
             m_rect = rect;
-            itemChanged();
+            itemChanged( UpdatePlot );
         }
     }
 

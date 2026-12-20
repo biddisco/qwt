@@ -69,8 +69,7 @@ void QwtPlotGrid::enableX( bool on )
     {
         m_data->xEnabled = on;
 
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -85,8 +84,7 @@ void QwtPlotGrid::enableY( bool on )
     {
         m_data->yEnabled = on;
 
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -101,8 +99,7 @@ void QwtPlotGrid::enableXMin( bool on )
     {
         m_data->xMinEnabled = on;
 
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -117,8 +114,7 @@ void QwtPlotGrid::enableYMin( bool on )
     {
         m_data->yMinEnabled = on;
 
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -132,7 +128,7 @@ void QwtPlotGrid::setXDiv( const QwtScaleDiv& scaleDiv )
     if ( m_data->xScaleDiv != scaleDiv )
     {
         m_data->xScaleDiv = scaleDiv;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -146,7 +142,7 @@ void QwtPlotGrid::setYDiv( const QwtScaleDiv& scaleDiv )
     if ( m_data->yScaleDiv != scaleDiv )
     {
         m_data->yScaleDiv = scaleDiv;
-        itemChanged();
+        itemChanged( UpdatePlot );
     }
 }
 
@@ -181,8 +177,7 @@ void QwtPlotGrid::setPen( const QPen& pen )
         m_data->majorPen = pen;
         m_data->minorPen = pen;
 
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -216,8 +211,7 @@ void QwtPlotGrid::setMajorPen( const QPen& pen )
     {
         m_data->majorPen = pen;
 
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 
@@ -251,8 +245,7 @@ void QwtPlotGrid::setMinorPen( const QPen& pen )
     {
         m_data->minorPen = pen;
 
-        legendChanged();
-        itemChanged();
+        itemChanged( UpdatePlot | UpdateLegend );
     }
 }
 

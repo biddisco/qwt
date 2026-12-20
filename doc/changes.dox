@@ -7,4 +7,8 @@
 
 Support for Qt < Qt 5.6 has been dropped.
 
+\section ITEMS Item classes
+
+QwtPlotItem: itemChanged(), legendChanged() have been replaced
+by itemChanged( QwtPlotItem::UpdateFlags ) handling both types of update requests.
  */
