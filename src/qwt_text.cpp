@@ -13,6 +13,7 @@
 #include "qwt_math_utils.h"
 
 #include <qalgorithms.h>
+#include <qlist.h>
 #include <qmap.h>
 #include <qfont.h>
 #include <qcolor.h>
@@ -32,6 +33,12 @@ namespace
         inline RegisterQwtText()
         {
             qRegisterMetaType< QwtText >();
+            qRegisterMetaType< QList< QwtText > >( "QList<QwtText>" );
+
+#if QT_VERSION < QT_VERSION_CHECK( 6, 0, 0 )
+            QMetaType::registerEqualsComparator< QwtText >();
+            QMetaType::registerEqualsComparator< QList< QwtText > >();
+#endif
 
             QMetaType::registerConverter< QString, QwtText >( qwtStringToText );
         }

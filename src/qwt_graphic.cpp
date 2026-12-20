@@ -22,6 +22,18 @@
 
 #include <qguiapplication.h>
 
+namespace
+{
+    static const struct RegisterQwtGraphic
+    {
+        inline RegisterQwtGraphic()
+        {
+            qRegisterMetaType< QwtGraphic >( "QwtGraphic" );
+        }
+
+    } qwtRegisterQwtGraphic;
+}
+
 static inline qreal qwtDevicePixelRatio()
 {
     return qGuiApp ? qGuiApp->devicePixelRatio() : 1.0;
