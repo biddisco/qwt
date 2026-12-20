@@ -662,11 +662,8 @@ void QwtPlot::getCanvasMarginsHint(
 {
     left = top = right = bottom = -1.0;
 
-    const QwtPlotItemList& itmList = itemList();
-    for ( QwtPlotItemIterator it = itmList.begin();
-        it != itmList.end(); ++it )
+    for ( const auto* item : itemList() )
     {
-        const QwtPlotItem* item = *it;
         if ( item->testItemAttribute( QwtPlotItem::Margins ) )
         {
             using namespace QwtAxis;
@@ -753,11 +750,8 @@ void QwtPlot::drawCanvas( QPainter* painter )
 void QwtPlot::drawItems( QPainter* painter, const QRectF& canvasRect,
     const QwtScaleMap maps[ QwtAxis::AxisPositions ] ) const
 {
-    const QwtPlotItemList& itmList = itemList();
-    for ( QwtPlotItemIterator it = itmList.begin();
-        it != itmList.end(); ++it )
+    for ( auto* item : itemList() )
     {
-        QwtPlotItem* item = *it;
         if ( item && item->isVisible() )
         {
             const QwtAxisId xAxis = item->xAxis();
@@ -997,12 +991,8 @@ void QwtPlot::insertLegend( QwtAbstractLegend* legend,
  */
 void QwtPlot::updateLegend()
 {
-    const QwtPlotItemList& itmList = itemList();
-    for ( QwtPlotItemIterator it = itmList.begin();
-        it != itmList.end(); ++it )
-    {
-        updateLegend( *it );
-    }
+    for ( auto* item : itemList() )
+        updateLegend( item );
 }
 
 /*!
@@ -1040,14 +1030,10 @@ void QwtPlot::updateLegend( const QwtPlotItem* plotItem )
 void QwtPlot::updateLegendItems( const QVariant& itemInfo,
     const QList< QwtLegendData >& legendData )
 {
-    QwtPlotItem* plotItem = infoToItem( itemInfo );
-    if ( plotItem )
+    if ( auto* plotItem = infoToItem( itemInfo ) )
     {
-        const QwtPlotItemList& itmList = itemList();
-        for ( QwtPlotItemIterator it = itmList.begin();
-            it != itmList.end(); ++it )
+        for ( auto item : itemList() )
         {
-            QwtPlotItem* item = *it;
             if ( item->testItemInterest( QwtPlotItem::LegendInterest ) )
                 item->updateLegend( plotItem, legendData );
         }
@@ -1062,21 +1048,16 @@ void QwtPlot::updateLegendItems( const QVariant& itemInfo,
  */
 void QwtPlot::attachItem( QwtPlotItem* plotItem, bool on )
 {
-    if ( plotItem->testItemInterest( QwtPlotItem::LegendInterest ) )
+    if ( on )
     {
-        // plotItem is some sort of legend
-
-        const QwtPlotItemList& itmList = itemList();
-        for ( QwtPlotItemIterator it = itmList.begin();
-            it != itmList.end(); ++it )
+        if ( plotItem->testItemInterest( QwtPlotItem::LegendInterest ) )
         {
-            QwtPlotItem* item = *it;
+            // plotItem is some sort of legend
 
-            QList< QwtLegendData > legendData;
-            if ( on && item->testItemAttribute( QwtPlotItem::Legend ) )
+            for ( auto* item : itemList() )
             {
-                legendData = item->legendData();
-                plotItem->updateLegend( item, legendData );
+                if ( item->testItemAttribute( QwtPlotItem::Legend ) )
+                    plotItem->updateLegend( item, item->legendData() );
             }
         }
     }

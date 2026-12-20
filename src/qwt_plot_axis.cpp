@@ -665,13 +665,8 @@ void QwtPlot::updateAxes()
 
     QwtInterval boundingIntervals[QwtAxis::AxisPositions];
 
-    const QwtPlotItemList& itmList = itemList();
-
-    QwtPlotItemIterator it;
-    for ( it = itmList.begin(); it != itmList.end(); ++it )
+    for ( auto item : itemList() )
     {
-        const QwtPlotItem* item = *it;
-
         if ( !item->testItemAttribute( QwtPlotItem::AutoScale ) )
             continue;
 
@@ -734,9 +729,8 @@ void QwtPlot::updateAxes()
         }
     }
 
-    for ( it = itmList.begin(); it != itmList.end(); ++it )
+    for ( auto item : itemList() )
     {
-        QwtPlotItem* item = *it;
         if ( item->testItemInterest( QwtPlotItem::ScaleInterest ) )
         {
             item->updateScaleDiv( axisScaleDiv( item->xAxis() ),
